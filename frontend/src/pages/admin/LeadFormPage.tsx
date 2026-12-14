@@ -7,18 +7,18 @@
  *
  * RESPONSIBILITY:
  * Provides validated form inputs for manual lead creation and full lead editing,
- * including name, phone, email, developer/project association, message, status, and internal triage notes.
+ * including name, phone, email, area/project association, message, status, and internal triage notes.
  */
 
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AdminApiError } from "../../api/admin-client";
-import { getDevelopers } from "../../api/admin-developers";
+import { getAreas } from "../../api/admin-areas";
 import { createLead, getLead, updateLead } from "../../api/admin-leads";
 import { getProjects } from "../../api/admin-projects";
 import { AdminLayout } from "../../components/admin/AdminLayout";
-import type { AdminDeveloper } from "../../types/admin-developer";
+import type { AdminArea } from "../../types/admin-area";
 import type { AdminLead, LeadStatus } from "../../types/admin-lead";
 import type { AdminProject } from "../../types/admin-project";
 
@@ -26,7 +26,7 @@ type FormState = {
   name: string;
   phone: string;
   email: string;
-  developerId: string;
+  areaId: string;
   projectId: string;
   message: string;
   status: LeadStatus;
@@ -37,7 +37,7 @@ const emptyForm: FormState = {
   name: "",
   phone: "",
   email: "",
-  developerId: "",
+  areaId: "",
   projectId: "",
   message: "",
   status: "NEW",
@@ -72,7 +72,7 @@ export function LeadFormPage() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState<FormState>(emptyForm);
-  const [developers, setDevelopers] = useState<AdminDeveloper[]>([]);
+  const [areas, setAreas] = useState<AdminArea[]>([]);
   const [projects, setProjects] = useState<AdminProject[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -87,12 +87,12 @@ export function LeadFormPage() {
 
       try {
         const [devRes, projRes] = await Promise.all([
-          getDevelopers().catch(() => ({ data: [] })),
+          getAreas().catch(() => ({ data: [] })),
           getProjects().catch(() => ({ data: [] })),
         ]);
 
         if (!active) return;
-        setDevelopers(devRes.data);
+        setAreas(devRes.data);
         setProjects(projRes.data);
 
         if (id) {
@@ -103,7 +103,7 @@ export function LeadFormPage() {
             name: lead.name,
             phone: lead.phone,
             email: lead.email ?? "",
-            developerId: lead.developer?.id ?? "",
+            areaId: lead.area?.id ?? "",
             projectId: lead.project?.id ?? "",
             message: lead.message ?? "",
             status: lead.status,
@@ -124,19 +124,19 @@ export function LeadFormPage() {
     };
   }, [id, isEdit]);
 
-  // Filter projects by selected developer if one is chosen
-  const filteredProjects = form.developerId
-    ? projects.filter((p) => p.developerId === form.developerId)
+  // Filter projects by selected area if one is chosen
+  const filteredProjects = form.areaId
+    ? projects.filter((p) => p.areaId === form.areaId)
     : projects;
 
-  function handleDeveloperChange(devId: string) {
+  function handleAreaChange(nextAreaId: string) {
     setForm((prev) => {
-      // If the current project does not belong to the newly selected developer, clear it
+      // If the current project does not belong to the newly selected area, clear it
       const currentProject = projects.find((p) => p.id === prev.projectId);
-      const keepProject = currentProject && (!devId || currentProject.developerId === devId);
+      const keepProject = currentProject && (!nextAreaId || currentProject.areaId === nextAreaId);
       return {
         ...prev,
-        developerId: devId,
+        areaId: nextAreaId,
         projectId: keepProject ? prev.projectId : "",
       };
     });
@@ -144,13 +144,13 @@ export function LeadFormPage() {
 
   function handleProjectChange(projId: string) {
     setForm((prev) => {
-      // If a project is selected and no developer was selected, auto-select its developer
+      // If a project is selected and no area was selected, auto-select its area
       if (projId) {
         const selectedProject = projects.find((p) => p.id === projId);
         return {
           ...prev,
           projectId: projId,
-          developerId: selectedProject ? selectedProject.developerId : prev.developerId,
+          areaId: selectedProject ? selectedProject.areaId : prev.areaId,
         };
       }
       return { ...prev, projectId: projId };
@@ -166,7 +166,7 @@ export function LeadFormPage() {
       name: form.name.trim(),
       phone: form.phone.trim(),
       email: form.email.trim() || null,
-      developerId: form.developerId || null,
+      areaId: form.areaId || null,
       projectId: form.projectId || null,
       message: form.message.trim() || null,
       status: form.status,
@@ -255,11 +255,11 @@ export function LeadFormPage() {
         <label>
           Associated Area
           <select
-            value={form.developerId}
-            onChange={(e) => handleDeveloperChange(e.target.value)}
+            value={form.areaId}
+            onChange={(e) => handleAreaChange(e.target.value)}
           >
             <option value="">None / General Enquiry</option>
-            {developers.map((dev) => (
+            {areas.map((dev) => (
               <option key={dev.id} value={dev.id}>
                 {dev.name}
               </option>
@@ -276,7 +276,7 @@ export function LeadFormPage() {
             <option value="">None / General Enquiry</option>
             {filteredProjects.map((proj) => (
               <option key={proj.id} value={proj.id}>
-                {proj.name} ({proj.developer.name})
+                {proj.name} ({proj.area.name})
               </option>
             ))}
           </select>

@@ -3,7 +3,7 @@ import type { ProjectStatus } from "./admin-project";
 
 export type ImportDraft = {
   sourceUrl: string;
-  developer: {
+  area: {
     name: string | null;
     slug: string | null;
     description: string | null;

@@ -21,7 +21,7 @@ export async function getSearchCatalog() {
       name: project.name,
       slug: project.slug,
 
-      developer: project.developer,
+      area: project.area,
 
       location: {
         name: project.locationName,

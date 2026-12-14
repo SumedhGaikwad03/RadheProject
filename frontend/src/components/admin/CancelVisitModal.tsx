@@ -93,8 +93,8 @@ export function CancelVisitModal({
             <span className="admin-delete-url-hint">
               {visit.project?.name
                 ? `Project: ${visit.project.name}`
-                : visit.developer?.name
-                  ? `Developer: ${visit.developer.name}`
+                : visit.area?.name
+                  ? `Area: ${visit.area.name}`
                   : "General enquiry"}
               {visit.configuration?.name ? ` (${visit.configuration.name})` : ""}
             </span>

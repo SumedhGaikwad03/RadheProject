@@ -106,12 +106,12 @@ function getAcknowledgement(
     case "price":
       return `Budget noted.`;
 
-    case "developer": {
-      if (selection.value === "__ANY_DEVELOPER__") {
+    case "area": {
+      if (selection.value === "__ANY_AREA__") {
         return "Open to all areas, got it.";
       }
       const devName =
-        catalog.find((p) => p.developer.slug === selection.value)?.developer.name ||
+        catalog.find((p) => p.area.slug === selection.value)?.area.name ||
         selection.label;
       return `${devName}, noted.`;
     }
@@ -146,7 +146,7 @@ function getNextRulePrompt(
     case "project-status":
       return "Would you prefer ready-to-move or under-construction options?";
 
-    case "developer":
+    case "area":
       return "Any area you're particularly interested in?";
 
     case "availability":

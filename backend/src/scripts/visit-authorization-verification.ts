@@ -596,7 +596,7 @@ async function runTests() {
         data: {
           name: "General Enquiry Visit Emp1",
           phone: "+919876590094",
-          developerId: null,
+          areaId: null,
           projectId: null,
           configurationId: null,
           createdById: employee1.id,

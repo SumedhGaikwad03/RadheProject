@@ -43,10 +43,10 @@ function selectHeroImage(
 }
 
 export async function getSite() {
-  const [homeMedia, projects, developers, contact, profile] = await Promise.all([
+  const [homeMedia, projects, areas, contact, profile] = await Promise.all([
     siteRepository.findHomeMedia(),
     siteRepository.findFeaturedProjects(),
-    siteRepository.findPublishedDevelopers(),
+    siteRepository.findPublishedAreas(),
     contactRepository.findContact(),
     firmProfileRepository.findProfile(),
   ]);
@@ -105,16 +105,16 @@ export async function getSite() {
           slug: project.locationSlug,
         },
         status: project.status,
-        developer: project.developer,
+        area: project.area,
         heroImage: selectHeroImage(project.media),
       })),
 
-      developers: developers.map((developer) => ({
-        id: developer.id,
-        name: developer.name,
-        slug: developer.slug,
-        logoUrl: developer.logoUrl,
-        bannerMedia: developer.media[0] ?? null,
+      areas: areas.map((area) => ({
+        id: area.id,
+        name: area.name,
+        slug: area.slug,
+        logoUrl: area.logoUrl,
+        bannerMedia: area.media[0] ?? null,
       })),
     },
   };

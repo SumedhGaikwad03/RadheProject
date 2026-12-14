@@ -6,14 +6,14 @@
  * Public Project Discovery Flow & Admin Project Management Flow
  *
  * RESPONSIBILITY:
- * Validates request params (developerSlug, locationSlug, projectSlug) for public project requests
+ * Validates request params (areaSlug, locationSlug, projectSlug) for public project requests
  * and validates body payloads (enums, types, required fields) for admin create/update requests.
  */
 
 import type { NextFunction, Request, Response } from "express";
 
 export type AdminCreateProjectBody = {
-  developerId?: unknown;
+  areaId?: unknown;
   name?: unknown;
   slug?: unknown;
   description?: unknown;
@@ -97,7 +97,7 @@ export function validateAdminCreateProject(
   const body = req.body as AdminCreateProjectBody;
 
   if (
-    !isNonEmptyString(body.developerId) ||
+    !isNonEmptyString(body.areaId) ||
     !isNonEmptyString(body.name) ||
     !isNonEmptyString(body.slug) ||
     !isNonEmptyString(body.locationName) ||
@@ -121,7 +121,7 @@ export function validateAdminUpdateProject(
 ) {
   const body = req.body as AdminUpdateProjectBody;
   const allowedFields = [
-    "developerId",
+    "areaId",
     "name",
     "slug",
     "description",
@@ -137,7 +137,7 @@ export function validateAdminUpdateProject(
     allowedFields.includes(key),
   );
   const nonEmptyFields = [
-    body.developerId,
+    body.areaId,
     body.name,
     body.slug,
     body.locationName,
@@ -179,11 +179,11 @@ export function validateProjectParams(
   _res: Response,
   next: NextFunction,
 ) {
-  const { developerSlug, locationSlug, projectSlug } = req.params;
+  const { areaSlug, locationSlug, projectSlug } = req.params;
 
   if (
-    typeof developerSlug !== "string" ||
-    developerSlug.trim() === "" ||
+    typeof areaSlug !== "string" ||
+    areaSlug.trim() === "" ||
     typeof locationSlug !== "string" ||
     locationSlug.trim() === "" ||
     typeof projectSlug !== "string" ||

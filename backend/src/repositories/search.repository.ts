@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Executes dynamic Prisma queries against published configuration records matching query filters,
- * strictly enforcing the publication boundary (Project AND Developer must be PUBLISHED).
+ * strictly enforcing the publication boundary (Project AND Area must be PUBLISHED).
  */
 
 import { prisma } from "../lib/prisma.js";
@@ -46,14 +46,14 @@ export class SearchRepository {
           ? {}
           : { availabilityStatus: query.availabilityStatus }),
 
-        // Strict publication boundary: only published projects belonging to published developers are discoverable
+        // Strict publication boundary: only published projects belonging to published areas are discoverable
         project: {
           publishStatus: "PUBLISHED",
-          developer: {
+          area: {
             publishStatus: "PUBLISHED",
-            ...(query.developerSlug === undefined
+            ...(query.areaSlug === undefined
               ? {}
-              : { slug: query.developerSlug }),
+              : { slug: query.areaSlug }),
           },
           ...(query.locationSlug === undefined
             ? {}
@@ -92,7 +92,7 @@ export class SearchRepository {
             locationSlug: true,
             status: true,
             featured: true,
-            developer: {
+            area: {
               select: { id: true, name: true, slug: true },
             },
           },

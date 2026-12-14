@@ -15,7 +15,7 @@ export type PublicLeadBody = {
   name?: unknown;
   phone?: unknown;
   email?: unknown;
-  developerId?: unknown;
+  areaId?: unknown;
   projectId?: unknown;
   configurationId?: unknown;
   message?: unknown;
@@ -27,7 +27,7 @@ export type AdminLeadCreateBody = {
   name?: unknown;
   phone?: unknown;
   email?: unknown;
-  developerId?: unknown;
+  areaId?: unknown;
   projectId?: unknown;
   configurationId?: unknown;
   message?: unknown;
@@ -41,7 +41,7 @@ export type AdminLeadUpdateBody = {
   name?: unknown;
   phone?: unknown;
   email?: unknown;
-  developerId?: unknown;
+  areaId?: unknown;
   projectId?: unknown;
   configurationId?: unknown;
   message?: unknown;
@@ -141,7 +141,7 @@ export function validatePublicLead(
       "name",
       "phone",
       "email",
-      "developerId",
+      "areaId",
       "projectId",
       "configurationId",
       "message",
@@ -153,7 +153,7 @@ export function validatePublicLead(
     !validEmail ||
     !validVisitDate ||
     !validVisitTime ||
-    (body?.developerId !== undefined && !isNonEmptyString(body.developerId)) ||
+    (body?.areaId !== undefined && !isNonEmptyString(body.areaId)) ||
     (body?.projectId !== undefined && !isNonEmptyString(body.projectId)) ||
     (body?.configurationId !== undefined &&
       !isNonEmptyString(body.configurationId)) ||
@@ -197,7 +197,7 @@ export function validateCreateAdminLead(
       "name",
       "phone",
       "email",
-      "developerId",
+      "areaId",
       "projectId",
       "configurationId",
       "message",
@@ -211,9 +211,9 @@ export function validateCreateAdminLead(
     !validEmail ||
     !validVisitDate ||
     !validVisitTime ||
-    (body?.developerId !== undefined &&
-      body?.developerId !== null &&
-      !isNonEmptyString(body.developerId)) ||
+    (body?.areaId !== undefined &&
+      body?.areaId !== null &&
+      !isNonEmptyString(body.areaId)) ||
     (body?.projectId !== undefined &&
       body?.projectId !== null &&
       !isNonEmptyString(body.projectId)) ||
@@ -244,7 +244,7 @@ export type AdminVisitCreateBody = {
   name?: unknown;
   phone?: unknown;
   email?: unknown;
-  developerId?: unknown;
+  areaId?: unknown;
   projectId?: unknown;
   configurationId?: unknown;
   message?: unknown;
@@ -283,7 +283,7 @@ export function validateCreateAdminVisit(
       "name",
       "phone",
       "email",
-      "developerId",
+      "areaId",
       "projectId",
       "configurationId",
       "message",
@@ -297,9 +297,9 @@ export function validateCreateAdminVisit(
     !validEmail ||
     !validVisitDate ||
     !validVisitTime ||
-    (body?.developerId !== undefined &&
-      body?.developerId !== null &&
-      !isNonEmptyString(body.developerId)) ||
+    (body?.areaId !== undefined &&
+      body?.areaId !== null &&
+      !isNonEmptyString(body.areaId)) ||
     (body?.projectId !== undefined &&
       body?.projectId !== null &&
       !isNonEmptyString(body.projectId)) ||
@@ -352,7 +352,7 @@ export function validateAdminLeadUpdate(
       "name",
       "phone",
       "email",
-      "developerId",
+      "areaId",
       "projectId",
       "configurationId",
       "message",
@@ -393,11 +393,11 @@ export function validateAdminLeadUpdate(
   if (body?.email === "") body.email = null;
 
   if (
-    body?.developerId !== undefined &&
-    body.developerId !== null &&
-    !isNonEmptyString(body.developerId)
+    body?.areaId !== undefined &&
+    body.areaId !== null &&
+    !isNonEmptyString(body.areaId)
   ) {
-    next(validationError("Invalid developer ID"));
+    next(validationError("Invalid area ID"));
     return;
   }
 
@@ -492,7 +492,7 @@ export function validateListLeadsQuery(
     status,
     type,
     search,
-    developerId,
+    areaId,
     projectId,
     configurationId,
     ownerId,
@@ -530,8 +530,8 @@ export function validateListLeadsQuery(
     return;
   }
 
-  if (developerId !== undefined && typeof developerId !== "string") {
-    next(validationError("Developer ID parameter must be a string"));
+  if (areaId !== undefined && typeof areaId !== "string") {
+    next(validationError("Area ID parameter must be a string"));
     return;
   }
 

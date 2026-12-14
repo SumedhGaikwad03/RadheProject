@@ -197,7 +197,7 @@ export function ProjectMediaPage() {
           type: input.type,
           category: input.category,
           projectId: project.id,
-          developerId: project.developerId,
+          areaId: project.areaId,
           slot: input.slot,
           title: input.title,
           altText: input.altText,
@@ -212,7 +212,7 @@ export function ProjectMediaPage() {
           type: input.type,
           category: input.category,
           projectId: project.id,
-          developerId: project.developerId,
+          areaId: project.areaId,
           slot: input.slot,
           title: input.title,
           altText: input.altText,
@@ -353,14 +353,14 @@ export function ProjectMediaPage() {
             projectId={project.id}
             projectName={project.name}
             active="media"
-            previewHref={`/${project.developer.slug}/${project.locationSlug}/${project.slug}`}
+            previewHref={`/${project.area.slug}/${project.locationSlug}/${project.slug}`}
           />
           <div className="admin-page-heading">
             <div>
               <p>Project Media</p>
               <h1>{project.name}</h1>
               <p>
-                {project.developer?.name ?? "Area"} · {project.locationName} · Manage images, videos, and media assets organized by category.
+                {project.area?.name ?? "Area"} · {project.locationName} · Manage images, videos, and media assets organized by category.
               </p>
             </div>
           </div>

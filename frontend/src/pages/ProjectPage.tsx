@@ -3,7 +3,7 @@
  * Public project page orchestrator enforcing the project discovery and conversion narrative.
  *
  * FLOW:
- * Public Project Discovery Flow: Route /:developerSlug/:locationSlug/:projectSlug -> ProjectPage.
+ * Public Project Discovery Flow: Route /:areaSlug/:locationSlug/:projectSlug -> ProjectPage.
  *
  * RESPONSIBILITY:
  * Thin orchestrator component coordinating public project page presentation, configuration selection state
@@ -20,7 +20,7 @@
  * 10. Configuration-Specific Media (ConfigurationMediaSection)
  * 11. Location with Location Image (ProjectLocation)
  * 12. Project Gallery / Construction Media (TapToExploreGallery)
- * 13. Developer Attribution (ProjectDeveloper)
+ * 13. Area Attribution (ProjectArea)
  * 14. Lead / Enquiry Section (LeadSection), then Footer (AboutFooter)
  */
 
@@ -35,7 +35,7 @@ import { ConfigurationMediaSection } from "../components/project/ConfigurationMe
 import { ConfigurationSection } from "../components/project/ConfigurationSection";
 import { LeadSection } from "../components/project/LeadSection";
 import { ProjectAmenities } from "../components/project/ProjectAmenities";
-import { ProjectDeveloper } from "../components/project/ProjectDeveloper";
+import { ProjectArea } from "../components/project/ProjectArea";
 import { ProjectHero } from "../components/project/ProjectHero";
 import { ProjectHeroCarousel } from "../components/project/ProjectHeroCarousel";
 import { ProjectInteriorExteriorCarousel } from "../components/project/ProjectInteriorExteriorCarousel";
@@ -63,12 +63,12 @@ const defaultSiteFallback = {
   },
   homeMedia: [],
   featuredProjects: [],
-  developers: [],
+  areas: [],
 };
 
 export function ProjectPage() {
-  const { developerSlug, locationSlug, projectSlug } = useParams<{
-    developerSlug: string;
+  const { areaSlug, locationSlug, projectSlug } = useParams<{
+    areaSlug: string;
     locationSlug: string;
     projectSlug: string;
   }>();
@@ -87,24 +87,24 @@ export function ProjectPage() {
   const enquiryTriggerRef = useRef<HTMLElement | null>(null);
 
   const { project, isLoading, loadError } = useProject(
-    developerSlug,
+    areaSlug,
     locationSlug,
     projectSlug,
   );
 
   const { site } = useSite();
-  const { setDeveloperName } = useHeader();
+  const { setAreaName } = useHeader();
   const { isOpen: isAssistantOpen, closeAssistant } = useAssistant();
 
-  // Communicate project.developer.name context to GlobalHeader
+  // Communicate project.area.name context to GlobalHeader
   useEffect(() => {
-    if (project?.developer?.name) {
-      setDeveloperName(project.developer.name);
+    if (project?.area?.name) {
+      setAreaName(project.area.name);
     }
     return () => {
-      setDeveloperName(null);
+      setAreaName(null);
     };
-  }, [project?.developer?.name, setDeveloperName]);
+  }, [project?.area?.name, setAreaName]);
 
   const selectedConfiguration = project
     ? project.configurations.find((c) => c.id === configurationId)
@@ -189,7 +189,7 @@ export function ProjectPage() {
 
   if (loadError === "not-found") {
     return (
-      <div className="developer-not-found-state">
+      <div className="area-not-found-state">
         <h2>Project Not Found</h2>
         <p>The requested project profile is not available.</p>
       </div>
@@ -198,7 +198,7 @@ export function ProjectPage() {
 
   if (loadError || !project) {
     return (
-      <div className="developer-not-found-state">
+      <div className="area-not-found-state">
         <h2>Error Loading Project</h2>
         <p>Unable to load project details. Please try again later.</p>
       </div>
@@ -324,8 +324,8 @@ export function ProjectPage() {
         {/* 10. Tap to Explore Project Gallery; component returns null without valid project images */}
         <TapToExploreGallery media={project.media} />
 
-        {/* 11. Developer Attribution Card */}
-        <ProjectDeveloper developer={project.developer} />
+        {/* 11. Area Attribution Card */}
+        <ProjectArea area={project.area} />
 
         {/* 12. Lead Enquiry Section — final conversion step */}
         <div ref={leadSectionRef}>
@@ -359,11 +359,11 @@ export function ProjectPage() {
         onClose={handleCloseEnquiryModal}
         contextType="project"
         entityName={project.name}
-        developerName={project.developer.name}
+        areaName={project.area.name}
         locationName={project.location.name}
         projectThumbnailUrl={projectThumbnailUrl}
         projectId={project.id}
-        developerId={project.developer.id}
+        areaId={project.area.id}
         configurationId={modalConfigurationInfo?.id ?? selectedConfiguration?.id}
         configurationInfo={modalConfigurationInfo}
         triggerRef={enquiryTriggerRef}

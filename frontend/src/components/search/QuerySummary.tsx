@@ -40,11 +40,11 @@ export function QuerySummary({
     chips.push({ key: "locationSlug", label: locName });
   }
 
-  if (query.developerSlug) {
-    const devName =
-      catalog.find((p) => p.developer.slug === query.developerSlug)?.developer.name ||
-      query.developerSlug;
-    chips.push({ key: "developerSlug", label: devName });
+  if (query.areaSlug) {
+    const areaLabel =
+      catalog.find((p) => p.area.slug === query.areaSlug)?.area.name ||
+      query.areaSlug;
+    chips.push({ key: "areaSlug", label: areaLabel });
   }
 
   if (query.maxPrice) {

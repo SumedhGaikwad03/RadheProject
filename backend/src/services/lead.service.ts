@@ -7,9 +7,9 @@
  *
  * RESPONSIBILITY:
  * - Validates public lead submissions and enforces relational integrity.
- * - Auto-populates parent developerId and projectId context based on configuration/project relationships.
- * - Supports developer-level enquiries (where developerId is supplied directly).
- * - Prevents cross-developer / cross-project / cross-configuration ownership mismatches.
+ * - Auto-populates parent areaId and projectId context based on configuration/project relationships.
+ * - Supports area-level enquiries (where areaId is supplied directly).
+ * - Prevents cross-area / cross-project / cross-configuration ownership mismatches.
  * - Manages lead creation (public & admin), full updates, deletion, search, filtering, and pagination.
  */
 
@@ -17,7 +17,7 @@ import type { AdminRole, LeadStatus } from "../../generated/prisma/enums.js";
 import type { AuthenticatedAdmin } from "../middleware/auth.middleware.js";
 import { adminRepository } from "../repositories/admin.repository.js";
 import { configurationRepository } from "../repositories/configuration.repository.js";
-import { developerRepository } from "../repositories/developer.repository.js";
+import { areaRepository } from "../repositories/area.repository.js";
 import { leadRepository, type LeadFindManyOptions, type LeadUpdateData } from "../repositories/lead.repository.js";
 import { projectRepository } from "../repositories/project.repository.js";
 import { rentalRepository } from "../repositories/rental.repository.js";
@@ -28,7 +28,7 @@ export type CreateLeadInput = {
   name: string;
   phone: string;
   email?: string;
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
   message?: string;
@@ -40,7 +40,7 @@ export type CreateAdminLeadInput = {
   name: string;
   phone: string;
   email?: string | null;
-  developerId?: string | null;
+  areaId?: string | null;
   projectId?: string | null;
   configurationId?: string | null;
   message?: string | null;
@@ -54,7 +54,7 @@ export type UpdateAdminLeadInput = {
   name?: string;
   phone?: string;
   email?: string | null;
-  developerId?: string | null;
+  areaId?: string | null;
   projectId?: string | null;
   configurationId?: string | null;
   message?: string | null;
@@ -67,11 +67,11 @@ export type UpdateAdminLeadInput = {
 export class LeadServiceError extends Error {
   constructor(
     public readonly code:
-      | "DEVELOPER_NOT_FOUND"
+      | "AREA_NOT_FOUND"
       | "PROJECT_NOT_FOUND"
       | "CONFIGURATION_NOT_FOUND"
       | "CONFIGURATION_PROJECT_MISMATCH"
-      | "DEVELOPER_PROJECT_MISMATCH"
+      | "AREA_PROJECT_MISMATCH"
       | "LEAD_NOT_FOUND"
       | "FORBIDDEN"
       | "INVALID_LEAD_REQUEST",
@@ -91,7 +91,7 @@ export type UnifiedAdminLead = {
   name: string;
   phone: string;
   email: string | null;
-  developer: { id: string; name: string; slug: string } | null;
+  area: { id: string; name: string; slug: string } | null;
   project: { id: string; name: string; slug: string } | null;
   configuration: { id: string; name: string } | null;
   createdById: string | null;
@@ -121,7 +121,7 @@ function toAdminLead(lead: {
   name: string;
   phone: string;
   email: string | null;
-  developer: { id: string; name: string; slug: string } | null;
+  area: { id: string; name: string; slug: string } | null;
   project: { id: string; name: string; slug: string } | null;
   configuration: { id: string; name: string } | null;
   createdById?: string | null;
@@ -142,7 +142,7 @@ function toAdminLead(lead: {
     name: lead.name,
     phone: lead.phone,
     email: lead.email,
-    developer: lead.developer,
+    area: lead.area,
     project: lead.project,
     configuration: lead.configuration,
     createdById: lead.createdById ?? null,
@@ -192,7 +192,7 @@ function toUnifiedRentalLead(enquiry: {
     name: enquiry.name,
     phone: enquiry.phone,
     email: null,
-    developer: null,
+    area: null,
     project: null,
     configuration: null,
     createdById: enquiry.createdById ?? null,
@@ -219,22 +219,22 @@ function toUnifiedRentalLead(enquiry: {
 
 /*
  * Lead Context & Relationship Resolution:
- * WHAT: Resolves authoritative developerId and parent projectId from configuration/project relationships.
- * WHY:  Supports Developer enquiries (developerId only), Project enquiries (projectId only), and Configuration enquiries (configurationId).
- *       Prevents mismatched developer/project/configuration submissions.
+ * WHAT: Resolves authoritative areaId and parent projectId from configuration/project relationships.
+ * WHY:  Supports Area enquiries (areaId only), Project enquiries (projectId only), and Configuration enquiries (configurationId).
+ *       Prevents mismatched area/project/configuration submissions.
  */
 type ResolvedLeadContext = {
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
 };
 
 async function resolveLeadContext(input: {
-  developerId?: string | null;
+  areaId?: string | null;
   projectId?: string | null;
   configurationId?: string | null;
 }): Promise<ResolvedLeadContext> {
-  let resolvedDeveloperId = input.developerId || undefined;
+  let resolvedAreaId = input.areaId || undefined;
   let resolvedProjectId = input.projectId || undefined;
   let resolvedConfigurationId = input.configurationId || undefined;
 
@@ -261,17 +261,17 @@ async function resolveLeadContext(input: {
     // Authoritatively auto-populate parent projectId from verified Configuration
     resolvedProjectId = configuration.projectId;
 
-    // Retrieve project to derive owning developerId
+    // Retrieve project to derive owning areaId
     const project = await projectRepository.findById(configuration.projectId);
     if (project) {
-      if (resolvedDeveloperId && project.developerId !== resolvedDeveloperId) {
+      if (resolvedAreaId && project.areaId !== resolvedAreaId) {
         throw new LeadServiceError(
-          "DEVELOPER_PROJECT_MISMATCH",
+          "AREA_PROJECT_MISMATCH",
           400,
-          "Project does not belong to the specified developer",
+          "Project does not belong to the specified area",
         );
       }
-      resolvedDeveloperId = project.developerId;
+      resolvedAreaId = project.areaId;
     }
   } else if (resolvedProjectId) {
     const project = await projectRepository.findById(resolvedProjectId);
@@ -283,29 +283,29 @@ async function resolveLeadContext(input: {
       );
     }
 
-    if (resolvedDeveloperId && project.developerId !== resolvedDeveloperId) {
+    if (resolvedAreaId && project.areaId !== resolvedAreaId) {
       throw new LeadServiceError(
-        "DEVELOPER_PROJECT_MISMATCH",
+        "AREA_PROJECT_MISMATCH",
         400,
-        "Project does not belong to the specified developer",
+        "Project does not belong to the specified area",
       );
     }
 
-    // Authoritatively auto-populate owning developerId from verified Project
-    resolvedDeveloperId = project.developerId;
-  } else if (resolvedDeveloperId) {
-    const developer = await developerRepository.findById(resolvedDeveloperId);
-    if (!developer) {
+    // Authoritatively auto-populate owning areaId from verified Project
+    resolvedAreaId = project.areaId;
+  } else if (resolvedAreaId) {
+    const area = await areaRepository.findById(resolvedAreaId);
+    if (!area) {
       throw new LeadServiceError(
-        "DEVELOPER_NOT_FOUND",
+        "AREA_NOT_FOUND",
         404,
-        "Developer not found",
+        "Area not found",
       );
     }
   }
 
   return {
-    developerId: resolvedDeveloperId,
+    areaId: resolvedAreaId,
     projectId: resolvedProjectId,
     configurationId: resolvedConfigurationId,
   };
@@ -319,7 +319,7 @@ export async function createLead(input: CreateLeadInput) {
     name: input.name,
     phone: normalizeIndianPhone(input.phone) || input.phone,
     email: input.email,
-    developerId: context.developerId,
+    areaId: context.areaId,
     projectId: context.projectId,
     configurationId: context.configurationId,
     createdById: null,
@@ -347,7 +347,7 @@ export async function createAdminLead(
   actorAdmin?: AuthenticatedAdmin | { id?: string; role?: AdminRole },
 ) {
   const context = await resolveLeadContext({
-    developerId: input.developerId,
+    areaId: input.areaId,
     projectId: input.projectId,
     configurationId: input.configurationId,
   });
@@ -360,7 +360,7 @@ export async function createAdminLead(
     name: input.name,
     phone: normalizeIndianPhone(input.phone) || input.phone,
     email: input.email || undefined,
-    developerId: context.developerId,
+    areaId: context.areaId,
     projectId: context.projectId,
     configurationId: context.configurationId,
     createdById: creatorId,
@@ -411,7 +411,7 @@ export async function listLeads(
   // 2. RENTAL ONLY
   if (targetType === "RENTAL") {
     if (
-      options?.developerId ||
+      options?.areaId ||
       options?.projectId ||
       options?.configurationId ||
       options?.ownerId
@@ -441,7 +441,7 @@ export async function listLeads(
 
   // 3. ALL (Combined PROPERTY + RENTAL)
   const hasPropertySpecificFilter = Boolean(
-    options?.developerId ||
+    options?.areaId ||
       options?.projectId ||
       options?.configurationId ||
       options?.ownerId,
@@ -557,22 +557,22 @@ export async function updateLead(
 
   // If any relationship is explicitly provided or modified, resolve it
   const hasRelationshipChange =
-    input.developerId !== undefined ||
+    input.areaId !== undefined ||
     input.projectId !== undefined ||
     input.configurationId !== undefined;
 
   if (hasRelationshipChange) {
-    const targetDeveloperId = input.developerId !== undefined ? input.developerId : existing.developerId;
+    const targetAreaId = input.areaId !== undefined ? input.areaId : existing.areaId;
     const targetProjectId = input.projectId !== undefined ? input.projectId : existing.projectId;
     const targetConfigurationId = input.configurationId !== undefined ? input.configurationId : existing.configurationId;
 
     const resolved = await resolveLeadContext({
-      developerId: targetDeveloperId,
+      areaId: targetAreaId,
       projectId: targetProjectId,
       configurationId: targetConfigurationId,
     });
 
-    updateData.developerId = resolved.developerId ?? null;
+    updateData.areaId = resolved.areaId ?? null;
     updateData.projectId = resolved.projectId ?? null;
     updateData.configurationId = resolved.configurationId ?? null;
   }

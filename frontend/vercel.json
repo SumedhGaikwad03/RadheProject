@@ -96,12 +96,12 @@
       "destination": "https://virtual-reality-backend.onrender.com/seo/location/:locationSlug"
     },
     {
-      "source": "/:developerSlug/:locationSlug/:projectSlug",
-      "destination": "https://virtual-reality-backend.onrender.com/seo/project/:developerSlug/:locationSlug/:projectSlug"
+      "source": "/:areaSlug/:locationSlug/:projectSlug",
+      "destination": "https://virtual-reality-backend.onrender.com/seo/project/:areaSlug/:locationSlug/:projectSlug"
     },
     {
-      "source": "/:developerSlug",
-      "destination": "https://virtual-reality-backend.onrender.com/seo/developer/:developerSlug"
+      "source": "/:areaSlug",
+      "destination": "https://virtual-reality-backend.onrender.com/seo/area/:areaSlug"
     },
     {
       "source": "/",

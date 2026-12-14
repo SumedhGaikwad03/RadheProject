@@ -31,8 +31,8 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Developers
- * const developers = await prisma.developer.findMany()
+ * // Fetch zero or more Areas
+ * const areas = await prisma.area.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,10 +42,10 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
- * Model Developer
+ * Model Area
  * 
  */
-export type Developer = Prisma.DeveloperModel
+export type Area = Prisma.AreaModel
 /**
  * Model Configuration
  * 

@@ -6,7 +6,7 @@
  * Admin Media Management Flow
  *
  * RESPONSIBILITY:
- * Defines TypeScript types for Media DTOs, contexts (HOME, DEVELOPER, PROJECT, CONFIGURATION),
+ * Defines TypeScript types for Media DTOs, contexts (HOME, AREA, PROJECT, CONFIGURATION),
  * categories, media types (IMAGE, DOCUMENT, VIDEO), and upload/update inputs.
  */
 
@@ -17,7 +17,7 @@ export type MediaType =
 
 export type MediaContext =
   | "HOME"
-  | "DEVELOPER"
+  | "AREA"
   | "PROJECT"
   | "CONFIGURATION";
 
@@ -34,13 +34,13 @@ export type MediaCategory =
   | "FLOOR_PLAN"
   | "BROCHURE"
   | "PROJECT_VIDEO"
-  | "DEVELOPER_BANNER"
-  | "DEVELOPER_HERO";
+  | "AREA_BANNER"
+  | "AREA_HERO";
 
 export type AdminMedia = {
   id: string;
 
-  developerId: string | null;
+  areaId: string | null;
   projectId: string | null;
   configurationId: string | null;
 
@@ -88,7 +88,7 @@ export type MediaUploadInput = {
   type: MediaType;
   category: MediaCategory;
 
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
 
@@ -109,7 +109,7 @@ export type MediaUrlInput = {
   type: MediaType;
   category: MediaCategory;
 
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
 

@@ -13,7 +13,7 @@ import {
 import { siteRepository } from "../repositories/site.repository.js";
 import { contactRepository, DEFAULT_FIRM_CONTACT } from "../repositories/contact.repository.js";
 import { firmProfileRepository, DEFAULT_FIRM_PROFILE } from "../repositories/firm-profile.repository.js";
-import { developerRepository } from "../repositories/developer.repository.js";
+import { areaRepository } from "../repositories/area.repository.js";
 import { projectRepository } from "../repositories/project.repository.js";
 import { searchCatalogRepository } from "../repositories/search-catalog.repository.js";
 import { searchRepository } from "../repositories/search.repository.js";
@@ -72,7 +72,7 @@ describe("Public & Admin API Cache-Control Integration Tests", () => {
   test("1. GET /api/site returns 200 with CACHE_POLICY_CATALOG", async (t) => {
     t.mock.method(siteRepository, "findHomeMedia", async () => []);
     t.mock.method(siteRepository, "findFeaturedProjects", async () => []);
-    t.mock.method(siteRepository, "findPublishedDevelopers", async () => []);
+    t.mock.method(siteRepository, "findPublishedAreas", async () => []);
     t.mock.method(contactRepository, "findContact", async () => DEFAULT_FIRM_CONTACT);
     t.mock.method(firmProfileRepository, "findProfile", async () => DEFAULT_FIRM_PROFILE);
 
@@ -83,43 +83,43 @@ describe("Public & Admin API Cache-Control Integration Tests", () => {
     assert.ok(json.data);
   });
 
-  // 2. Successful developer response returns the public catalog policy
-  test("2. GET /api/developers/:slug returns 200 with CACHE_POLICY_CATALOG", async (t) => {
-    t.mock.method(developerRepository, "findPublicDeveloper", async (slug: string) => ({
-      id: "dev-1",
-      name: "Prestige Group",
+  // 2. Successful area response returns the public catalog policy
+  test("2. GET /api/areas/:slug returns 200 with CACHE_POLICY_CATALOG", async (t) => {
+    t.mock.method(areaRepository, "findPublicArea", async (slug: string) => ({
+      id: "area-1",
+      name: "Baner",
       slug,
-      description: "Leading builder",
+      description: "Prime residential area",
       logoUrl: null,
       websiteUrl: null,
       media: [],
       projects: [],
     }));
 
-    const res = await fetch(`${baseUrl}/api/developers/prestige-group`);
+    const res = await fetch(`${baseUrl}/api/areas/baner`);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("cache-control"), CACHE_POLICY_CATALOG);
     const json = await res.json();
-    assert.equal(json.data.slug, "prestige-group");
+    assert.equal(json.data.slug, "baner");
   });
 
   // 3. Successful project response returns the public catalog policy
-  test("3. GET /api/developers/:dev/:loc/:proj returns 200 with CACHE_POLICY_CATALOG", async (t) => {
-    t.mock.method(projectRepository, "findPublicProject", async (dev: string, loc: string, proj: string) => ({
+  test("3. GET /api/areas/:area/:loc/:proj returns 200 with CACHE_POLICY_CATALOG", async (t) => {
+    t.mock.method(projectRepository, "findPublicProject", async (area: string, loc: string, proj: string) => ({
       id: "proj-1",
       name: "Prestige Sanctuary",
       slug: proj,
       locationName: "Nandi Hills",
       locationSlug: loc,
       status: "UNDER_CONSTRUCTION",
-      developer: { id: "dev-1", name: "Prestige Group", slug: dev },
+      area: { id: "area-1", name: "Baner", slug: area },
       configurations: [],
       media: [],
       amenities: [],
       highlights: [],
     }));
 
-    const res = await fetch(`${baseUrl}/api/developers/prestige-group/nandi-hills/prestige-sanctuary`);
+    const res = await fetch(`${baseUrl}/api/areas/baner/nandi-hills/prestige-sanctuary`);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("cache-control"), CACHE_POLICY_CATALOG);
     const json = await res.json();
@@ -148,22 +148,22 @@ describe("Public & Admin API Cache-Control Integration Tests", () => {
     assert.ok(Array.isArray(json.data));
   });
 
-  // 6. Deliberate missing developer returns the short 404 policy
-  test("6. GET /api/developers/non-existent returns 404 with CACHE_POLICY_NOT_FOUND", async (t) => {
-    t.mock.method(developerRepository, "findPublicDeveloper", async () => null);
+  // 6. Deliberate missing area returns the short 404 policy
+  test("6. GET /api/areas/non-existent returns 404 with CACHE_POLICY_NOT_FOUND", async (t) => {
+    t.mock.method(areaRepository, "findPublicArea", async () => null);
 
-    const res = await fetch(`${baseUrl}/api/developers/non-existent`);
+    const res = await fetch(`${baseUrl}/api/areas/non-existent`);
     assert.equal(res.status, 404);
     assert.equal(res.headers.get("cache-control"), CACHE_POLICY_NOT_FOUND);
     const json = await res.json();
-    assert.equal(json.error.code, "DEVELOPER_NOT_FOUND");
+    assert.equal(json.error.code, "AREA_NOT_FOUND");
   });
 
   // 7. Deliberate missing project returns the short 404 policy
-  test("7. GET /api/developers/.../missing-proj returns 404 with CACHE_POLICY_NOT_FOUND", async (t) => {
+  test("7. GET /api/areas/.../missing-proj returns 404 with CACHE_POLICY_NOT_FOUND", async (t) => {
     t.mock.method(projectRepository, "findPublicProject", async () => null);
 
-    const res = await fetch(`${baseUrl}/api/developers/dev/loc/missing-proj`);
+    const res = await fetch(`${baseUrl}/api/areas/area/loc/missing-proj`);
     assert.equal(res.status, 404);
     assert.equal(res.headers.get("cache-control"), CACHE_POLICY_NOT_FOUND);
     const json = await res.json();
@@ -250,7 +250,7 @@ describe("Public & Admin API Cache-Control Integration Tests", () => {
       name: "Rohit Sharma",
       phone: "9876543210",
       email: null,
-      developerId: null,
+      areaId: null,
       projectId: null,
       configurationId: null,
       message: "Interested in 3BHK",

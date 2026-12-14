@@ -19,7 +19,7 @@ import type { SearchCatalogProject, SearchCatalogConfiguration } from "../types/
 export const PROJECT_STOPPING_THRESHOLD = 3;
 
 export type PropertySearchQuery = {
-  developerSlug?: string;
+  areaSlug?: string;
   locationSlug?: string;
   projectSlug?: string;
   bhk?: number;
@@ -30,10 +30,10 @@ export type PropertySearchQuery = {
   projectStatus?: string;
 
   /**
-   * Tracks whether the developer preference question
-   * has already been answered with "Any developer".
+   * Tracks whether the area preference question
+   * has already been answered with "Any area".
    */
-  developerPreferenceAnswered?: boolean;
+  areaPreferenceAnswered?: boolean;
 };
 
 export type QueryOption = {
@@ -89,7 +89,7 @@ export function filterCatalog(
       return [];
     }
 
-    if (query.developerSlug && project.developer.slug !== query.developerSlug) {
+    if (query.areaSlug && project.area.slug !== query.areaSlug) {
       return [];
     }
 
@@ -329,33 +329,33 @@ const priceRule: QueryRule = {
   }),
 };
 
-// 5. Developer preference rule (with "Any developer" option when >= 2 developers exist)
-const developerRule: QueryRule = {
-  id: "developer",
+// 5. Area preference rule (with "Any area" option when >= 2 areas exist)
+const areaRule: QueryRule = {
+  id: "area",
   question: "Do you have a preferred area?",
 
   getOptions: (catalog, query) => {
     if (
-      query.developerSlug !== undefined ||
-      query.developerPreferenceAnswered
+      query.areaSlug !== undefined ||
+      query.areaPreferenceAnswered
     ) {
       return [];
     }
 
     const matches = filterCatalog(catalog, query);
-    const developers = new Map<string, string>();
+    const areas = new Map<string, string>();
 
     for (const match of matches) {
-      developers.set(match.project.developer.slug, match.project.developer.name);
+      areas.set(match.project.area.slug, match.project.area.name);
     }
 
-    // If only 1 developer exists among all matches, asking developer is a no-op
-    if (developers.size <= 1) {
+    // If only 1 area exists among all matches, asking area is a no-op
+    if (areas.size <= 1) {
       return [];
     }
 
     return [
-      ...[...developers.entries()]
+      ...[...areas.entries()]
         .sort((a, b) => a[1].localeCompare(b[1]))
         .map(([slug, name]) => ({
           label: name,
@@ -363,23 +363,23 @@ const developerRule: QueryRule = {
         })),
       {
         label: "Any area",
-        value: "__ANY_DEVELOPER__",
+        value: "__ANY_AREA__",
       },
     ];
   },
 
   apply: (query, value) => {
-    if (value === "__ANY_DEVELOPER__") {
+    if (value === "__ANY_AREA__") {
       return {
         ...query,
-        developerPreferenceAnswered: true,
+        areaPreferenceAnswered: true,
       };
     }
 
     return {
       ...query,
-      developerSlug: value,
-      developerPreferenceAnswered: true,
+      areaSlug: value,
+      areaPreferenceAnswered: true,
     };
   },
 };
@@ -436,7 +436,7 @@ export const queryRules: QueryRule[] = [
   locationRule,
   projectStatusRule,
   priceRule,
-  developerRule,
+  areaRule,
   availabilityRule,
 ];
 

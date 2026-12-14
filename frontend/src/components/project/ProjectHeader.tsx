@@ -6,7 +6,7 @@
  * Public Project Discovery Flow
  *
  * RESPONSIBILITY:
- * Displays developer name, project title, location name, and status badge.
+ * Displays area name, project title, location name, and status badge.
  */
 
 import type { Project } from "../../types/project";
@@ -18,7 +18,7 @@ type ProjectHeaderProps = {
 export function ProjectHeader({ project }: ProjectHeaderProps) {
   return (
     <header className="project-header">
-      <p>{project.developer.name}</p>
+      <p>{project.area.name}</p>
       <h1>{project.name}</h1>
       <p>{project.location.name}</p>
       <p>Status: {project.status}</p>

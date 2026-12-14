@@ -23,7 +23,7 @@ import {
   getMediaById,
   listConfigurationMedia,
   listContextMedia,
-  listDeveloperMedia,
+  listAreaMedia,
   listProjectMedia,
   updateMedia,
   uploadMedia,
@@ -39,8 +39,8 @@ type MediaIdParams = {
   id: string;
 };
 
-type DeveloperMediaParams = {
-  developerId: string;
+type AreaMediaParams = {
+  areaId: string;
 };
 
 type ProjectMediaParams = {
@@ -98,7 +98,7 @@ export async function uploadMediaController(
 
     res.status(201).json(
       await uploadMedia(req.file, {
-        developerId: body.developerId as string | undefined,
+        areaId: body.areaId as string | undefined,
         projectId: body.projectId as string | undefined,
         configurationId:
           body.configurationId as string | undefined,
@@ -131,7 +131,7 @@ export async function createMediaFromUrlController(
 
     res.status(201).json(
       await createMediaFromUrl({
-        developerId: body.developerId as string | undefined,
+        areaId: body.areaId as string | undefined,
         projectId: body.projectId as string | undefined,
         configurationId: body.configurationId as string | undefined,
 
@@ -154,14 +154,14 @@ export async function createMediaFromUrlController(
   }
 }
 
-export async function listDeveloperMediaController(
-  req: Request<DeveloperMediaParams>,
+export async function listAreaMediaController(
+  req: Request<AreaMediaParams>,
   res: Response,
   next: NextFunction,
 ) {
   try {
     res.status(200).json(
-      await listDeveloperMedia(req.params.developerId),
+      await listAreaMedia(req.params.areaId),
     );
   } catch (error) {
     next(error);

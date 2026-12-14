@@ -102,7 +102,7 @@ export function PrivacyPolicyPage() {
           </p>
           <p>
             We respect your privacy and are committed to transparency in how personal data is collected, used, and safeguarded.
-            This Privacy Policy explains our data practices when you visit our website, browse properties and developers,
+            This Privacy Policy explains our data practices when you visit our website, browse properties and areas,
             submit enquiry or consultation requests, or communicate with our advisory desk.
           </p>
         </section>
@@ -121,7 +121,7 @@ export function PrivacyPolicyPage() {
             <li>Direct advisory communications initiated through the platform (such as telephone or email inquiries).</li>
           </ul>
           <p>
-            This policy does not apply to external websites, third-party developer portals, or services linked from our platform.
+            This policy does not apply to external websites, third-party property portals, or services linked from our platform.
             We encourage you to review the privacy notices of any third-party websites you visit.
           </p>
         </section>
@@ -184,10 +184,10 @@ export function PrivacyPolicyPage() {
           <p>We process your personal information strictly for legitimate real-estate advisory and customer support purposes, including:</p>
           <ul>
             <li>
-              <strong>Responding to Property Inquiries:</strong> Contacting you to provide verified details, carpet areas, pricing breakdowns, and developer credentials for projects you requested.
+              <strong>Responding to Property Inquiries:</strong> Contacting you to provide verified details, carpet areas, pricing breakdowns, and project credentials for projects you requested.
             </li>
             <li>
-              <strong>Facilitating Site Visits & Consultations:</strong> Coordinating private site visits and architectural consultations with authorized partner developers upon your request.
+              <strong>Facilitating Site Visits & Consultations:</strong> Coordinating private site visits and architectural consultations with authorized project partners upon your request.
             </li>
             <li>
               <strong>Understanding Property Preferences:</strong> Matching your stated housing criteria with relevant, verified residential inventory across Pune.
@@ -230,7 +230,7 @@ export function PrivacyPolicyPage() {
           <p>We disclose personal data only under the following defined circumstances:</p>
           <ul>
             <li>
-              <strong>Authorized Partner Developers:</strong> When you express interest in a specific project or request a site visit, your contact details and specified preferences are shared with the verified development partner’s sales desk solely to facilitate your requested inquiry.
+              <strong>Authorized Project Partners:</strong> When you express interest in a specific project or request a site visit, your contact details and specified preferences are shared with the verified project partner’s sales desk solely to facilitate your requested inquiry.
             </li>
             <li>
               <strong>Infrastructure Service Providers:</strong> Trusted technical partners providing database hosting, cloud compute infrastructure, and media delivery under strict confidentiality and security terms.

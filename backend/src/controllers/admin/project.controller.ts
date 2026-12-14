@@ -37,7 +37,7 @@ export async function createProjectController(
   try {
     const body = req.body;
     const response = await createProject({
-      developerId: body.developerId as string,
+      areaId: body.areaId as string,
       name: body.name as string,
       slug: body.slug as string,
       description: body.description as string | undefined,

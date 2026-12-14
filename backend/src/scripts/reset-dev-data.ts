@@ -121,7 +121,7 @@ async function main() {
     deletedAmenities,
     deletedConfigs,
     deletedProjects,
-    deletedDevelopers,
+    deletedAreas,
   ] = await prisma.$transaction([
     prisma.media.deleteMany({}),
     prisma.lead.deleteMany({}),
@@ -129,7 +129,7 @@ async function main() {
     prisma.projectAmenity.deleteMany({}),
     prisma.configuration.deleteMany({}),
     prisma.project.deleteMany({}),
-    prisma.developer.deleteMany({}),
+    prisma.area.deleteMany({}),
   ]);
 
   console.log("\n==================================================");
@@ -142,12 +142,12 @@ async function main() {
     "Project Amenities": deletedAmenities.count,
     "Configurations": deletedConfigs.count,
     "Projects": deletedProjects.count,
-    "Developers": deletedDevelopers.count,
+    "Areas": deletedAreas.count,
   });
 
   // 4. Final Auth & Entity State Verification
   const remainingAdmins = await prisma.admin.count();
-  const remainingDevelopers = await prisma.developer.count();
+  const remainingAreas = await prisma.area.count();
   const remainingProjects = await prisma.project.count();
   const remainingConfigs = await prisma.configuration.count();
   const remainingMedia = await prisma.media.count();
@@ -156,7 +156,7 @@ async function main() {
   console.log("FINAL DATABASE STATE");
   console.log("==================================================");
   console.log(`Admin Users Remaining (PRESERVED): ${remainingAdmins}`);
-  console.log(`Developers Remaining:               ${remainingDevelopers}`);
+  console.log(`Areas Remaining:                   ${remainingAreas}`);
   console.log(`Projects Remaining:                 ${remainingProjects}`);
   console.log(`Configurations Remaining:           ${remainingConfigs}`);
   console.log(`Media Records Remaining:            ${remainingMedia}`);

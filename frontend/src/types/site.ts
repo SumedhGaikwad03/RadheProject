@@ -41,8 +41,8 @@ export type HomeMedia = {
     | "FLOOR_PLAN"
     | "BROCHURE"
     | "PROJECT_VIDEO"
-    | "DEVELOPER_BANNER"
-    | "DEVELOPER_HERO";
+    | "AREA_BANNER"
+    | "AREA_HERO";
   title: string | null;
   url: string;
   thumbnailUrl: string | null;
@@ -65,7 +65,7 @@ export type FeaturedProject = {
     | "READY_TO_MOVE"
     | "COMPLETED"
     | "SOLD_OUT";
-  developer: {
+  area: {
     id: string;
     name: string;
     slug: string;
@@ -73,7 +73,7 @@ export type FeaturedProject = {
   heroImage: SiteHeroImage;
 };
 
-export type SiteDeveloper = {
+export type SiteArea = {
   id: string;
   name: string;
   slug: string;
@@ -113,5 +113,5 @@ export type Site = {
   firmProfile?: FirmProfile;
   homeMedia: HomeMedia[];
   featuredProjects: FeaturedProject[];
-  developers?: SiteDeveloper[];
+  areas?: SiteArea[];
 };

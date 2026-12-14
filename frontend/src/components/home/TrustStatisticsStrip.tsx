@@ -3,24 +3,24 @@
  * Editorial trust and statistics strip displayed directly below the homepage hero.
  *
  * FLOW:
- * Homepage Journey Flow: HomePage -> AtmosphericHero -> TrustStatisticsStrip -> ExploreDevelopers.
+ * Homepage Journey Flow: HomePage -> AtmosphericHero -> TrustStatisticsStrip -> ExploreAreas.
  *
  * RESPONSIBILITY:
- * Displays verified platform pillars and metrics (Curated Developers, Prime Developments,
+ * Displays verified platform pillars and metrics (Curated Areas, Prime Developments,
  * 20+ Years Advisory Leadership, Consultation-Driven Model) on a soft ivory canvas
  * with refined typography and warm sand separators.
  */
 
 type TrustStatisticsStripProps = {
-  developerCount?: number;
+  areaCount?: number;
   projectCount?: number;
 };
 
 export function TrustStatisticsStrip({
-  developerCount = 0,
+  areaCount = 0,
   projectCount = 0,
 }: TrustStatisticsStripProps) {
-  const devDisplay = developerCount > 0 ? `${developerCount}+` : "Top";
+  const devDisplay = areaCount > 0 ? `${areaCount}+` : "Top";
   const projDisplay = projectCount > 0 ? `${projectCount}+` : "Curated";
 
   return (

@@ -309,7 +309,7 @@ export function LeadsPage() {
                   </>
                 ) : (
                   <>
-                    <p>{lead.developer?.name ?? "—"}</p>
+                    <p>{lead.area?.name ?? "—"}</p>
                     <p>{lead.project?.name ?? "General enquiry"}</p>
                     <p>{lead.configuration?.name ?? "—"}</p>
                   </>

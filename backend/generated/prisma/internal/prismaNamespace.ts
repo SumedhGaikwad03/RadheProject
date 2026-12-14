@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.9.1
- * Query Engine version: e922089b7d7502aff4249d5da3420f6fa55fc6ad
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.9.1",
-  engine: "e922089b7d7502aff4249d5da3420f6fa55fc6ad"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 /**
@@ -397,7 +397,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  Developer: 'Developer',
+  Area: 'Area',
   Configuration: 'Configuration',
   Project: 'Project',
   ProjectHighlight: 'ProjectHighlight',
@@ -426,81 +426,81 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "developer" | "configuration" | "project" | "projectHighlight" | "projectAmenity" | "media" | "lead" | "admin" | "pushSubscription" | "passwordResetToken" | "firmContact" | "firmProfile" | "rentalEnquiry" | "rentalProperty"
+    modelProps: "area" | "configuration" | "project" | "projectHighlight" | "projectAmenity" | "media" | "lead" | "admin" | "pushSubscription" | "passwordResetToken" | "firmContact" | "firmProfile" | "rentalEnquiry" | "rentalProperty"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
-    Developer: {
-      payload: Prisma.$DeveloperPayload<ExtArgs>
-      fields: Prisma.DeveloperFieldRefs
+    Area: {
+      payload: Prisma.$AreaPayload<ExtArgs>
+      fields: Prisma.AreaFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.DeveloperFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload> | null
+          args: Prisma.AreaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.DeveloperFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>
+          args: Prisma.AreaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>
         }
         findFirst: {
-          args: Prisma.DeveloperFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload> | null
+          args: Prisma.AreaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.DeveloperFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>
+          args: Prisma.AreaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>
         }
         findMany: {
-          args: Prisma.DeveloperFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>[]
+          args: Prisma.AreaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>[]
         }
         create: {
-          args: Prisma.DeveloperCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>
+          args: Prisma.AreaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>
         }
         createMany: {
-          args: Prisma.DeveloperCreateManyArgs<ExtArgs>
+          args: Prisma.AreaCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.DeveloperCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>[]
+          args: Prisma.AreaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>[]
         }
         delete: {
-          args: Prisma.DeveloperDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>
+          args: Prisma.AreaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>
         }
         update: {
-          args: Prisma.DeveloperUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>
+          args: Prisma.AreaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>
         }
         deleteMany: {
-          args: Prisma.DeveloperDeleteManyArgs<ExtArgs>
+          args: Prisma.AreaDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.DeveloperUpdateManyArgs<ExtArgs>
+          args: Prisma.AreaUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.DeveloperUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>[]
+          args: Prisma.AreaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>[]
         }
         upsert: {
-          args: Prisma.DeveloperUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeveloperPayload>
+          args: Prisma.AreaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AreaPayload>
         }
         aggregate: {
-          args: Prisma.DeveloperAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateDeveloper>
+          args: Prisma.AreaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateArea>
         }
         groupBy: {
-          args: Prisma.DeveloperGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.DeveloperGroupByOutputType>[]
+          args: Prisma.AreaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AreaGroupByOutputType>[]
         }
         count: {
-          args: Prisma.DeveloperCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.DeveloperCountAggregateOutputType> | number
+          args: Prisma.AreaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AreaCountAggregateOutputType> | number
         }
       }
     }
@@ -1505,7 +1505,7 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const DeveloperScalarFieldEnum = {
+export const AreaScalarFieldEnum = {
   id: 'id',
   name: 'name',
   slug: 'slug',
@@ -1517,7 +1517,7 @@ export const DeveloperScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type DeveloperScalarFieldEnum = (typeof DeveloperScalarFieldEnum)[keyof typeof DeveloperScalarFieldEnum]
+export type AreaScalarFieldEnum = (typeof AreaScalarFieldEnum)[keyof typeof AreaScalarFieldEnum]
 
 
 export const ConfigurationScalarFieldEnum = {
@@ -1539,7 +1539,7 @@ export type ConfigurationScalarFieldEnum = (typeof ConfigurationScalarFieldEnum)
 
 export const ProjectScalarFieldEnum = {
   id: 'id',
-  developerId: 'developerId',
+  areaId: 'areaId',
   name: 'name',
   slug: 'slug',
   description: 'description',
@@ -1583,7 +1583,7 @@ export type ProjectAmenityScalarFieldEnum = (typeof ProjectAmenityScalarFieldEnu
 
 export const MediaScalarFieldEnum = {
   id: 'id',
-  developerId: 'developerId',
+  areaId: 'areaId',
   projectId: 'projectId',
   configurationId: 'configurationId',
   context: 'context',
@@ -1611,7 +1611,7 @@ export const LeadScalarFieldEnum = {
   name: 'name',
   phone: 'phone',
   email: 'email',
-  developerId: 'developerId',
+  areaId: 'areaId',
   projectId: 'projectId',
   configurationId: 'configurationId',
   createdById: 'createdById',
@@ -2155,7 +2155,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
-  developer?: Prisma.DeveloperOmit
+  area?: Prisma.AreaOmit
   configuration?: Prisma.ConfigurationOmit
   project?: Prisma.ProjectOmit
   projectHighlight?: Prisma.ProjectHighlightOmit

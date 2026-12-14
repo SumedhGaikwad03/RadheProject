@@ -228,7 +228,7 @@ export function AdminLayout({
             <div className="admin-drawer-nav-section">
               <span className="admin-drawer-section-title">Management</span>
               <div className="admin-drawer-links">
-                <NavLink to="/admin/developers" onClick={closeDrawer}>
+                <NavLink to="/admin/areas" onClick={closeDrawer}>
                   Areas
                 </NavLink>
                 <NavLink to="/admin/media" onClick={closeDrawer}>
@@ -323,7 +323,7 @@ export function AdminLayout({
                 className={`admin-secondary-nav ${isMoreOpen ? "is-open" : ""}`}
                 role="menu"
               >
-                <NavLink to="/admin/developers" role="menuitem" onClick={closeMore}>
+                <NavLink to="/admin/areas" role="menuitem" onClick={closeMore}>
                   Areas
                 </NavLink>
                 <NavLink to="/admin/media" role="menuitem" onClick={closeMore}>

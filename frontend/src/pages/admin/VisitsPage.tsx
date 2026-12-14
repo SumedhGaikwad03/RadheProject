@@ -197,11 +197,11 @@ export function VisitsPage() {
             {visit.project ? (
               <div className="admin-visit-project-info">
                 <strong className="admin-visit-project-name">{visit.project.name}</strong>
-                {[visit.developer?.name, visit.configuration?.name]
+                {[visit.area?.name, visit.configuration?.name]
                   .filter(Boolean)
                   .join(" · ") && (
                   <span className="admin-visit-project-meta">
-                    {[visit.developer?.name, visit.configuration?.name]
+                    {[visit.area?.name, visit.configuration?.name]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>

@@ -17,14 +17,14 @@ const leadSelect = {
   name: true,
   phone: true,
   email: true,
-  developerId: true,
+  areaId: true,
   projectId: true,
   configurationId: true,
   createdById: true,
   ownerId: true,
   createdBy: { select: { id: true, name: true, email: true, role: true } },
   owner: { select: { id: true, name: true, email: true, role: true } },
-  developer: { select: { id: true, name: true, slug: true } },
+  area: { select: { id: true, name: true, slug: true } },
   project: { select: { id: true, name: true, slug: true } },
   configuration: { select: { id: true, name: true } },
   message: true,
@@ -41,7 +41,7 @@ export type LeadFindManyOptions = {
   limit?: number;
   search?: string;
   status?: LeadStatus;
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
   ownerId?: string;
@@ -52,7 +52,7 @@ export type LeadUpdateData = {
   name?: string;
   phone?: string;
   email?: string | null;
-  developerId?: string | null;
+  areaId?: string | null;
   projectId?: string | null;
   configurationId?: string | null;
   message?: string | null;
@@ -68,7 +68,7 @@ export class LeadRepository {
     name: string;
     phone: string;
     email?: string;
-    developerId?: string;
+    areaId?: string;
     projectId?: string;
     configurationId?: string;
     createdById?: string | null;
@@ -92,8 +92,8 @@ export class LeadRepository {
     if (options?.status) {
       where.status = options.status;
     }
-    if (options?.developerId) {
-      where.developerId = options.developerId;
+    if (options?.areaId) {
+      where.areaId = options.areaId;
     }
     if (options?.projectId) {
       where.projectId = options.projectId;
@@ -118,7 +118,7 @@ export class LeadRepository {
             { email: { contains: token, mode: "insensitive" } },
             { message: { contains: token, mode: "insensitive" } },
             { notes: { contains: token, mode: "insensitive" } },
-            { developer: { name: { contains: token, mode: "insensitive" } } },
+            { area: { name: { contains: token, mode: "insensitive" } } },
             { project: { name: { contains: token, mode: "insensitive" } } },
             { project: { locationName: { contains: token, mode: "insensitive" } } },
             { configuration: { name: { contains: token, mode: "insensitive" } } },

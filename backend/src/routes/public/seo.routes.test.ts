@@ -23,16 +23,16 @@ describe("SEO Route-Level Cache and Error Hardening Tests", () => {
   // Active mock implementations for the test suite
   const mockDeps: SeoRendererDependencies = {
     generateHomeHtml: async () => "<!doctype html><html><body>Home Mock</body></html>",
-    generateDeveloperHtml: async (slug: string) => {
-      if (slug === "valid-dev") {
-        return "<!doctype html><html><body>Developer Mock</body></html>";
+    generateAreaHtml: async (slug: string) => {
+      if (slug === "valid-area") {
+        return "<!doctype html><html><body>Area Mock</body></html>";
       }
-      if (slug === "error-dev") {
-        throw new Error("Simulated database failure for developer");
+      if (slug === "error-area") {
+        throw new Error("Simulated database failure for area");
       }
       return null;
     },
-    generateProjectHtml: async (_dev: string, _loc: string, proj: string) => {
+    generateProjectHtml: async (_area: string, _loc: string, proj: string) => {
       if (proj === "valid-project") {
         return "<!doctype html><html><body>Project Mock</body></html>";
       }
@@ -110,9 +110,9 @@ describe("SEO Route-Level Cache and Error Hardening Tests", () => {
     assert.match(body, /Project Mock/);
   });
 
-  // 3. Developer 200 cache policy
-  test("3. GET /seo/developer/:slug returns HTTP 200 with CACHE_POLICY_LONG", async () => {
-    const res = await fetch(`${baseUrl}/seo/developer/valid-dev`);
+  // 3. Area 200 cache policy
+  test("3. GET /seo/area/:slug returns HTTP 200 with CACHE_POLICY_LONG", async () => {
+    const res = await fetch(`${baseUrl}/seo/area/valid-area`);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("cache-control"), CACHE_POLICY_LONG);
     assert.equal(
@@ -120,7 +120,7 @@ describe("SEO Route-Level Cache and Error Hardening Tests", () => {
       "text/html; charset=utf-8",
     );
     const body = await res.text();
-    assert.match(body, /Developer Mock/);
+    assert.match(body, /Area Mock/);
   });
 
   // 4. Location 200 cache policy
@@ -162,9 +162,9 @@ describe("SEO Route-Level Cache and Error Hardening Tests", () => {
     assert.match(body, /404 Mock/);
   });
 
-  // 7. Developer 404 cache policy
-  test("7. GET /seo/developer/:slug returns HTTP 404 with CACHE_POLICY_NOT_FOUND", async () => {
-    const res = await fetch(`${baseUrl}/seo/developer/missing-dev`);
+  // 7. Area 404 cache policy
+  test("7. GET /seo/area/:slug returns HTTP 404 with CACHE_POLICY_NOT_FOUND", async () => {
+    const res = await fetch(`${baseUrl}/seo/area/missing-area`);
     assert.equal(res.status, 404);
     assert.equal(res.headers.get("cache-control"), CACHE_POLICY_NOT_FOUND);
     assert.equal(
@@ -205,8 +205,8 @@ describe("SEO Route-Level Cache and Error Hardening Tests", () => {
     }
   });
 
-  test("9b. GET /seo/developer/:slug returns HTTP 500 with CACHE_POLICY_ERROR on failure", async () => {
-    const res = await fetch(`${baseUrl}/seo/developer/error-dev`);
+  test("9b. GET /seo/area/:slug returns HTTP 500 with CACHE_POLICY_ERROR on failure", async () => {
+    const res = await fetch(`${baseUrl}/seo/area/error-area`);
     assert.equal(res.status, 500);
     assert.equal(res.headers.get("cache-control"), CACHE_POLICY_ERROR);
     const body = await res.text();
@@ -311,7 +311,7 @@ describe("SEO Route-Level Cache and Error Hardening Tests", () => {
     };
 
     try {
-      const res = await fetch(`${baseUrl}/seo/developer/non-existent-entity`);
+      const res = await fetch(`${baseUrl}/seo/area/non-existent-entity`);
       assert.equal(res.status, 500);
       assert.equal(res.headers.get("cache-control"), CACHE_POLICY_ERROR);
       const body = await res.text();

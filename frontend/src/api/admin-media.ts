@@ -8,7 +8,7 @@
  * RESPONSIBILITY:
  * Encapsulates HTTP client operations for admin media:
  * - Uploads files and metadata as multipart/form-data.
- * - Retrieves media filtered by context, developer, project, or configuration.
+ * - Retrieves media filtered by context, area, project, or configuration.
  * - Updates media metadata and toggles isActive publication status.
  */
 
@@ -29,8 +29,8 @@ export function uploadMedia(input: MediaUploadInput) {
   formData.append("type", input.type);
   formData.append("category", input.category);
 
-  if (input.developerId) {
-    formData.append("developerId", input.developerId);
+  if (input.areaId) {
+    formData.append("areaId", input.areaId);
   }
 
   if (input.projectId) {
@@ -96,11 +96,11 @@ export function getHomeMedia(slot?: string) {
   );
 }
 
-export function getDeveloperMedia(
-  developerId: string,
+export function getAreaMedia(
+  areaId: string,
 ) {
   return adminRequest<AdminMediaListResponse>(
-    `/admin/media/developer/${developerId}`,
+    `/admin/media/area/${areaId}`,
   );
 }
 

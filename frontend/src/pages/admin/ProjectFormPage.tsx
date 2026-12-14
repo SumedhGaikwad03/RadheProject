@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Manages the form lifecycle for creating a new project or editing an existing project,
- * including developer selection, location fields, status enum, publication status controls,
+ * including area selection, location fields, status enum, publication status controls,
  * project highlight authoring, slug conflict error handling, and structured project amenities CRUD management.
  */
 
@@ -15,7 +15,7 @@ import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AdminApiError } from "../../api/admin-client";
-import { getDevelopers } from "../../api/admin-developers";
+import { getAreas } from "../../api/admin-areas";
 import {
   createProject,
   createProjectAmenity,
@@ -29,7 +29,7 @@ import {
 } from "../../api/admin-projects";
 import { AdminLayout } from "../../components/admin/AdminLayout";
 import { ProjectWorkspaceNav } from "../../components/admin/ProjectWorkspaceNav";
-import type { AdminDeveloper, PublishStatus } from "../../types/admin-developer";
+import type { AdminArea, PublishStatus } from "../../types/admin-area";
 import type {
   AdminProject,
   AdminProjectInput,
@@ -39,7 +39,7 @@ import type {
 } from "../../types/admin-project";
 
 type FormState = {
-  developerId: string;
+  areaId: string;
   name: string;
   slug: string;
   description: string;
@@ -61,7 +61,7 @@ const statuses: ProjectStatus[] = [
 ];
 
 const emptyForm: FormState = {
-  developerId: "",
+  areaId: "",
   name: "",
   slug: "",
   description: "",
@@ -74,13 +74,13 @@ const emptyForm: FormState = {
   publishStatus: "DRAFT",
 };
 
-function errorMessage(error: unknown, context: "list" | "load" | "save" | "developers") {
+function errorMessage(error: unknown, context: "list" | "load" | "save" | "areas") {
   if (!(error instanceof AdminApiError)) return "Something went wrong. Please try again.";
   if (error.status === 400) return "Please check the project details and try again.";
   if (error.status === 404) {
-    if (context === "developers") return "Area not found.";
+    if (context === "areas") return "Area not found.";
     if (context === "load") return "Project not found.";
-    if (context === "save") return "Project or developer not found.";
+    if (context === "save") return "Project or area not found.";
   }
   if (error.status === 409) return "That project slug is already in use.";
   if (error.status === null) return "Unable to reach the server. Please try again.";
@@ -91,7 +91,7 @@ function errorMessage(error: unknown, context: "list" | "load" | "save" | "devel
 
 function toForm(project: AdminProject): FormState {
   return {
-    developerId: project.developerId,
+    areaId: project.areaId,
     name: project.name,
     slug: project.slug,
     description: project.description ?? "",
@@ -107,7 +107,7 @@ function toForm(project: AdminProject): FormState {
 
 function cleanPayload(form: FormState): AdminProjectInput {
   const payload: AdminProjectInput = {
-    developerId: form.developerId,
+    areaId: form.areaId,
     name: form.name.trim(),
     slug: form.slug.trim(),
     locationName: form.locationName.trim(),
@@ -127,14 +127,14 @@ export function ProjectFormPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [form, setForm] = useState<FormState>(emptyForm);
-  const [developers, setDevelopers] = useState<AdminDeveloper[]>([]);
+  const [areas, setAreas] = useState<AdminArea[]>([]);
   const [isLoading, setIsLoading] = useState(Boolean(id));
-  const [isLoadingDevelopers, setIsLoadingDevelopers] = useState(true);
+  const [isLoadingAreas, setIsLoadingAreas] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [initialForm, setInitialForm] = useState<FormState>(emptyForm);
-  const [developerError, setDeveloperError] = useState<string | null>(null);
+  const [areaError, setAreaError] = useState<string | null>(null);
 
   // Amenity Management State
   const [amenities, setAmenities] = useState<ProjectAmenity[]>([]);
@@ -152,15 +152,15 @@ export function ProjectFormPage() {
 
   useEffect(() => {
     let active = true;
-    getDevelopers()
+    getAreas()
       .then((response) => {
-        if (active) setDevelopers(response.data);
+        if (active) setAreas(response.data);
       })
       .catch((requestError: unknown) => {
-        if (active) setDeveloperError(errorMessage(requestError, "developers"));
+        if (active) setAreaError(errorMessage(requestError, "areas"));
       })
       .finally(() => {
-        if (active) setIsLoadingDevelopers(false);
+        if (active) setIsLoadingAreas(false);
       });
     return () => {
       active = false;
@@ -194,7 +194,7 @@ export function ProjectFormPage() {
   }, [id]);
 
   useEffect(() => {
-    if (!isLoading && !isLoadingDevelopers && location.hash === "#highlights") {
+    if (!isLoading && !isLoadingAreas && location.hash === "#highlights") {
       const el = document.getElementById("highlights");
       if (el) {
         requestAnimationFrame(() => {
@@ -202,7 +202,7 @@ export function ProjectFormPage() {
         });
       }
     }
-  }, [isLoading, isLoadingDevelopers, location.hash]);
+  }, [isLoading, isLoadingAreas, location.hash]);
 
   function setField<K extends keyof FormState>(field: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -291,7 +291,7 @@ export function ProjectFormPage() {
     setError(null);
     setSuccess(null);
     const payload = cleanPayload(form);
-    if (!payload.developerId) {
+    if (!payload.areaId) {
       setError("Select an area before saving the project.");
       return;
     }
@@ -392,7 +392,7 @@ export function ProjectFormPage() {
     }
   }
 
-  if (isLoading || isLoadingDevelopers) {
+  if (isLoading || isLoadingAreas) {
     return <AdminLayout><p>Loading project...</p></AdminLayout>;
   }
 
@@ -415,8 +415,8 @@ export function ProjectFormPage() {
           projectName={form.name}
           active={activeNav}
           previewHref={
-            form.developerId && form.slug && form.locationSlug
-              ? `/${developers.find((developer) => developer.id === form.developerId)?.slug ?? ""}/${form.locationSlug}/${form.slug}`
+            form.areaId && form.slug && form.locationSlug
+              ? `/${areas.find((area) => area.id === form.areaId)?.slug ?? ""}/${form.locationSlug}/${form.slug}`
               : undefined
           }
         />
@@ -431,8 +431,8 @@ export function ProjectFormPage() {
             <div><strong>Project details</strong><span className="admin-status-ready">Ready to edit</span></div>
             <div>
               <strong>Publication</strong>
-              <span className={form.publishStatus === "PUBLISHED" ? (developers.find((d) => d.id === form.developerId)?.publishStatus === "DRAFT" ? "admin-status-warning" : "admin-status-ready") : "admin-status-draft"}>
-                {form.publishStatus === "PUBLISHED" ? (developers.find((d) => d.id === form.developerId)?.publishStatus === "DRAFT" ? "Active (Parent Inactive)" : "Active") : "Inactive"}
+              <span className={form.publishStatus === "PUBLISHED" ? (areas.find((d) => d.id === form.areaId)?.publishStatus === "DRAFT" ? "admin-status-warning" : "admin-status-ready") : "admin-status-draft"}>
+                {form.publishStatus === "PUBLISHED" ? (areas.find((d) => d.id === form.areaId)?.publishStatus === "DRAFT" ? "Active (Parent Inactive)" : "Active") : "Inactive"}
               </span>
             </div>
             <div><strong>Highlights</strong><span>{highlights.length ? `${highlights.length} added` : "Optional · none added"}</span></div>
@@ -442,26 +442,26 @@ export function ProjectFormPage() {
       )}
       {error && <p role="alert">{error}</p>}
       {success && <p role="status">{success}</p>}
-      {developerError && <p role="alert">{developerError}</p>}
-      {!developerError && developers.length === 0 && (
+      {areaError && <p role="alert">{areaError}</p>}
+      {!areaError && areas.length === 0 && (
         <p role="alert">No areas available. Create an area first.</p>
       )}
 
-      {form.publishStatus === "PUBLISHED" && developers.find((d) => d.id === form.developerId)?.publishStatus === "DRAFT" && (
+      {form.publishStatus === "PUBLISHED" && areas.find((d) => d.id === form.areaId)?.publishStatus === "DRAFT" && (
         <div className="admin-warning-callout" role="status" style={{ margin: "1rem 0" }}>
           <p>
             <strong>Parent Area Inactive:</strong> Project is marked Active, but its area (
-            <em>{developers.find((d) => d.id === form.developerId)?.name}</em>) is inactive. The project is currently not publicly visible.
+            <em>{areas.find((d) => d.id === form.areaId)?.name}</em>) is inactive. The project is currently not publicly visible.
           </p>
         </div>
       )}
 
       <form className="admin-project-form" onSubmit={handleSubmit}>
-        <label>Area<select required value={form.developerId} onChange={(event) => setField("developerId", event.target.value)} disabled={developers.length === 0}>
+        <label>Area<select required value={form.areaId} onChange={(event) => setField("areaId", event.target.value)} disabled={areas.length === 0}>
           <option value="">Select an area</option>
-          {developers.map((developer) => (
-            <option key={developer.id} value={developer.id}>
-              {developer.name} {developer.publishStatus === "DRAFT" ? "(Inactive)" : ""}
+          {areas.map((area) => (
+            <option key={area.id} value={area.id}>
+              {area.name} {area.publishStatus === "DRAFT" ? "(Inactive)" : ""}
             </option>
           ))}
         </select></label>
@@ -496,7 +496,7 @@ export function ProjectFormPage() {
           </small>
         </label>
         <label className="admin-checkbox"><input type="checkbox" checked={form.featured} onChange={(event) => setField("featured", event.target.checked)} /> Featured</label>
-        <button className="admin-action admin-action--primary" type="submit" disabled={isSubmitting || isHighlightsSubmitting || developers.length === 0}>{isSubmitting ? "Saving..." : "Save Project"}</button>
+        <button className="admin-action admin-action--primary" type="submit" disabled={isSubmitting || isHighlightsSubmitting || areas.length === 0}>{isSubmitting ? "Saving..." : "Save Project"}</button>
       </form>
 
       <section className="admin-highlights-section" id="highlights">

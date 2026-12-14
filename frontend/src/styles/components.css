@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Centralize genuinely reused visual primitives (such as fallback placeholders)
- * across multiple domain contexts (e.g. Developer and Home project cards).
+ * across multiple domain contexts (e.g. Area and Home project cards).
  */
 
 .project-image-fallback {

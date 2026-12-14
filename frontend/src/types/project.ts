@@ -6,7 +6,7 @@
  * Public Project Discovery Flow
  *
  * RESPONSIBILITY:
- * Defines TypeScript types for Project aggregate, Developer summary, Location,
+ * Defines TypeScript types for Project aggregate, Area summary, Location,
  * Configuration, Highlights, Amenities, and Media models.
  */
 
@@ -28,8 +28,8 @@ export type MediaCategory =
   | "FLOOR_PLAN"
   | "BROCHURE"
   | "PROJECT_VIDEO"
-  | "DEVELOPER_BANNER"
-  | "DEVELOPER_HERO";
+  | "AREA_BANNER"
+  | "AREA_HERO";
 
 export type Media = {
   id: string;
@@ -42,7 +42,7 @@ export type Media = {
   isPrimary: boolean;
 };
 
-export type Developer = {
+export type Area = {
   id: string;
   name: string;
   slug: string;
@@ -102,7 +102,7 @@ export type Project = {
 
   featured: boolean;
 
-  developer: Developer;
+  area: Area;
 
   highlights: ProjectHighlight[];
 

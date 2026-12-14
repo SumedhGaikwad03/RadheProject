@@ -5,11 +5,11 @@
  *
  * POLICIES:
  * - CACHE_POLICY_CATALOG: 60s client TTL, 12h edge CDN TTL, 7d stale-while-revalidate.
- *   Used for public catalog entities (site config, developers, projects, search catalog).
+ *   Used for public catalog entities (site config, areas, projects, search catalog).
  * - CACHE_POLICY_SEARCH: 0s client TTL, 5m edge CDN TTL, 1h stale-while-revalidate.
  *   Used for public natural language property search query results.
  * - CACHE_POLICY_NOT_FOUND: 0s client TTL, 60s edge CDN TTL, must-revalidate.
- *   Used for explicitly handled public 404s (e.g. unpublished or missing project/developer).
+ *   Used for explicitly handled public 404s (e.g. unpublished or missing project/area).
  * - CACHE_POLICY_PRIVATE: strictly un-cacheable across all public and shared caches.
  *   Used for authenticated administrative routes, session states, and user submissions.
  * - CACHE_POLICY_ERROR: strictly un-cacheable error response policy.

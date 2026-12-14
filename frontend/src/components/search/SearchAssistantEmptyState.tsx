@@ -26,7 +26,7 @@ export function SearchAssistantEmptyState({
   const hasBhk = query?.bhk !== undefined;
   const hasLocation = Boolean(query?.locationSlug);
   const hasPrice = Boolean(query?.maxPrice);
-  const hasDeveloper = Boolean(query?.developerSlug);
+  const hasArea = Boolean(query?.areaSlug);
   const hasStatus = Boolean(query?.projectStatus);
   const hasAvailability = Boolean(query?.availabilityStatus);
 
@@ -71,10 +71,10 @@ export function SearchAssistantEmptyState({
           </button>
         )}
 
-        {hasDeveloper && (
+        {hasArea && (
           <button
             type="button"
-            onClick={() => onRemoveAttribute("developerSlug")}
+            onClick={() => onRemoveAttribute("areaSlug")}
             className="rule-option-btn rule-option-btn--list recovery-action-btn"
           >
             <span className="rule-option-label">Any area</span>

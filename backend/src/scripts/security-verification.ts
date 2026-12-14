@@ -200,7 +200,7 @@ async function runTests() {
         body: JSON.stringify({
           url: "https://example.com/image.jpg",
           context: "HOME",
-          developerId: "attacker-supplied-developer-id", // HOME context cannot have developerId
+          areaId: "attacker-supplied-area-id", // HOME context cannot have areaId
           type: "IMAGE",
           category: "HERO",
         }),
@@ -251,24 +251,24 @@ async function runTests() {
       );
     }
 
-    // 13. Stored XSS URL validation in Developer endpoint -> 400
+    // 13. Stored XSS URL validation in Area endpoint -> 400
     {
-      const res = await fetch(`${baseUrl}/api/admin/developers`, {
+      const res = await fetch(`${baseUrl}/api/admin/areas`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${validToken}`,
         },
         body: JSON.stringify({
-          name: "XSS Developer",
-          slug: "xss-developer",
+          name: "XSS Area",
+          slug: "xss-area",
           websiteUrl: "javascript:alert(document.cookie)", // Malicious XSS URI scheme
         }),
       });
       const data: any = await res.json();
       record(
-        "13. Malicious javascript: URL rejected in developer creation (400)",
-        res.status === 400 && data.error?.code === "INVALID_DEVELOPER_REQUEST",
+        "13. Malicious javascript: URL rejected in area creation (400)",
+        res.status === 400 && data.error?.code === "INVALID_AREA_REQUEST",
         `status=${res.status}, code=${data.error?.code}`,
       );
     }

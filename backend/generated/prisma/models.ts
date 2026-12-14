@@ -8,7 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Developer.js'
+export type * from './models/Area.js'
 export type * from './models/Configuration.js'
 export type * from './models/Project.js'
 export type * from './models/ProjectHighlight.js'

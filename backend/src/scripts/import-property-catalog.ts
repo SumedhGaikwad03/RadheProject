@@ -70,7 +70,7 @@ export interface ImportProjectInput {
   media?: ImportMediaInput[];
 }
 
-export interface ImportDeveloperInput {
+export interface ImportAreaInput {
   name: string;
   slug: string;
   description: string;
@@ -84,12 +84,12 @@ export interface ImportDeveloperInput {
 export interface CatalogImportOptions {
   dryRun: boolean;
   strictProductionChecks?: boolean;
-  data: ImportDeveloperInput[];
+  data: ImportAreaInput[];
 }
 
 export interface ImportSummaryReport {
   dryRun: boolean;
-  developers: { created: number; matched: number; skipped: number };
+  areas: { created: number; matched: number; skipped: number };
   projects: { created: number; matched: number; skipped: number };
   highlights: { created: number; matched: number; skipped: number };
   amenities: { created: number; matched: number; skipped: number };
@@ -127,7 +127,7 @@ export async function runCatalogImport(
   const { dryRun, strictProductionChecks = true, data } = options;
   const report: ImportSummaryReport = {
     dryRun,
-    developers: { created: 0, matched: 0, skipped: 0 },
+    areas: { created: 0, matched: 0, skipped: 0 },
     projects: { created: 0, matched: 0, skipped: 0 },
     highlights: { created: 0, matched: 0, skipped: 0 },
     amenities: { created: 0, matched: 0, skipped: 0 },
@@ -145,83 +145,83 @@ export async function runCatalogImport(
   console.log("================================================================================");
   console.log(`Target Database: ${maskedUrl}`);
   console.log(`Execution Mode:  ${dryRun ? "SIMULATION (0 writes to database)" : "ACTIVE PERSISTENCE"}`);
-  console.log(`Input Developers: ${data.length}\n`);
+  console.log(`Input Areas: ${data.length}\n`);
 
-  for (const devInput of data) {
-    // 1. Validate Developer
-    if (!devInput.name || typeof devInput.name !== "string" || devInput.name.trim() === "") {
-      report.validationErrors.push(`Developer missing valid name: ${JSON.stringify(devInput)}`);
-      report.developers.skipped++;
+  for (const areaInput of data) {
+    // 1. Validate Area
+    if (!areaInput.name || typeof areaInput.name !== "string" || areaInput.name.trim() === "") {
+      report.validationErrors.push(`Area missing valid name: ${JSON.stringify(areaInput)}`);
+      report.areas.skipped++;
       continue;
     }
 
-    if (!devInput.slug || typeof devInput.slug !== "string" || devInput.slug.trim() === "") {
-      report.validationErrors.push(`Developer "${devInput.name}" is missing a unique slug.`);
-      report.developers.skipped++;
+    if (!areaInput.slug || typeof areaInput.slug !== "string" || areaInput.slug.trim() === "") {
+      report.validationErrors.push(`Area "${areaInput.name}" is missing a unique slug.`);
+      report.areas.skipped++;
       continue;
     }
 
-    if (devInput.websiteUrl && !isValidHttpUrl(devInput.websiteUrl)) {
-      report.validationErrors.push(`Developer "${devInput.name}" has an invalid websiteUrl: ${devInput.websiteUrl}`);
-      report.developers.skipped++;
+    if (areaInput.websiteUrl && !isValidHttpUrl(areaInput.websiteUrl)) {
+      report.validationErrors.push(`Area "${areaInput.name}" has an invalid websiteUrl: ${areaInput.websiteUrl}`);
+      report.areas.skipped++;
       continue;
     }
 
     if (strictProductionChecks && !dryRun) {
-      if (isPlaceholderContent(devInput.name) || isPlaceholderContent(devInput.description)) {
+      if (isPlaceholderContent(areaInput.name) || isPlaceholderContent(areaInput.description)) {
         report.validationErrors.push(
-          `Developer "${devInput.name}" contains placeholder/unverified data. Live write aborted.`,
+          `Area "${areaInput.name}" contains placeholder/unverified data. Live write aborted.`,
         );
-        report.developers.skipped++;
+        report.areas.skipped++;
         continue;
       }
     }
 
-    const existingDev = await prisma.developer.findUnique({
-      where: { slug: devInput.slug },
+    const existingArea = await prisma.area.findUnique({
+      where: { slug: areaInput.slug },
     });
 
-    let developerId: string;
+    let areaId: string;
 
-    if (existingDev) {
-      report.developers.matched++;
-      developerId = existingDev.id;
-      console.log(`[DEVELOPER: MATCH] "${devInput.name}" (slug: ${devInput.slug}) -> ID: ${developerId}`);
+    if (existingArea) {
+      report.areas.matched++;
+      areaId = existingArea.id;
+      console.log(`[AREA: MATCH] "${areaInput.name}" (slug: ${areaInput.slug}) -> ID: ${areaId}`);
     } else {
-      report.developers.created++;
-      console.log(`[DEVELOPER: NEW]   "${devInput.name}" (slug: ${devInput.slug}) will be created.`);
+      report.areas.created++;
+      console.log(`[AREA: NEW]   "${areaInput.name}" (slug: ${areaInput.slug}) will be created.`);
       if (!dryRun) {
-        const created = await prisma.developer.create({
+        const created = await prisma.area.create({
           data: {
-            name: devInput.name.trim(),
-            slug: devInput.slug.trim(),
-            description: devInput.description?.trim() ?? null,
-            websiteUrl: devInput.websiteUrl?.trim() ?? null,
-            logoUrl: devInput.logoUrl?.trim() ?? null,
-            publishStatus: devInput.publishStatus ?? "PUBLISHED",
+            name: areaInput.name.trim(),
+            slug: areaInput.slug.trim(),
+            description: areaInput.description?.trim() ?? null,
+            websiteUrl: areaInput.websiteUrl?.trim() ?? null,
+            logoUrl: areaInput.logoUrl?.trim() ?? null,
+            publishStatus: areaInput.publishStatus ?? "PUBLISHED",
           },
         });
-        developerId = created.id;
+        areaId = created.id;
       } else {
-        developerId = `simulated-dev-${devInput.slug}`;
+        areaId = `simulated-area-${areaInput.slug}`;
       }
     }
 
-    // Developer Media
-    if (devInput.media && Array.isArray(devInput.media)) {
-      for (const m of devInput.media) {
-        if (!isValidHttpUrl(m.url) || m.context !== "DEVELOPER") {
-          report.validationErrors.push(`Invalid developer media for "${devInput.name}": ${m.url}`);
+    // Area Media
+    if (areaInput.media && Array.isArray(areaInput.media)) {
+      for (const m of areaInput.media) {
+        if (!isValidHttpUrl(m.url) || m.context !== "AREA") {
+          report.validationErrors.push(`Invalid area media for "${areaInput.name}": ${m.url}`);
           report.media.skipped++;
           continue;
         }
 
-        const existingMedia = existingDev
+        const existingMedia = existingArea
           ? await prisma.media.findFirst({
               where: {
-                developerId: existingDev.id,
+                areaId: existingArea.id,
                 url: m.url,
-                context: "DEVELOPER",
+                context: "AREA",
               },
             })
           : null;
@@ -233,8 +233,8 @@ export async function runCatalogImport(
           if (!dryRun) {
             await prisma.media.create({
               data: {
-                developerId,
-                context: "DEVELOPER",
+                areaId,
+                context: "AREA",
                 slot: m.slot ?? null,
                 type: m.type,
                 category: m.category,
@@ -254,7 +254,7 @@ export async function runCatalogImport(
     }
 
     // 2. Process Projects
-    for (const projInput of devInput.projects || []) {
+    for (const projInput of areaInput.projects || []) {
       if (
         !projInput.name ||
         !projInput.slug ||
@@ -263,7 +263,7 @@ export async function runCatalogImport(
         !projInput.address
       ) {
         report.validationErrors.push(
-          `Project on developer "${devInput.name}" missing required fields (name, slug, location, address): ${projInput.name || "unnamed"}`,
+          `Project on area "${areaInput.name}" missing required fields (name, slug, location, address): ${projInput.name || "unnamed"}`,
         );
         report.projects.skipped++;
         continue;
@@ -294,11 +294,11 @@ export async function runCatalogImport(
       }
 
       let existingProj = null;
-      if (existingDev) {
+      if (existingArea) {
         existingProj = await prisma.project.findUnique({
           where: {
-            developerId_slug: {
-              developerId: existingDev.id,
+            areaId_slug: {
+              areaId: existingArea.id,
               slug: projInput.slug,
             },
           },
@@ -323,7 +323,7 @@ export async function runCatalogImport(
         if (!dryRun) {
           const createdProj = await prisma.project.create({
             data: {
-              developerId,
+              areaId,
               name: projInput.name.trim(),
               slug: projInput.slug.trim(),
               description: projInput.description?.trim() ?? null,
@@ -538,7 +538,7 @@ export async function runCatalogImport(
   console.log("\n--------------------------------------------------------------------------------");
   console.log(`IMPORT EXECUTION SUMMARY (${dryRun ? "DRY RUN SIMULATION" : "LIVE WRITES"})`);
   console.log("--------------------------------------------------------------------------------");
-  console.log(`  - Developers:     ${report.developers.created} new, ${report.developers.matched} existing, ${report.developers.skipped} skipped`);
+  console.log(`  - Areas:          ${report.areas.created} new, ${report.areas.matched} existing, ${report.areas.skipped} skipped`);
   console.log(`  - Projects:       ${report.projects.created} new, ${report.projects.matched} existing, ${report.projects.skipped} skipped`);
   console.log(`  - Highlights:     ${report.highlights.created} new, ${report.highlights.matched} existing, ${report.highlights.skipped} skipped`);
   console.log(`  - Amenities:      ${report.amenities.created} new, ${report.amenities.matched} existing, ${report.amenities.skipped} skipped`);
@@ -565,7 +565,7 @@ export async function runCatalogImport(
 }
 
 // Load JSON file from CLI or path
-function loadCatalogData(): ImportDeveloperInput[] {
+function loadCatalogData(): ImportAreaInput[] {
   const fileArgIndex = process.argv.indexOf("--file");
   let filePath =
     fileArgIndex !== -1 && process.argv[fileArgIndex + 1]
@@ -583,16 +583,16 @@ function loadCatalogData(): ImportDeveloperInput[] {
     console.log(`[DATA SOURCE] Loading catalog dataset from: ${filePath}`);
     const raw = fs.readFileSync(filePath, "utf-8");
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : parsed.developers || [];
+    return Array.isArray(parsed) ? parsed : parsed.areas || parsed.developers || [];
   }
 
   // Fallback to sample dry-run structure if no file is provided
   console.log("[DATA SOURCE] No custom data file specified. Using built-in sample template for dry-run simulation.");
   return [
     {
-      name: "Sample Developer",
-      slug: "sample-developer",
-      description: "Leading real estate developer with architectural landmarks across Pune.",
+      name: "Sample Area",
+      slug: "sample-area",
+      description: "Prime residential area with curated developments across Pune.",
       websiteUrl: "https://www.example.com",
       publishStatus: "PUBLISHED",
       projects: [

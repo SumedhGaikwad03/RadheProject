@@ -11,7 +11,7 @@
  * dynamic XML sitemaps, and robots.txt configuration.
  *
  * INVARIANTS:
- * - Never exposes unpublished/draft project or developer data.
+ * - Never exposes unpublished/draft project or area data.
  * - Escapes all dynamic text to prevent XSS.
  * - Safely serializes JSON-LD script blocks.
  * - Does not modify or replace client-side React SPA hydration architecture (uses createRoot).
@@ -19,7 +19,7 @@
 
 import { prisma } from "../../lib/prisma.js";
 import { projectRepository } from "../../repositories/project.repository.js";
-import { developerRepository } from "../../repositories/developer.repository.js";
+import { areaRepository } from "../../repositories/area.repository.js";
 import { getSite } from "../site.service.js";
 import { formatPublicProject } from "../project.service.js";
 
@@ -440,12 +440,12 @@ async function renderHtmlDocument(options: DocumentOptions): Promise<string> {
  * 1. Generates SEO-optimized HTML for a public project page.
  */
 export async function generateProjectHtml(
-  developerSlug: string,
+  areaSlug: string,
   locationSlug: string,
   projectSlug: string,
 ): Promise<string | null> {
   const project = await projectRepository.findPublicProject(
-    developerSlug,
+    areaSlug,
     locationSlug,
     projectSlug,
   );
@@ -454,22 +454,22 @@ export async function generateProjectHtml(
     return null;
   }
 
-  const developerName = project.developer.name;
+  const areaName = project.area.name;
   const projectName = project.name;
   const locationName = project.locationName;
-  const canonicalUrl = `${CANONICAL_ORIGIN}/${developerSlug}/${locationSlug}/${projectSlug}`;
+  const canonicalUrl = `${CANONICAL_ORIGIN}/${areaSlug}/${locationSlug}/${projectSlug}`;
 
-  const title = `${projectName} in ${locationName} by ${developerName} | ${DEFAULT_SITE_NAME}`;
+  const title = `${projectName} in ${locationName}, ${areaName} | ${DEFAULT_SITE_NAME}`;
   const description =
     project.description?.trim() ||
-    `Explore ${projectName} in ${locationName}, developed by ${developerName}. Discover configurations, floor plans, pricing, and premium amenities on Virtual Reality.`;
+    `Explore ${projectName} in ${locationName}, ${areaName}. Discover configurations, floor plans, pricing, and premium amenities on Virtual Reality.`;
 
   // Select primary hero media
   const heroMedia =
     project.media.find((m) => m.category === "HERO") ||
     project.media.find((m) => m.isPrimary) ||
     project.media[0];
-  const ogImage = heroMedia?.url || project.developer.logoUrl || DEFAULT_OG_IMAGE;
+  const ogImage = heroMedia?.url || project.area.logoUrl || DEFAULT_OG_IMAGE;
 
   // Build Schema.org structured data
   const offers = project.configurations.map((cfg) => ({
@@ -529,8 +529,8 @@ export async function generateProjectHtml(
           {
             "@type": "ListItem",
             position: 2,
-            name: developerName,
-            item: `${CANONICAL_ORIGIN}/${developerSlug}`,
+            name: areaName,
+            item: `${CANONICAL_ORIGIN}/${areaSlug}`,
           },
           {
             "@type": "ListItem",
@@ -586,14 +586,14 @@ export async function generateProjectHtml(
     <main class="project-page-main" style="max-width: 1200px; margin: 0 auto; padding: 24px;">
       <nav aria-label="Breadcrumb" style="font-size: 14px; margin-bottom: 16px;">
         <a href="/">Home</a> &gt;
-        <a href="/${escapeHtml(developerSlug)}">${escapeHtml(developerName)}</a> &gt;
+        <a href="/${escapeHtml(areaSlug)}">${escapeHtml(areaName)}</a> &gt;
         <span>${escapeHtml(projectName)}</span>
       </nav>
 
       <header style="margin-bottom: 24px;">
         <h1 style="font-size: 32px; font-weight: bold; margin-bottom: 8px;">${escapeHtml(projectName)}</h1>
         <p style="font-size: 18px; color: #4b5563;">
-          ${escapeHtml(locationName)} · Developed by <a href="/${escapeHtml(developerSlug)}">${escapeHtml(developerName)}</a>
+          ${escapeHtml(locationName)} · In <a href="/${escapeHtml(areaSlug)}">${escapeHtml(areaName)}</a>
         </p>
         <p style="font-size: 14px; color: #6b7280;">Status: ${escapeHtml(project.status)}</p>
       </header>
@@ -613,7 +613,7 @@ export async function generateProjectHtml(
   const publicProjectDto = formatPublicProject(project);
   const initialDataScript = `<script id="__INITIAL_DATA__" type="application/json">${serializeInitialData({
     type: "PROJECT",
-    key: `${developerSlug}/${locationSlug}/${projectSlug}`,
+    key: `${areaSlug}/${locationSlug}/${projectSlug}`,
     data: publicProjectDto,
   })}</script>`;
 
@@ -629,7 +629,7 @@ export async function generateProjectHtml(
   });
 }
 
-function isMahindraDeveloper(slug?: string | null, name?: string | null): boolean {
+function isFeaturedArea(slug?: string | null, name?: string | null): boolean {
   return (
     (slug?.toLowerCase().includes("mahindra") ?? false) ||
     (name?.toLowerCase().includes("mahindra") ?? false)
@@ -661,40 +661,40 @@ const FEATURED_INTERVIEW_SEO_SECTION_HTML = `<section class="home-seo-exclusive-
       </section>`;
 
 /**
- * 2. Generates SEO-optimized HTML for a public developer page.
+ * 2. Generates SEO-optimized HTML for a public area page.
  */
-export async function generateDeveloperHtml(
-  developerSlug: string,
+export async function generateAreaHtml(
+  areaSlug: string,
 ): Promise<string | null> {
-  const developer = await developerRepository.findPublicDeveloper(developerSlug);
+  const area = await areaRepository.findPublicArea(areaSlug);
 
-  if (!developer) {
+  if (!area) {
     return null;
   }
 
-  const developerName = developer.name;
-  const canonicalUrl = `${CANONICAL_ORIGIN}/${developerSlug}`;
-  const title = `${developerName} - Projects & Real Estate Developments | ${DEFAULT_SITE_NAME}`;
+  const areaName = area.name;
+  const canonicalUrl = `${CANONICAL_ORIGIN}/${areaSlug}`;
+  const title = `${areaName} - Projects & Real Estate Developments | ${DEFAULT_SITE_NAME}`;
   const description =
-    developer.description?.trim() ||
-    `Explore luxury residential landmarks and real estate developments by ${developerName} on Virtual Reality.`;
+    area.description?.trim() ||
+    `Explore residential developments and projects in ${areaName} on Virtual Reality.`;
 
   const heroMedia =
-    developer.media.find((m) => m.category === "DEVELOPER_HERO" || m.category === "HERO") ||
-    developer.media[0];
-  const ogImage = heroMedia?.url || developer.logoUrl || DEFAULT_OG_IMAGE;
+    area.media.find((m) => m.category === "AREA_HERO" || m.category === "HERO") ||
+    area.media[0];
+  const ogImage = heroMedia?.url || area.logoUrl || DEFAULT_OG_IMAGE;
 
   // Build Schema.org structured data
-  const makesOffer = developer.projects.map((proj) => ({
+  const makesOffer = area.projects.map((proj) => ({
     "@type": "Offer",
     itemOffered: {
       "@type": "ApartmentComplex",
       name: proj.name,
-      url: `${CANONICAL_ORIGIN}/${developerSlug}/${proj.locationSlug}/${proj.slug}`,
+      url: `${CANONICAL_ORIGIN}/${areaSlug}/${proj.locationSlug}/${proj.slug}`,
     },
   }));
 
-  const includeInterview = isMahindraDeveloper(developerSlug, developerName);
+  const includeInterview = isFeaturedArea(areaSlug, areaName);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -702,11 +702,11 @@ export async function generateDeveloperHtml(
       {
         "@type": "Organization",
         "@id": `${canonicalUrl}#organization`,
-        name: developerName,
+        name: areaName,
         description,
         url: canonicalUrl,
-        ...(developer.logoUrl ? { logo: developer.logoUrl } : {}),
-        ...(developer.websiteUrl ? { sameAs: [developer.websiteUrl] } : {}),
+        ...(area.logoUrl ? { logo: area.logoUrl } : {}),
+        ...(area.websiteUrl ? { sameAs: [area.websiteUrl] } : {}),
         ...(makesOffer.length > 0 ? { makesOffer } : {}),
       },
       {
@@ -721,7 +721,7 @@ export async function generateDeveloperHtml(
           {
             "@type": "ListItem",
             position: 2,
-            name: developerName,
+            name: areaName,
             item: canonicalUrl,
           },
         ],
@@ -732,14 +732,14 @@ export async function generateDeveloperHtml(
 
   // Pre-rendered semantic HTML body
   const projectsHtml =
-    developer.projects.length > 0
-      ? `<section class="developer-seo-projects">
-          <h2>Projects by ${escapeHtml(developerName)}</h2>
+    area.projects.length > 0
+      ? `<section class="area-seo-projects">
+          <h2>Projects in ${escapeHtml(areaName)}</h2>
           <ul>
-            ${developer.projects
+            ${area.projects
               .map(
                 (p) => `<li>
-                  <a href="/${escapeHtml(developerSlug)}/${escapeHtml(p.locationSlug)}/${escapeHtml(p.slug)}">
+                  <a href="/${escapeHtml(areaSlug)}/${escapeHtml(p.locationSlug)}/${escapeHtml(p.slug)}">
                     <strong>${escapeHtml(p.name)}</strong> in ${escapeHtml(p.locationName)} (${escapeHtml(p.status)})
                   </a>
                 </li>`,
@@ -750,14 +750,14 @@ export async function generateDeveloperHtml(
       : "<p>No active projects published currently.</p>";
 
   const semanticBodyHtml = `
-    <main class="developer-page-main" style="max-width: 1200px; margin: 0 auto; padding: 24px;">
+    <main class="area-page-main" style="max-width: 1200px; margin: 0 auto; padding: 24px;">
       <nav aria-label="Breadcrumb" style="font-size: 14px; margin-bottom: 16px;">
         <a href="/">Home</a> &gt;
-        <span>${escapeHtml(developerName)}</span>
+        <span>${escapeHtml(areaName)}</span>
       </nav>
 
       <header style="margin-bottom: 24px;">
-        <h1 style="font-size: 32px; font-weight: bold; margin-bottom: 8px;">${escapeHtml(developerName)}</h1>
+        <h1 style="font-size: 32px; font-weight: bold; margin-bottom: 8px;">${escapeHtml(areaName)}</h1>
         <p style="font-size: 18px; color: #4b5563;">${escapeHtml(description)}</p>
       </header>
 
@@ -836,8 +836,8 @@ export async function generateHomeHtml(): Promise<string> {
             ${site.featuredProjects
               .map(
                 (p) => `<li>
-                  <a href="/${escapeHtml(p.developer.slug)}/${escapeHtml(p.location.slug)}/${escapeHtml(p.slug)}">
-                    ${escapeHtml(p.name)} in ${escapeHtml(p.location.name)} by ${escapeHtml(p.developer.name)}
+                  <a href="/${escapeHtml(p.area.slug)}/${escapeHtml(p.location.slug)}/${escapeHtml(p.slug)}">
+                    ${escapeHtml(p.name)} in ${escapeHtml(p.location.name)} (${escapeHtml(p.area.name)})
                   </a>
                 </li>`,
               )
@@ -846,12 +846,12 @@ export async function generateHomeHtml(): Promise<string> {
         </section>`
       : "";
 
-  const developersHtml =
-    site.developers.length > 0
-      ? `<section class="home-seo-developers">
-          <h2>Featured Developers</h2>
+  const areasHtml =
+    site.areas.length > 0
+      ? `<section class="home-seo-areas">
+          <h2>Featured Areas</h2>
           <ul>
-            ${site.developers
+            ${site.areas
               .map(
                 (d) => `<li>
                   <a href="/${escapeHtml(d.slug)}">${escapeHtml(d.name)}</a>
@@ -871,7 +871,7 @@ export async function generateHomeHtml(): Promise<string> {
       </header>
 
       ${featuredProjectsHtml}
-      ${developersHtml}
+      ${areasHtml}
 
       ${FEATURED_INTERVIEW_SEO_SECTION_HTML}
 
@@ -928,8 +928,8 @@ export async function generateLocationHtml(
   const canonicalUrl = `${CANONICAL_ORIGIN}/location/${locationSlug}`;
   const projectCount = projects.length;
 
-  // Aggregate unique developers
-  const developerMap = new Map<string, { name: string; slug: string; logoUrl?: string | null }>();
+  // Aggregate unique areas
+  const areaMap = new Map<string, { name: string; slug: string; logoUrl?: string | null }>();
   // Aggregate unique BHKs
   const bhkSet = new Set<number>();
   // Aggregate price range
@@ -937,11 +937,11 @@ export async function generateLocationHtml(
   let maxPricePaise: bigint | null = null;
 
   for (const proj of projects) {
-    if (!developerMap.has(proj.developer.slug)) {
-      developerMap.set(proj.developer.slug, {
-        name: proj.developer.name,
-        slug: proj.developer.slug,
-        logoUrl: proj.developer.logoUrl,
+    if (!areaMap.has(proj.area.slug)) {
+      areaMap.set(proj.area.slug, {
+        name: proj.area.name,
+        slug: proj.area.slug,
+        logoUrl: proj.area.logoUrl,
       });
     }
 
@@ -960,13 +960,13 @@ export async function generateLocationHtml(
     }
   }
 
-  const developers = Array.from(developerMap.values()).sort((a, b) => a.name.localeCompare(b.name));
-  const developerCount = developers.length;
+  const areas = Array.from(areaMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+  const areaCount = areas.length;
   const sortedBhks = Array.from(bhkSet).sort((a, b) => a - b);
   const bhkSummary = sortedBhks.length > 0 ? `${sortedBhks.join(", ")} BHK` : "";
 
   const title = `Residential Projects in ${locationName}, Pune | ${DEFAULT_SITE_NAME}`;
-  const description = `Explore ${projectCount} residential ${projectCount === 1 ? "project" : "projects"} in ${locationName}, Pune across ${developerCount} ${developerCount === 1 ? "developer" : "developers"}${bhkSummary ? ` offering ${bhkSummary} options` : ""}${minPricePaise ? ` starting from ${formatPriceFromPaise(minPricePaise)}` : ""}. View floor plans, pricing, and project details on Virtual Reality.`;
+  const description = `Explore ${projectCount} residential ${projectCount === 1 ? "project" : "projects"} in ${locationName}, Pune across ${areaCount} ${areaCount === 1 ? "area" : "areas"}${bhkSummary ? ` offering ${bhkSummary} options` : ""}${minPricePaise ? ` starting from ${formatPriceFromPaise(minPricePaise)}` : ""}. View floor plans, pricing, and project details on Virtual Reality.`;
 
   // Select hero image from first project
   const firstProj = projects[0];
@@ -974,7 +974,7 @@ export async function generateLocationHtml(
     firstProj.media.find((m) => m.category === "HERO") ||
     firstProj.media.find((m) => m.isPrimary) ||
     firstProj.media[0];
-  const ogImage = heroMedia?.url || firstProj.developer.logoUrl || DEFAULT_OG_IMAGE;
+  const ogImage = heroMedia?.url || firstProj.area.logoUrl || DEFAULT_OG_IMAGE;
 
   // Build JSON-LD structured data
   const jsonLd = {
@@ -996,7 +996,7 @@ export async function generateLocationHtml(
           "@type": "ListItem",
           position: idx + 1,
           name: proj.name,
-          url: `${CANONICAL_ORIGIN}/${proj.developer.slug}/${proj.locationSlug}/${proj.slug}`,
+          url: `${CANONICAL_ORIGIN}/${proj.area.slug}/${proj.locationSlug}/${proj.slug}`,
         })),
       },
       {
@@ -1028,8 +1028,8 @@ export async function generateLocationHtml(
   // Pre-rendered semantic HTML body
   const projectsListHtml = projects
     .map((p) => {
-      const projUrl = `/${escapeHtml(p.developer.slug)}/${escapeHtml(p.locationSlug)}/${escapeHtml(p.slug)}`;
-      const devUrl = `/${escapeHtml(p.developer.slug)}`;
+      const projUrl = `/${escapeHtml(p.area.slug)}/${escapeHtml(p.locationSlug)}/${escapeHtml(p.slug)}`;
+      const areaUrl = `/${escapeHtml(p.area.slug)}`;
       const statusText = formatProjectStatus(p.status);
 
       const configsHtml =
@@ -1058,7 +1058,7 @@ export async function generateLocationHtml(
             <a href="${projUrl}" style="color: #172f68; text-decoration: none;">${escapeHtml(p.name)}</a>
           </h3>
           <p style="font-size: 15px; color: #374151; margin-bottom: 6px;">
-            Developed by <a href="${devUrl}" style="color: #1d4ed8; text-decoration: underline;">${escapeHtml(p.developer.name)}</a>
+            Area: <a href="${areaUrl}" style="color: #1d4ed8; text-decoration: underline;">${escapeHtml(p.area.name)}</a>
             · <span>Status: ${escapeHtml(statusText)}</span>
           </p>
           <p style="font-size: 14px; color: #4b5563;"><strong>Address:</strong> ${escapeHtml(p.address)}</p>
@@ -1075,7 +1075,7 @@ export async function generateLocationHtml(
     })
     .join("");
 
-  const developersListHtml = developers
+  const areasListHtml = areas
     .map((d) => `<li><a href="/${escapeHtml(d.slug)}" style="color: #1d4ed8;">${escapeHtml(d.name)}</a></li>`)
     .join("");
 
@@ -1090,7 +1090,7 @@ export async function generateLocationHtml(
       <header style="margin-bottom: 32px;">
         <h1 style="font-size: 32px; font-weight: bold; margin-bottom: 8px;">Residential Projects in ${escapeHtml(locationName)}, Pune</h1>
         <p style="font-size: 18px; color: #4b5563;">
-          Explore ${projectCount} residential ${projectCount === 1 ? "development" : "developments"} in ${escapeHtml(locationName)} from ${developerCount} premier ${developerCount === 1 ? "developer" : "developers"}.
+          Explore ${projectCount} residential ${projectCount === 1 ? "development" : "developments"} in ${escapeHtml(locationName)} across ${areaCount} curated ${areaCount === 1 ? "area" : "areas"}.
           ${minPricePaise ? `Pricing starts from ${escapeHtml(formatPriceFromPaise(minPricePaise))}.` : ""}
         </p>
       </header>
@@ -1100,10 +1100,10 @@ export async function generateLocationHtml(
         ${projectsListHtml}
       </section>
 
-      <section class="location-seo-developers" style="margin-bottom: 36px;">
-        <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 12px;">Featured Developers in ${escapeHtml(locationName)}</h2>
+      <section class="location-seo-areas" style="margin-bottom: 36px;">
+        <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 12px;">Featured Areas in ${escapeHtml(locationName)}</h2>
         <ul style="padding-left: 20px;">
-          ${developersListHtml}
+          ${areasListHtml}
         </ul>
       </section>
 
@@ -1131,7 +1131,7 @@ export async function generateCityHubHtml(): Promise<string> {
   const projects = await prisma.project.findMany({
     where: {
       publishStatus: "PUBLISHED",
-      developer: {
+      area: {
         publishStatus: "PUBLISHED",
       },
     },
@@ -1148,7 +1148,7 @@ export async function generateCityHubHtml(): Promise<string> {
       locationName: true,
       locationSlug: true,
       status: true,
-      developer: {
+      area: {
         select: {
           name: true,
           slug: true,
@@ -1166,9 +1166,9 @@ export async function generateCityHubHtml(): Promise<string> {
   const canonicalUrl = `${CANONICAL_ORIGIN}/projects-in-pune`;
   const projectCount = projects.length;
 
-  // Aggregate localities and developers
+  // Aggregate localities and areas
   const localityMap = new Map<string, { name: string; slug: string; count: number }>();
-  const developerMap = new Map<string, { name: string; slug: string; count: number }>();
+  const areaMap = new Map<string, { name: string; slug: string; count: number }>();
 
   for (const p of projects) {
     if (!localityMap.has(p.locationSlug)) {
@@ -1176,18 +1176,18 @@ export async function generateCityHubHtml(): Promise<string> {
     }
     localityMap.get(p.locationSlug)!.count++;
 
-    if (!developerMap.has(p.developer.slug)) {
-      developerMap.set(p.developer.slug, { name: p.developer.name, slug: p.developer.slug, count: 0 });
+    if (!areaMap.has(p.area.slug)) {
+      areaMap.set(p.area.slug, { name: p.area.name, slug: p.area.slug, count: 0 });
     }
-    developerMap.get(p.developer.slug)!.count++;
+    areaMap.get(p.area.slug)!.count++;
   }
 
   const localities = Array.from(localityMap.values()).sort((a, b) => a.name.localeCompare(b.name));
-  const developers = Array.from(developerMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+  const areas = Array.from(areaMap.values()).sort((a, b) => a.name.localeCompare(b.name));
   const localityNames = localities.map((l) => l.name).join(", ");
 
   const title = `Residential Projects in Pune — Luxury Apartments & Developments | ${DEFAULT_SITE_NAME}`;
-  const description = `Explore ${projectCount} premier residential projects across ${localities.length} key localities in Pune (${localityNames}) from ${developers.length} leading developers. Discover floor plans, pricing, and verified property insights on Virtual Reality.`;
+  const description = `Explore ${projectCount} premier residential projects across ${localities.length} key localities in Pune (${localityNames}) across ${areas.length} curated areas. Discover floor plans, pricing, and verified property insights on Virtual Reality.`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -1208,7 +1208,7 @@ export async function generateCityHubHtml(): Promise<string> {
           "@type": "ListItem",
           position: idx + 1,
           name: p.name,
-          url: `${CANONICAL_ORIGIN}/${p.developer.slug}/${p.locationSlug}/${p.slug}`,
+          url: `${CANONICAL_ORIGIN}/${p.area.slug}/${p.locationSlug}/${p.slug}`,
         })),
       },
       {
@@ -1242,7 +1242,7 @@ export async function generateCityHubHtml(): Promise<string> {
     )
     .join("");
 
-  const developersListHtml = developers
+  const areasListHtml = areas
     .map(
       (d) => `<li style="margin-bottom: 8px;">
         <a href="/${escapeHtml(d.slug)}" style="font-size: 16px; color: #1d4ed8; font-weight: 600;">
@@ -1255,9 +1255,9 @@ export async function generateCityHubHtml(): Promise<string> {
 
   const projectsListHtml = projects
     .map((p) => {
-      const projUrl = `/${escapeHtml(p.developer.slug)}/${escapeHtml(p.locationSlug)}/${escapeHtml(p.slug)}`;
+      const projUrl = `/${escapeHtml(p.area.slug)}/${escapeHtml(p.locationSlug)}/${escapeHtml(p.slug)}`;
       const locUrl = `/location/${escapeHtml(p.locationSlug)}`;
-      const devUrl = `/${escapeHtml(p.developer.slug)}`;
+      const areaUrl = `/${escapeHtml(p.area.slug)}`;
       const statusText = formatProjectStatus(p.status);
 
       return `
@@ -1266,7 +1266,7 @@ export async function generateCityHubHtml(): Promise<string> {
             <a href="${projUrl}" style="color: #172f68; text-decoration: none;">${escapeHtml(p.name)}</a>
           </h3>
           <p style="font-size: 15px; color: #4b5563;">
-            In <a href="${locUrl}" style="color: #1d4ed8;">${escapeHtml(p.locationName)}</a> · Developed by <a href="${devUrl}" style="color: #1d4ed8;">${escapeHtml(p.developer.name)}</a>
+            In <a href="${locUrl}" style="color: #1d4ed8;">${escapeHtml(p.locationName)}</a> · Area: <a href="${areaUrl}" style="color: #1d4ed8;">${escapeHtml(p.area.name)}</a>
             · <span>Status: ${escapeHtml(statusText)}</span>
           </p>
           ${p.description ? `<p style="font-size: 14px; color: #4b5563; margin-top: 6px;">${escapeHtml(p.description)}</p>` : ""}
@@ -1302,10 +1302,10 @@ export async function generateCityHubHtml(): Promise<string> {
           </ul>
         </section>
 
-        <section class="city-seo-developers" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; background-color: #fafafa;">
-          <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 12px;">Premier Developers in Pune</h2>
+        <section class="city-seo-areas" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; background-color: #fafafa;">
+          <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 12px;">Curated Areas in Pune</h2>
           <ul style="list-style: none; padding: 0; margin: 0;">
-            ${developersListHtml}
+            ${areasListHtml}
           </ul>
         </section>
       </div>
@@ -1335,7 +1335,7 @@ export async function generateCityHubHtml(): Promise<string> {
  * 6. Generates a 404 Not Found SEO document for missing or unpublished entities.
  */
 export async function generate404Html(
-  message = "The requested property or developer could not be found or is no longer available.",
+  message = "The requested property or area could not be found or is no longer available.",
 ): Promise<string> {
   const title = `Page Not Found | ${DEFAULT_SITE_NAME}`;
   const description = message;
@@ -1364,11 +1364,11 @@ export async function generate404Html(
  * 7. Generates dynamic sitemap XML listing all published entities.
  */
 export async function generateSitemapXml(): Promise<string> {
-  const [projects, developers] = await Promise.all([
+  const [projects, areas] = await Promise.all([
     prisma.project.findMany({
       where: {
         publishStatus: "PUBLISHED",
-        developer: {
+        area: {
           publishStatus: "PUBLISHED",
         },
       },
@@ -1376,7 +1376,7 @@ export async function generateSitemapXml(): Promise<string> {
         slug: true,
         locationSlug: true,
         updatedAt: true,
-        developer: {
+        area: {
           select: {
             slug: true,
           },
@@ -1384,7 +1384,7 @@ export async function generateSitemapXml(): Promise<string> {
       },
       orderBy: [{ name: "asc" }],
     }),
-    prisma.developer.findMany({
+    prisma.area.findMany({
       where: {
         publishStatus: "PUBLISHED",
       },
@@ -1442,11 +1442,11 @@ export async function generateSitemapXml(): Promise<string> {
     });
   }
 
-  // 3. Developer Hubs
-  for (const dev of developers) {
+  // 3. Area Hubs
+  for (const area of areas) {
     urls.push({
-      loc: `${CANONICAL_ORIGIN}/${dev.slug}`,
-      lastmod: dev.updatedAt ? dev.updatedAt.toISOString().split("T")[0] : undefined,
+      loc: `${CANONICAL_ORIGIN}/${area.slug}`,
+      lastmod: area.updatedAt ? area.updatedAt.toISOString().split("T")[0] : undefined,
       changefreq: "weekly",
       priority: "0.8",
     });
@@ -1455,7 +1455,7 @@ export async function generateSitemapXml(): Promise<string> {
   // 4. Project Detail Pages
   for (const proj of projects) {
     urls.push({
-      loc: `${CANONICAL_ORIGIN}/${proj.developer.slug}/${proj.locationSlug}/${proj.slug}`,
+      loc: `${CANONICAL_ORIGIN}/${proj.area.slug}/${proj.locationSlug}/${proj.slug}`,
       lastmod: proj.updatedAt ? proj.updatedAt.toISOString().split("T")[0] : undefined,
       changefreq: "daily",
       priority: "0.9",

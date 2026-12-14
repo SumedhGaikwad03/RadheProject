@@ -144,7 +144,7 @@ function ProjectListPage({ onAdd }: { onAdd: () => void }) {
         <div className="admin-project-list">
           {projects.map((project) => {
             const isActive = project.publishStatus === "PUBLISHED";
-            const isParentDeveloperInactive = project.developer?.publishStatus === "DRAFT";
+            const isParentAreaInactive = project.area?.publishStatus === "DRAFT";
             const isMutating = isUpdatingId === project.id;
 
             return (
@@ -155,7 +155,7 @@ function ProjectListPage({ onAdd }: { onAdd: () => void }) {
                     <div className="admin-project-title-row">
                       <h2>{project.name}</h2>
                       {isActive ? (
-                        isParentDeveloperInactive ? (
+                        isParentAreaInactive ? (
                           <span className="admin-badge admin-badge--warning" title="Area is inactive; this project is currently not visible publicly.">
                             Active (Area Inactive)
                           </span>
@@ -170,7 +170,7 @@ function ProjectListPage({ onAdd }: { onAdd: () => void }) {
                       )}
                     </div>
                     <p className="admin-project-meta-line">
-                      {project.slug} · Area: <strong>{project.developer.name}</strong> · Location: {project.locationName}
+                      {project.slug} · Area: <strong>{project.area.name}</strong> · Location: {project.locationName}
                     </p>
                   </div>
 

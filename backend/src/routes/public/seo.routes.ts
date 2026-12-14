@@ -8,8 +8,8 @@
  * RESPONSIBILITY:
  * Exposes endpoints for crawler-optimized HTML documents, dynamic sitemap.xml, and robots.txt:
  * - GET /seo/home
- * - GET /seo/developer/:developerSlug
- * - GET /seo/project/:developerSlug/:locationSlug/:projectSlug
+ * - GET /seo/area/:areaSlug
+ * - GET /seo/project/:areaSlug/:locationSlug/:projectSlug
  * - GET /seo/location/:locationSlug
  * - GET /seo/city-hub
  * - GET /sitemap.xml
@@ -26,7 +26,7 @@
 import { Router, type Request, type Response, type NextFunction } from "express";
 import {
   generateHomeHtml,
-  generateDeveloperHtml,
+  generateAreaHtml,
   generateProjectHtml,
   generateLocationHtml,
   generateCityHubHtml,
@@ -62,9 +62,9 @@ export const EMERGENCY_500_HTML = `<!doctype html>
 
 export interface SeoRendererDependencies {
   generateHomeHtml: () => Promise<string>;
-  generateDeveloperHtml: (developerSlug: string) => Promise<string | null>;
+  generateAreaHtml: (areaSlug: string) => Promise<string | null>;
   generateProjectHtml: (
-    developerSlug: string,
+    areaSlug: string,
     locationSlug: string,
     projectSlug: string,
   ) => Promise<string | null>;
@@ -77,7 +77,7 @@ export interface SeoRendererDependencies {
 
 const defaultDependencies: SeoRendererDependencies = {
   generateHomeHtml,
-  generateDeveloperHtml,
+  generateAreaHtml,
   generateProjectHtml,
   generateLocationHtml,
   generateCityHubHtml,
@@ -138,18 +138,18 @@ export function createSeoRouter(
   });
 
   /**
-   * 2. GET /seo/developer/:developerSlug - Developer Page SEO Document
+   * 2. GET /seo/area/:areaSlug - Area Page SEO Document
    */
   router.get(
-    "/seo/developer/:developerSlug",
-    async (req: Request<{ developerSlug: string }>, res: Response, _next: NextFunction) => {
+    "/seo/area/:areaSlug",
+    async (req: Request<{ areaSlug: string }>, res: Response, _next: NextFunction) => {
       try {
-        const { developerSlug } = req.params;
-        const html = await deps.generateDeveloperHtml(developerSlug);
+        const { areaSlug } = req.params;
+        const html = await deps.generateAreaHtml(areaSlug);
 
         if (!html) {
           const notFoundHtml = await deps.generate404Html(
-            "The requested developer was not found or is no longer published.",
+            "The requested area was not found or is no longer published.",
           );
           res
             .status(404)
@@ -165,19 +165,19 @@ export function createSeoRouter(
           .setHeader("Cache-Control", CACHE_POLICY_LONG)
           .send(html);
       } catch (error) {
-        await handleRouteError(res, "/seo/developer", error, deps);
+        await handleRouteError(res, "/seo/area", error, deps);
       }
     },
   );
 
   /**
-   * 3. GET /seo/project/:developerSlug/:locationSlug/:projectSlug - Project Page SEO Document
+   * 3. GET /seo/project/:areaSlug/:locationSlug/:projectSlug - Project Page SEO Document
    */
   router.get(
-    "/seo/project/:developerSlug/:locationSlug/:projectSlug",
+    "/seo/project/:areaSlug/:locationSlug/:projectSlug",
     async (
       req: Request<{
-        developerSlug: string;
+        areaSlug: string;
         locationSlug: string;
         projectSlug: string;
       }>,
@@ -185,9 +185,9 @@ export function createSeoRouter(
       _next: NextFunction,
     ) => {
       try {
-        const { developerSlug, locationSlug, projectSlug } = req.params;
+        const { areaSlug, locationSlug, projectSlug } = req.params;
         const html = await deps.generateProjectHtml(
-          developerSlug,
+          areaSlug,
           locationSlug,
           projectSlug,
         );

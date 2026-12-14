@@ -9,7 +9,7 @@
  * Defines TypeScript types for AdminProject entity, input payload, and API responses.
  */
 
-import type { PublishStatus } from "./admin-developer";
+import type { PublishStatus } from "./admin-area";
 
 export type ProjectStatus =
   | "UPCOMING"
@@ -32,8 +32,8 @@ export type ProjectHighlight = {
 
 export type AdminProject = {
   id: string;
-  developerId: string;
-  developer: { id: string; name: string; slug: string; publishStatus?: PublishStatus };
+  areaId: string;
+  area: { id: string; name: string; slug: string; publishStatus?: PublishStatus };
   name: string;
   slug: string;
   description: string | null;
@@ -51,7 +51,7 @@ export type AdminProject = {
 };
 
 export type AdminProjectInput = {
-  developerId: string;
+  areaId: string;
   name: string;
   slug: string;
   description?: string;

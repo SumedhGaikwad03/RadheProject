@@ -6,19 +6,19 @@
  * Public Project Discovery Flow & Admin Project Management Flow
  *
  * RESPONSIBILITY:
- * Encapsulates project domain rules, ensures developer existence, handles slug uniqueness errors (P2002),
+ * Encapsulates project domain rules, ensures area existence, handles slug uniqueness errors (P2002),
  * serializes BigInt values (priceFrom in paise) to strings, and transforms public/admin DTO responses.
  */
 
 import { projectRepository } from "../repositories/project.repository.js";
-import { developerRepository } from "../repositories/developer.repository.js";
+import { areaRepository } from "../repositories/area.repository.js";
 import type {
   ProjectStatus,
   PublishStatus,
 } from "../../generated/prisma/enums.js";
 
 export type CreateProjectInput = {
-  developerId: string;
+  areaId: string;
   name: string;
   slug: string;
   description?: string;
@@ -37,7 +37,7 @@ export class AdminProjectError extends Error {
   constructor(
     public readonly code:
       | "PROJECT_NOT_FOUND"
-      | "DEVELOPER_NOT_FOUND"
+      | "AREA_NOT_FOUND"
       | "PROJECT_SLUG_EXISTS"
       | "AMENITY_NOT_FOUND"
       | "INVALID_AMENITY_REQUEST"
@@ -62,8 +62,8 @@ function isUniqueConstraintError(error: unknown) {
 
 function toAdminProject(project: {
   id: string;
-  developerId: string;
-  developer: {
+  areaId: string;
+  area: {
     id: string;
     name: string;
     slug: string;
@@ -94,8 +94,8 @@ function toAdminProject(project: {
 }) {
   return {
     id: project.id,
-    developerId: project.developerId,
-    developer: project.developer,
+    areaId: project.areaId,
+    area: project.area,
     name: project.name,
     slug: project.slug,
     description: project.description,
@@ -113,25 +113,25 @@ function toAdminProject(project: {
   };
 }
 
-async function ensureDeveloperExists(developerId: string) {
-  if (!(await developerRepository.findById(developerId))) {
+async function ensureAreaExists(areaId: string) {
+  if (!(await areaRepository.findById(areaId))) {
     throw new AdminProjectError(
-      "DEVELOPER_NOT_FOUND",
+      "AREA_NOT_FOUND",
       404,
-      "Developer not found",
+      "Area not found",
     );
   }
 }
 
 /*
  * Project Slug Uniqueness Domain Invariant:
- * Project slug uniqueness is strictly scoped to the parent Developer (@@unique([developerId, slug])).
- * Two independent developers (e.g. Godrej and Prestige) may legitimately have projects with identical marketing
- * slugs (e.g. "skyline"), as their public routing paths remain distinct (/:developerSlug/:locationSlug/:projectSlug).
- * Conflicts only occur if the same developer attempts to reuse an existing project slug.
+ * Project slug uniqueness is strictly scoped to the parent Area (@@unique([areaId, slug])).
+ * Two independent areas may legitimately have projects with identical marketing
+ * slugs (e.g. "skyline"), as their public routing paths remain distinct (/:areaSlug/:locationSlug/:projectSlug).
+ * Conflicts only occur if the same area attempts to reuse an existing project slug.
  */
 export async function createProject(input: CreateProjectInput) {
-  await ensureDeveloperExists(input.developerId);
+  await ensureAreaExists(input.areaId);
 
   try {
     const project = await projectRepository.create(input);
@@ -141,7 +141,7 @@ export async function createProject(input: CreateProjectInput) {
       throw new AdminProjectError(
         "PROJECT_SLUG_EXISTS",
         409,
-        "Project slug already exists for this developer",
+        "Project slug already exists for this area",
       );
     }
 
@@ -188,10 +188,10 @@ export async function updateProject(
   }
 
   if (
-    input.developerId &&
-    input.developerId !== existing.developerId
+    input.areaId &&
+    input.areaId !== existing.areaId
   ) {
-    await ensureDeveloperExists(input.developerId);
+    await ensureAreaExists(input.areaId);
   }
 
   try {
@@ -205,7 +205,7 @@ export async function updateProject(
       throw new AdminProjectError(
         "PROJECT_SLUG_EXISTS",
         409,
-        "Project slug already exists for this developer",
+        "Project slug already exists for this area",
       );
     }
 
@@ -235,7 +235,7 @@ function toPublicMedia(media: {
   };
 }
 
-function selectDeveloperBannerMedia(
+function selectAreaBannerMedia(
   media: Array<{
     id: string;
     type: string;
@@ -248,7 +248,7 @@ function selectDeveloperBannerMedia(
   }>,
 ) {
   const banner =
-    media.find((item) => item.category === "DEVELOPER_BANNER") ??
+    media.find((item) => item.category === "AREA_BANNER") ??
     media.find((item) => item.category === "CARD") ??
     media[0];
   return banner ? toPublicMedia(banner) : null;
@@ -267,8 +267,8 @@ export class ProjectNotFoundError extends Error {
 export function formatPublicProject(
   project: NonNullable<Awaited<ReturnType<typeof projectRepository.findPublicProject>>>,
 ) {
-  const developerBannerMedia = selectDeveloperBannerMedia(
-    project.developer.media ?? [],
+  const areaBannerMedia = selectAreaBannerMedia(
+    project.area.media ?? [],
   );
 
   return {
@@ -287,13 +287,13 @@ export function formatPublicProject(
     status: project.status,
     featured: project.featured,
 
-    developer: {
-      id: project.developer.id,
-      name: project.developer.name,
-      slug: project.developer.slug,
-      description: project.developer.description ?? null,
-      logoUrl: project.developer.logoUrl,
-      bannerMedia: developerBannerMedia,
+    area: {
+      id: project.area.id,
+      name: project.area.name,
+      slug: project.area.slug,
+      description: project.area.description ?? null,
+      logoUrl: project.area.logoUrl,
+      bannerMedia: areaBannerMedia,
     },
 
     highlights: project.highlights.map((highlight) => ({
@@ -325,12 +325,12 @@ export function formatPublicProject(
 }
 
 export async function getPublicProject(
-  developerSlug: string,
+  areaSlug: string,
   locationSlug: string,
   projectSlug: string,
 ) {
   const project = await projectRepository.findPublicProject(
-    developerSlug,
+    areaSlug,
     locationSlug,
     projectSlug,
   );

@@ -6,7 +6,7 @@
  * Guided Search Lifecycle: SearchAssistant -> TaraCompactProjectCard -> Canonical Project Page.
  *
  * RESPONSIBILITY:
- * Displays a streamlined project summary (name, location, developer, starting price, status, BHKs)
+ * Displays a streamlined project summary (name, location, area, starting price, status, BHKs)
  * for 1-2 search results with direct canonical navigation.
  */
 
@@ -68,8 +68,8 @@ export function TaraCompactProjectCard({
   // Determine canonical project target URL
   const singleConfig = configs.length === 1 ? configs[0] : undefined;
   const targetUrl = singleConfig
-    ? `/${project.developer.slug}/${project.location.slug}/${project.slug}?configuration=${singleConfig.id}`
-    : `/${project.developer.slug}/${project.location.slug}/${project.slug}`;
+    ? `/${project.area.slug}/${project.location.slug}/${project.slug}?configuration=${singleConfig.id}`
+    : `/${project.area.slug}/${project.location.slug}/${project.slug}`;
 
   return (
     <article className="tara-compact-project-card" aria-label={project.name}>
@@ -93,7 +93,7 @@ export function TaraCompactProjectCard({
             <p className="tara-compact-location-dev">
               <span>{project.location.name}</span>
               <span className="tara-compact-bullet">·</span>
-              <span>{project.developer.name}</span>
+              <span>{project.area.name}</span>
             </p>
           </div>
           <span className="tara-compact-status-badge">

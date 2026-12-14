@@ -9,7 +9,7 @@
  * Mounts authenticated admin endpoints for media:
  * - POST /: Uploads media files via Multer memory storage and validates context ownership.
  * - GET / & GET /context/:context: Retrieves media by context and optional slot.
- * - GET /developer/:developerId: Retrieves media for a specific developer.
+ * - GET /area/:areaId: Retrieves media for a specific area.
  * - GET /project/:projectId: Retrieves media for a specific project.
  * - GET /configuration/:configurationId: Retrieves media for a specific configuration.
  * - GET /:id: Retrieves single media asset by ID.
@@ -25,7 +25,7 @@ import {
   getMediaController,
   listConfigurationMediaController,
   listContextMediaController,
-  listDeveloperMediaController,
+  listAreaMediaController,
   listHomeMediaController,
   listProjectMediaController,
   updateMediaController,
@@ -68,7 +68,7 @@ router.use(express.json());
  * Upload media
  *
  * Supports contexts:
- * HOME, DEVELOPER, PROJECT, CONFIGURATION
+ * HOME, AREA, PROJECT, CONFIGURATION
  */
 router.post(
   "/",
@@ -92,7 +92,7 @@ router.post(
  * Examples:
  * GET /admin/media?context=HOME
  * GET /admin/media?context=HOME&slot=hero
- * GET /admin/media?context=DEVELOPER
+ * GET /admin/media?context=AREA
  * GET /admin/media?context=PROJECT
  * GET /admin/media?context=CONFIGURATION
  */
@@ -106,7 +106,7 @@ router.get(
  *
  * Examples:
  * GET /admin/media/context/HOME
- * GET /admin/media/context/DEVELOPER
+ * GET /admin/media/context/AREA
  * GET /admin/media/context/PROJECT
  * GET /admin/media/context/CONFIGURATION
  */
@@ -116,14 +116,14 @@ router.get(
 );
 
 /*
- * Developer media
+ * Area media
  *
- * GET /admin/media/developer/:developerId
+ * GET /admin/media/area/:areaId
  */
 router.get(
-  "/developer/:developerId",
+  "/area/:areaId",
   validateMediaOwnerParam,
-  listDeveloperMediaController,
+  listAreaMediaController,
 );
 
 /*

@@ -6,7 +6,7 @@
  * Public Project Discovery Flow
  *
  * RESPONSIBILITY:
- * Mounts GET /:developerSlug/:locationSlug/:projectSlug and connects parameter validation to controller.
+ * Mounts GET /:areaSlug/:locationSlug/:projectSlug and connects parameter validation to controller.
  */
 
 import { Router } from "express";
@@ -16,7 +16,7 @@ import { validateProjectParams } from "../../validators/project.validator.js";
 const router = Router();
 
 router.get(
-  "/:developerSlug/:locationSlug/:projectSlug",
+  "/:areaSlug/:locationSlug/:projectSlug",
   validateProjectParams,
   getPublicProjectController,
 );

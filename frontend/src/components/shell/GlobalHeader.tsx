@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Renders consistent, minimal, and premium site-wide header across public routes:
- * - Displays prominent Developer Name on Developer & Project pages for maximum user trust
+ * - Displays prominent Area Name on Area & Project pages for maximum user trust
  * - Displays Virtual Reality platform brand on Home & Search pages
  * - Renders refined desktop navigation (Home, About) and unified Contact & Advisory CTA
  * - Renders accessible mobile drawer with smooth section scroll
@@ -23,7 +23,7 @@ import { scrollToTop } from "../../scroll/scrollTo";
 export function GlobalHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const { developerName } = useHeader();
+  const { areaName } = useHeader();
   const { openAdvisory } = useAdvisory();
   const location = useLocation();
   const navigate = useNavigate();
@@ -74,7 +74,7 @@ export function GlobalHeader() {
     openAdvisory();
   };
 
-  const headerTitle = developerName || "Virtual Reality";
+  const headerTitle = areaName || "Virtual Reality";
   const isLightHeader = location.pathname === "/privacy-policy";
 
   const headerVariantClass = isLightHeader
@@ -98,7 +98,7 @@ export function GlobalHeader() {
           className="global-brand-link"
           title={headerTitle}
         >
-          <span className={`global-brand-name ${developerName ? "is-developer-context" : ""}`}>
+          <span className={`global-brand-name ${areaName ? "is-area-context" : ""}`}>
             {headerTitle}
           </span>
         </Link>

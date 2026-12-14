@@ -74,7 +74,7 @@ export function ProjectConfigurationsPage() {
             projectId={project.id}
             projectName={project.name}
             active="configurations"
-            previewHref={`/${project.developer.slug}/${project.locationSlug}/${project.slug}`}
+            previewHref={`/${project.area.slug}/${project.locationSlug}/${project.slug}`}
           />
           <div className="admin-page-heading">
             <div>

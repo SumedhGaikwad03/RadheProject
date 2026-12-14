@@ -33,7 +33,7 @@ const defaultSiteFallback = {
   },
   homeMedia: [],
   featuredProjects: [],
-  developers: [],
+  areas: [],
 };
 
 export function SearchPage() {

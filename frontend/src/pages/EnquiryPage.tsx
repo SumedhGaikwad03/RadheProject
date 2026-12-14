@@ -13,7 +13,7 @@
  * 3. Preferred Visit Date (structured visitDate)
  *
  * Preferred Visit Time (structured visitTime), Location, Budget, Email, and Notes remain optional and progressive.
- * No developer, project, configuration, or broker context is required.
+ * No area, project, configuration, or broker context is required.
  */
 
 import React, { useEffect, useState } from "react";

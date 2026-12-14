@@ -48,8 +48,8 @@ enum MediaCategory {
   FLOOR_PLAN
   BROCHURE
   PROJECT_VIDEO
-  DEVELOPER_BANNER
-  DEVELOPER_HERO
+  AREA_BANNER
+  AREA_HERO
 }
 
 enum MediaSource {
@@ -69,7 +69,7 @@ enum AdminRole {
   EMPLOYEE
 }
 
-model Developer {
+model Area {
   id            String        @id @default(uuid())
   name          String
   slug          String        @unique
@@ -110,8 +110,8 @@ model Configuration {
 
 model Project {
   id            String        @id @default(uuid())
-  developerId   String
-  developer     Developer     @relation(fields: [developerId], references: [id])
+  areaId        String
+  area          Area          @relation(fields: [areaId], references: [id])
 
   name          String
   slug          String
@@ -133,8 +133,8 @@ model Project {
   amenities      ProjectAmenity[]
   leads          Lead[]
 
-  @@unique([developerId, slug])
-  @@index([developerId])
+  @@unique([areaId, slug])
+  @@index([areaId])
   @@index([publishStatus, featured])
 }
 
@@ -169,8 +169,8 @@ model ProjectAmenity {
 model Media {
   id              String         @id @default(uuid())
 
-  developerId     String?
-  developer       Developer?     @relation(fields: [developerId], references: [id], onDelete: SetNull)
+  areaId          String?
+  area            Area?          @relation(fields: [areaId], references: [id], onDelete: SetNull)
 
   projectId       String?
   project         Project?       @relation(fields: [projectId], references: [id], onDelete: SetNull)
@@ -201,7 +201,7 @@ model Media {
 
   firmProfiles    FirmProfile[]
 
-  @@index([developerId])
+  @@index([areaId])
   @@index([projectId])
   @@index([configurationId])
   @@index([context, isActive])
@@ -213,8 +213,8 @@ model Lead {
   phone String
   email String?
 
-  developerId String?
-  developer   Developer? @relation(fields: [developerId], references: [id])
+  areaId String?
+  area   Area?   @relation(fields: [areaId], references: [id])
 
   projectId String?
   project   Project? @relation(fields: [projectId], references: [id])
@@ -237,7 +237,7 @@ model Lead {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([developerId])
+  @@index([areaId])
   @@index([projectId])
   @@index([configurationId])
   @@index([createdById])
@@ -324,7 +324,7 @@ model FirmProfile {
 
 enum MediaContext {
   HOME
-  DEVELOPER
+  AREA
   PROJECT
   CONFIGURATION
 }

@@ -95,7 +95,7 @@ export function HomeMediaPage() {
       setIsUploading(true);
       setError(null);
 
-      // HOME media has no entity owner (developerId, projectId, configurationId are all omitted)
+      // HOME media has no entity owner (areaId, projectId, configurationId are all omitted)
       await uploadMedia({
         file: input.file,
         context: "HOME",

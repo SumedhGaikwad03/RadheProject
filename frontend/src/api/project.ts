@@ -6,7 +6,7 @@
  * Public Project Discovery Flow
  *
  * RESPONSIBILITY:
- * Performs GET /api/developers/:developerSlug/:locationSlug/:projectSlug HTTP requests,
+ * Performs GET /api/areas/:areaSlug/:locationSlug/:projectSlug HTTP requests,
  * validates response shapes, and provides typed errors.
  */
 
@@ -24,13 +24,13 @@ export class ProjectApiError extends Error {
 }
 
 export async function getProject(
-  developerSlug: string,
+  areaSlug: string,
   locationSlug: string,
   projectSlug: string,
   signal?: AbortSignal,
 ): Promise<Project> {
   const path = [
-    developerSlug,
+    areaSlug,
     locationSlug,
     projectSlug,
   ]
@@ -41,7 +41,7 @@ export async function getProject(
 
   try {
     response = await fetch(
-      `${API_BASE_URL}/developers/${path}`,
+      `${API_BASE_URL}/areas/${path}`,
       { signal },
     );
   } catch (error) {

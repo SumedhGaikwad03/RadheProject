@@ -78,8 +78,8 @@ export function DeleteLeadModal({
                 ? `Rental Enquiry: ${lead.rentalConfiguration || "Home"}${lead.areaLocality || lead.location ? ` (${lead.areaLocality || lead.location})` : ""}`
                 : lead.project?.name
                   ? `Project: ${lead.project.name}${lead.configuration?.name ? ` (${lead.configuration.name})` : ""}`
-                  : lead.developer?.name
-                    ? `Developer: ${lead.developer.name}`
+                  : lead.area?.name
+                    ? `Area: ${lead.area.name}`
                     : "General enquiry"}
             </span>
           </div>

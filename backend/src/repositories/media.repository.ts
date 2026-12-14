@@ -8,7 +8,7 @@
  * RESPONSIBILITY:
  * Executes Prisma queries for Media persistence:
  * - Creates Media records with manual source and initial metadata.
- * - Retrieves Media by developer, project, configuration, context, and ID with deterministic sort ordering.
+ * - Retrieves Media by area, project, configuration, context, and ID with deterministic sort ordering.
  * - Updates Media metadata and activation status.
  */
 
@@ -22,7 +22,7 @@ import type {
 
 const mediaSelect = {
   id: true,
-  developerId: true,
+  areaId: true,
   projectId: true,
   configurationId: true,
   context: true,
@@ -44,7 +44,7 @@ const mediaSelect = {
 
 export class MediaRepository {
   create(data: {
-    developerId?: string;
+    areaId?: string;
     projectId?: string;
     configurationId?: string;
 
@@ -79,18 +79,18 @@ export class MediaRepository {
   }
 
   // Deterministic ordering: lowest sortOrder first, then createdAt asc, then unique ID asc
-  findByDeveloperId(developerId: string) {
+  findByAreaId(areaId: string) {
     return prisma.media.findMany({
       where: {
-        developerId,
-        context: "DEVELOPER",
+        areaId,
+        context: "AREA",
       },
       orderBy: [
         { sortOrder: "asc" },
         { createdAt: "asc" },
         { id: "asc" },
       ],
-      // Bounded developer media limit: Caps gallery media per developer
+      // Bounded area media limit: Caps gallery media per area
       take: 100,
       select: mediaSelect,
     });

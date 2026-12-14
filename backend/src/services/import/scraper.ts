@@ -184,7 +184,7 @@ function extractConfigurations(text: string): ImportConfigurationPreview[] {
   return configurations;
 }
 
-export async function scrapeDeveloperProjectPage(rawUrl: string): Promise<ImportDraft> {
+export async function scrapeAreaProjectPage(rawUrl: string): Promise<ImportDraft> {
   const pageUrl = await assertSafeUrl(rawUrl);
   let response: Response;
   try {
@@ -200,14 +200,14 @@ export async function scrapeDeveloperProjectPage(rawUrl: string): Promise<Import
   const objects = jsonLdObjects(html);
   const organization = objects.find((value) => value["@type"] === "Organization");
   const product = objects.find((value) => ["Product", "Residence", "ApartmentComplex"].includes(String(value["@type"]))) ?? objects.find((value) => typeof value.name === "string");
-  const developerName = typeof organization?.name === "string" ? organization.name : siteName;
+  const areaName = typeof organization?.name === "string" ? organization.name : siteName;
   const projectName = typeof product?.name === "string" ? product.name : title;
   const rawLogoUrl = typeof organization?.logo === "string" ? organization.logo : null;
   const logoUrl = rawLogoUrl ? toSafeHttpUrl(rawLogoUrl, pageUrl) : null;
   const text = decodeHtml(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
   return {
     sourceUrl: pageUrl.toString(),
-    developer: { name: developerName, slug: slugify(developerName), description: null, logoUrl, websiteUrl: developerName ? pageUrl.origin : null },
+    area: { name: areaName, slug: slugify(areaName), description: null, logoUrl, websiteUrl: areaName ? pageUrl.origin : null },
     project: { name: projectName, slug: slugify(projectName), description, locationName: null, locationSlug: null, address: null, mapsUrl: null, status: null, featured: null },
     configurations: extractConfigurations(text),
     media: extractMedia(html, pageUrl),

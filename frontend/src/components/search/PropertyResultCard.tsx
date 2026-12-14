@@ -45,7 +45,7 @@ export function PropertyResultCard({
       <header className="property-result-card-header">
         <div>
           <h3>{project.name}</h3>
-          <p>{project.location.name} · {project.developer.name}</p>
+          <p>{project.location.name} · {project.area.name}</p>
         </div>
       </header>
 
@@ -74,7 +74,7 @@ export function PropertyResultCard({
       <footer className="property-result-card-footer">
         {/* Deep-links directly to the public project page with the configuration preselected in the URL */}
         <Link
-          to={`/${project.developer.slug}/${project.location.slug}/${project.slug}?configuration=${configuration.id}`}
+          to={`/${project.area.slug}/${project.location.slug}/${project.slug}?configuration=${configuration.id}`}
         >
           View Project →
         </Link>

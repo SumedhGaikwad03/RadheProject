@@ -26,7 +26,7 @@ export type SearchCatalogProject = {
   name: string;
   slug: string;
 
-  developer: {
+  area: {
     id: string;
     name: string;
     slug: string;

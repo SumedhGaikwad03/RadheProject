@@ -59,8 +59,8 @@ export const MediaCategory = {
   FLOOR_PLAN: 'FLOOR_PLAN',
   BROCHURE: 'BROCHURE',
   PROJECT_VIDEO: 'PROJECT_VIDEO',
-  DEVELOPER_BANNER: 'DEVELOPER_BANNER',
-  DEVELOPER_HERO: 'DEVELOPER_HERO'
+  AREA_BANNER: 'AREA_BANNER',
+  AREA_HERO: 'AREA_HERO'
 } as const
 
 export type MediaCategory = (typeof MediaCategory)[keyof typeof MediaCategory]
@@ -94,7 +94,7 @@ export type AdminRole = (typeof AdminRole)[keyof typeof AdminRole]
 
 export const MediaContext = {
   HOME: 'HOME',
-  DEVELOPER: 'DEVELOPER',
+  AREA: 'AREA',
   PROJECT: 'PROJECT',
   CONFIGURATION: 'CONFIGURATION'
 } as const

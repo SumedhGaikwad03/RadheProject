@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Executes Prisma database queries for Project persistence. Enforces multi-relation publication rules
- * (Project.publishStatus === PUBLISHED && Developer.publishStatus === PUBLISHED) and orders highlights,
+ * (Project.publishStatus === PUBLISHED && Area.publishStatus === PUBLISHED) and orders highlights,
  * amenities, configurations, and media.
  */
 
@@ -20,7 +20,7 @@ import type { Prisma } from "../../generated/prisma/client.js";
 
 export class ProjectRepository {
   create(data: {
-    developerId: string;
+    areaId: string;
     name: string;
     slug: string;
     description?: string;
@@ -56,7 +56,7 @@ export class ProjectRepository {
   update(
     id: string,
     data: {
-      developerId?: string;
+      areaId?: string;
       name?: string;
       slug?: string;
       description?: string | null;
@@ -77,7 +77,7 @@ export class ProjectRepository {
   }
 
   findPublicProject(
-    developerSlug: string,
+    areaSlug: string,
     locationSlug: string,
     projectSlug: string,
   ) {
@@ -86,8 +86,8 @@ export class ProjectRepository {
         slug: projectSlug,
         locationSlug,
         publishStatus: "PUBLISHED",
-        developer: {
-          slug: developerSlug,
+        area: {
+          slug: areaSlug,
           publishStatus: "PUBLISHED",
         },
       },
@@ -105,7 +105,7 @@ export class ProjectRepository {
         featured: true,
         publishStatus: true,
 
-        developer: {
+        area: {
           select: {
             id: true,
             name: true,
@@ -115,7 +115,7 @@ export class ProjectRepository {
             media: {
               where: {
                 isActive: true,
-                context: "DEVELOPER",
+                context: "AREA",
               },
               orderBy: [
                 { sortOrder: "asc" as const },
@@ -229,7 +229,7 @@ export class ProjectRepository {
       where: {
         locationSlug,
         publishStatus: "PUBLISHED",
-        developer: {
+        area: {
           publishStatus: "PUBLISHED",
         },
       },
@@ -252,7 +252,7 @@ export class ProjectRepository {
         publishStatus: true,
         updatedAt: true,
 
-        developer: {
+        area: {
           select: {
             id: true,
             name: true,
@@ -442,9 +442,9 @@ export class ProjectRepository {
 
 const adminProjectSelect = {
   id: true,
-  developerId: true,
+  areaId: true,
 
-  developer: {
+  area: {
     select: {
       id: true,
       name: true,

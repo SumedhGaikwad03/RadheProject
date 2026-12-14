@@ -15,7 +15,7 @@ import helmet from "helmet";
 import cors from "cors";
 
 import authRoutes from "./routes/admin/auth.routes.js";
-import adminDeveloperRoutes from "./routes/admin/developer.routes.js";
+import adminAreaRoutes from "./routes/admin/area.routes.js";
 import adminProjectRoutes from "./routes/admin/project.routes.js";
 import adminMediaRoutes from "./routes/admin/media.routes.js";
 import adminLeadRoutes from "./routes/admin/lead.routes.js";
@@ -34,7 +34,7 @@ import {
   configurationRouter,
   projectRouter as projectConfigurationRouter,
 } from "./routes/admin/configuration.routes.js";
-import developerRoutes from "./routes/public/developer.routes.js";
+import areaRoutes from "./routes/public/area.routes.js";
 import projectRoutes from "./routes/public/project.routes.js";
 import searchRoutes from "./routes/public/search.routes.js";
 import { projectAmenityRouter } from "./routes/admin/amenity.routes.js";
@@ -174,8 +174,8 @@ app.get(["/health", "/api/health"], (_req: express.Request, res: express.Respons
   });
 });
 
-app.use("/api/developers", projectRoutes);
-app.use("/api/developers", developerRoutes);
+app.use("/api/areas", projectRoutes);
+app.use("/api/areas", areaRoutes);
 app.use("/api/search", searchRoutes);
 //console.log("SEARCH ROUTES REGISTERED");
 app.use("/api/site", siteRoutes);
@@ -190,7 +190,7 @@ app.use("/api/admin", (_req: express.Request, res: express.Response, next: expre
 
 app.use("/api/admin/auth", authRoutes);
 app.use("/api/admin/dashboard", adminDashboardRoutes);
-app.use("/api/admin/developers", adminDeveloperRoutes);
+app.use("/api/admin/areas", adminAreaRoutes);
 app.use("/api/admin/projects/:projectId/configurations", projectConfigurationRouter);
 app.use("/api/admin/projects/:projectId/amenities", projectAmenityRouter);
 app.use("/api/admin/projects/:projectId/highlights", projectHighlightRouter);
@@ -221,8 +221,8 @@ app.use((error: any, req: express.Request, res: express.Response, _next: express
     res.setHeader("Cache-Control", CACHE_POLICY_PRIVATE);
   } else if (
     req.method === "GET" &&
-    (error?.code === "PROJECT_NOT_FOUND" || error?.code === "DEVELOPER_NOT_FOUND") &&
-    (req.originalUrl?.startsWith("/api/developers") || req.baseUrl?.startsWith("/api/developers"))
+    (error?.code === "PROJECT_NOT_FOUND" || error?.code === "AREA_NOT_FOUND") &&
+    (req.originalUrl?.startsWith("/api/areas") || req.baseUrl?.startsWith("/api/areas"))
   ) {
     // Explicitly handled public entity 404s on GET get the short 60s edge cache policy
     res.setHeader("Cache-Control", CACHE_POLICY_NOT_FOUND);
@@ -251,21 +251,21 @@ app.use((error: any, req: express.Request, res: express.Response, _next: express
     return;
   }
 
-  if (error?.code === "DEVELOPER_NOT_FOUND") {
+  if (error?.code === "AREA_NOT_FOUND") {
     res.status(404).json({
       error: {
-        code: "DEVELOPER_NOT_FOUND",
-        message: "Developer not found",
+        code: "AREA_NOT_FOUND",
+        message: "Area not found",
       },
     });
     return;
   }
 
-  if (error?.code === "INVALID_DEVELOPER_PARAMS") {
+  if (error?.code === "INVALID_AREA_PARAMS") {
     res.status(400).json({
       error: {
-        code: "INVALID_DEVELOPER_PARAMS",
-        message: "Invalid developer route parameters",
+        code: "INVALID_AREA_PARAMS",
+        message: "Invalid area route parameters",
       },
     });
     return;
@@ -381,20 +381,20 @@ app.use((error: any, req: express.Request, res: express.Response, _next: express
     return;
   }
 
-  if (error?.code === "DEVELOPER_SLUG_EXISTS") {
+  if (error?.code === "AREA_SLUG_EXISTS") {
     res.status(409).json({
       error: {
-        code: "DEVELOPER_SLUG_EXISTS",
-        message: "Developer slug already exists",
+        code: "AREA_SLUG_EXISTS",
+        message: "Area slug already exists",
       },
     });
     return;
   }
 
-  if (error?.code === "INVALID_DEVELOPER_REQUEST") {
+  if (error?.code === "INVALID_AREA_REQUEST") {
     res.status(400).json({
       error: {
-        code: "INVALID_DEVELOPER_REQUEST",
+        code: "INVALID_AREA_REQUEST",
         message: error.message,
       },
     });
@@ -511,21 +511,21 @@ app.use((error: any, req: express.Request, res: express.Response, _next: express
     return;
   }
 
-  if (error?.code === "DEVELOPER_NOT_FOUND") {
+  if (error?.code === "AREA_NOT_FOUND") {
     res.status(404).json({
       error: {
-        code: "DEVELOPER_NOT_FOUND",
-        message: "Developer not found",
+        code: "AREA_NOT_FOUND",
+        message: "Area not found",
       },
     });
     return;
   }
 
-  if (error?.code === "DEVELOPER_PROJECT_MISMATCH") {
+  if (error?.code === "AREA_PROJECT_MISMATCH") {
     res.status(400).json({
       error: {
-        code: "DEVELOPER_PROJECT_MISMATCH",
-        message: "Project does not belong to the specified developer",
+        code: "AREA_PROJECT_MISMATCH",
+        message: "Project does not belong to the specified area",
       },
     });
     return;

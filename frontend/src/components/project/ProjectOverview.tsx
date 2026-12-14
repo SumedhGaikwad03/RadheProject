@@ -32,7 +32,7 @@ export function ProjectOverview({ project }: ProjectOverviewProps) {
         ) : (
           <p className="project-overview-description fallback">
             A premium development by{" "}
-            <Link to={`/${project.developer.slug}`}>{project.developer.name}</Link> located in{" "}
+            <Link to={`/${project.area.slug}`}>{project.area.name}</Link> located in{" "}
             {project.location.name}.
           </p>
         )}

@@ -29,7 +29,7 @@ export type LeadMinAggregateOutputType = {
   name: string | null
   phone: string | null
   email: string | null
-  developerId: string | null
+  areaId: string | null
   projectId: string | null
   configurationId: string | null
   createdById: string | null
@@ -48,7 +48,7 @@ export type LeadMaxAggregateOutputType = {
   name: string | null
   phone: string | null
   email: string | null
-  developerId: string | null
+  areaId: string | null
   projectId: string | null
   configurationId: string | null
   createdById: string | null
@@ -67,7 +67,7 @@ export type LeadCountAggregateOutputType = {
   name: number
   phone: number
   email: number
-  developerId: number
+  areaId: number
   projectId: number
   configurationId: number
   createdById: number
@@ -88,7 +88,7 @@ export type LeadMinAggregateInputType = {
   name?: true
   phone?: true
   email?: true
-  developerId?: true
+  areaId?: true
   projectId?: true
   configurationId?: true
   createdById?: true
@@ -107,7 +107,7 @@ export type LeadMaxAggregateInputType = {
   name?: true
   phone?: true
   email?: true
-  developerId?: true
+  areaId?: true
   projectId?: true
   configurationId?: true
   createdById?: true
@@ -126,7 +126,7 @@ export type LeadCountAggregateInputType = {
   name?: true
   phone?: true
   email?: true
-  developerId?: true
+  areaId?: true
   projectId?: true
   configurationId?: true
   createdById?: true
@@ -218,7 +218,7 @@ export type LeadGroupByOutputType = {
   name: string
   phone: string
   email: string | null
-  developerId: string | null
+  areaId: string | null
   projectId: string | null
   configurationId: string | null
   createdById: string | null
@@ -258,7 +258,7 @@ export type LeadWhereInput = {
   name?: Prisma.StringFilter<"Lead"> | string
   phone?: Prisma.StringFilter<"Lead"> | string
   email?: Prisma.StringNullableFilter<"Lead"> | string | null
-  developerId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  areaId?: Prisma.StringNullableFilter<"Lead"> | string | null
   projectId?: Prisma.StringNullableFilter<"Lead"> | string | null
   configurationId?: Prisma.StringNullableFilter<"Lead"> | string | null
   createdById?: Prisma.StringNullableFilter<"Lead"> | string | null
@@ -270,7 +270,7 @@ export type LeadWhereInput = {
   notes?: Prisma.StringNullableFilter<"Lead"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
-  developer?: Prisma.XOR<Prisma.DeveloperNullableScalarRelationFilter, Prisma.DeveloperWhereInput> | null
+  area?: Prisma.XOR<Prisma.AreaNullableScalarRelationFilter, Prisma.AreaWhereInput> | null
   project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
   configuration?: Prisma.XOR<Prisma.ConfigurationNullableScalarRelationFilter, Prisma.ConfigurationWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.AdminNullableScalarRelationFilter, Prisma.AdminWhereInput> | null
@@ -282,7 +282,7 @@ export type LeadOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
-  developerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  areaId?: Prisma.SortOrderInput | Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   configurationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -294,7 +294,7 @@ export type LeadOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  developer?: Prisma.DeveloperOrderByWithRelationInput
+  area?: Prisma.AreaOrderByWithRelationInput
   project?: Prisma.ProjectOrderByWithRelationInput
   configuration?: Prisma.ConfigurationOrderByWithRelationInput
   createdBy?: Prisma.AdminOrderByWithRelationInput
@@ -309,7 +309,7 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Lead"> | string
   phone?: Prisma.StringFilter<"Lead"> | string
   email?: Prisma.StringNullableFilter<"Lead"> | string | null
-  developerId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  areaId?: Prisma.StringNullableFilter<"Lead"> | string | null
   projectId?: Prisma.StringNullableFilter<"Lead"> | string | null
   configurationId?: Prisma.StringNullableFilter<"Lead"> | string | null
   createdById?: Prisma.StringNullableFilter<"Lead"> | string | null
@@ -321,7 +321,7 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"Lead"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
-  developer?: Prisma.XOR<Prisma.DeveloperNullableScalarRelationFilter, Prisma.DeveloperWhereInput> | null
+  area?: Prisma.XOR<Prisma.AreaNullableScalarRelationFilter, Prisma.AreaWhereInput> | null
   project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
   configuration?: Prisma.XOR<Prisma.ConfigurationNullableScalarRelationFilter, Prisma.ConfigurationWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.AdminNullableScalarRelationFilter, Prisma.AdminWhereInput> | null
@@ -333,7 +333,7 @@ export type LeadOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
-  developerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  areaId?: Prisma.SortOrderInput | Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   configurationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -358,7 +358,7 @@ export type LeadScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Lead"> | string
   phone?: Prisma.StringWithAggregatesFilter<"Lead"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
-  developerId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  areaId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   projectId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   configurationId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   createdById?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
@@ -384,7 +384,7 @@ export type LeadCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutLeadsInput
+  area?: Prisma.AreaCreateNestedOneWithoutLeadsInput
   project?: Prisma.ProjectCreateNestedOneWithoutLeadsInput
   configuration?: Prisma.ConfigurationCreateNestedOneWithoutLeadsInput
   createdBy?: Prisma.AdminCreateNestedOneWithoutCreatedLeadsInput
@@ -396,7 +396,7 @@ export type LeadUncheckedCreateInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   createdById?: string | null
@@ -422,7 +422,7 @@ export type LeadUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutLeadsNestedInput
+  area?: Prisma.AreaUpdateOneWithoutLeadsNestedInput
   project?: Prisma.ProjectUpdateOneWithoutLeadsNestedInput
   configuration?: Prisma.ConfigurationUpdateOneWithoutLeadsNestedInput
   createdBy?: Prisma.AdminUpdateOneWithoutCreatedLeadsNestedInput
@@ -434,7 +434,7 @@ export type LeadUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -453,7 +453,7 @@ export type LeadCreateManyInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   createdById?: string | null
@@ -486,7 +486,7 @@ export type LeadUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -515,7 +515,7 @@ export type LeadCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   configurationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -534,7 +534,7 @@ export type LeadMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   configurationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -553,7 +553,7 @@ export type LeadMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   configurationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -567,45 +567,45 @@ export type LeadMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type LeadCreateNestedManyWithoutDeveloperInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutDeveloperInput, Prisma.LeadUncheckedCreateWithoutDeveloperInput> | Prisma.LeadCreateWithoutDeveloperInput[] | Prisma.LeadUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutDeveloperInput | Prisma.LeadCreateOrConnectWithoutDeveloperInput[]
-  createMany?: Prisma.LeadCreateManyDeveloperInputEnvelope
+export type LeadCreateNestedManyWithoutAreaInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutAreaInput, Prisma.LeadUncheckedCreateWithoutAreaInput> | Prisma.LeadCreateWithoutAreaInput[] | Prisma.LeadUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutAreaInput | Prisma.LeadCreateOrConnectWithoutAreaInput[]
+  createMany?: Prisma.LeadCreateManyAreaInputEnvelope
   connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
 }
 
-export type LeadUncheckedCreateNestedManyWithoutDeveloperInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutDeveloperInput, Prisma.LeadUncheckedCreateWithoutDeveloperInput> | Prisma.LeadCreateWithoutDeveloperInput[] | Prisma.LeadUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutDeveloperInput | Prisma.LeadCreateOrConnectWithoutDeveloperInput[]
-  createMany?: Prisma.LeadCreateManyDeveloperInputEnvelope
+export type LeadUncheckedCreateNestedManyWithoutAreaInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutAreaInput, Prisma.LeadUncheckedCreateWithoutAreaInput> | Prisma.LeadCreateWithoutAreaInput[] | Prisma.LeadUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutAreaInput | Prisma.LeadCreateOrConnectWithoutAreaInput[]
+  createMany?: Prisma.LeadCreateManyAreaInputEnvelope
   connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
 }
 
-export type LeadUpdateManyWithoutDeveloperNestedInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutDeveloperInput, Prisma.LeadUncheckedCreateWithoutDeveloperInput> | Prisma.LeadCreateWithoutDeveloperInput[] | Prisma.LeadUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutDeveloperInput | Prisma.LeadCreateOrConnectWithoutDeveloperInput[]
-  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutDeveloperInput | Prisma.LeadUpsertWithWhereUniqueWithoutDeveloperInput[]
-  createMany?: Prisma.LeadCreateManyDeveloperInputEnvelope
+export type LeadUpdateManyWithoutAreaNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutAreaInput, Prisma.LeadUncheckedCreateWithoutAreaInput> | Prisma.LeadCreateWithoutAreaInput[] | Prisma.LeadUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutAreaInput | Prisma.LeadCreateOrConnectWithoutAreaInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutAreaInput | Prisma.LeadUpsertWithWhereUniqueWithoutAreaInput[]
+  createMany?: Prisma.LeadCreateManyAreaInputEnvelope
   set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
-  update?: Prisma.LeadUpdateWithWhereUniqueWithoutDeveloperInput | Prisma.LeadUpdateWithWhereUniqueWithoutDeveloperInput[]
-  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutDeveloperInput | Prisma.LeadUpdateManyWithWhereWithoutDeveloperInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutAreaInput | Prisma.LeadUpdateWithWhereUniqueWithoutAreaInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutAreaInput | Prisma.LeadUpdateManyWithWhereWithoutAreaInput[]
   deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
 }
 
-export type LeadUncheckedUpdateManyWithoutDeveloperNestedInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutDeveloperInput, Prisma.LeadUncheckedCreateWithoutDeveloperInput> | Prisma.LeadCreateWithoutDeveloperInput[] | Prisma.LeadUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutDeveloperInput | Prisma.LeadCreateOrConnectWithoutDeveloperInput[]
-  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutDeveloperInput | Prisma.LeadUpsertWithWhereUniqueWithoutDeveloperInput[]
-  createMany?: Prisma.LeadCreateManyDeveloperInputEnvelope
+export type LeadUncheckedUpdateManyWithoutAreaNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutAreaInput, Prisma.LeadUncheckedCreateWithoutAreaInput> | Prisma.LeadCreateWithoutAreaInput[] | Prisma.LeadUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutAreaInput | Prisma.LeadCreateOrConnectWithoutAreaInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutAreaInput | Prisma.LeadUpsertWithWhereUniqueWithoutAreaInput[]
+  createMany?: Prisma.LeadCreateManyAreaInputEnvelope
   set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
   connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
-  update?: Prisma.LeadUpdateWithWhereUniqueWithoutDeveloperInput | Prisma.LeadUpdateWithWhereUniqueWithoutDeveloperInput[]
-  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutDeveloperInput | Prisma.LeadUpdateManyWithWhereWithoutDeveloperInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutAreaInput | Prisma.LeadUpdateWithWhereUniqueWithoutAreaInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutAreaInput | Prisma.LeadUpdateManyWithWhereWithoutAreaInput[]
   deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
 }
 
@@ -781,7 +781,7 @@ export type LeadUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
 }
 
-export type LeadCreateWithoutDeveloperInput = {
+export type LeadCreateWithoutAreaInput = {
   id?: string
   name: string
   phone: string
@@ -799,7 +799,7 @@ export type LeadCreateWithoutDeveloperInput = {
   owner?: Prisma.AdminCreateNestedOneWithoutOwnedLeadsInput
 }
 
-export type LeadUncheckedCreateWithoutDeveloperInput = {
+export type LeadUncheckedCreateWithoutAreaInput = {
   id?: string
   name: string
   phone: string
@@ -817,30 +817,30 @@ export type LeadUncheckedCreateWithoutDeveloperInput = {
   updatedAt?: Date | string
 }
 
-export type LeadCreateOrConnectWithoutDeveloperInput = {
+export type LeadCreateOrConnectWithoutAreaInput = {
   where: Prisma.LeadWhereUniqueInput
-  create: Prisma.XOR<Prisma.LeadCreateWithoutDeveloperInput, Prisma.LeadUncheckedCreateWithoutDeveloperInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutAreaInput, Prisma.LeadUncheckedCreateWithoutAreaInput>
 }
 
-export type LeadCreateManyDeveloperInputEnvelope = {
-  data: Prisma.LeadCreateManyDeveloperInput | Prisma.LeadCreateManyDeveloperInput[]
+export type LeadCreateManyAreaInputEnvelope = {
+  data: Prisma.LeadCreateManyAreaInput | Prisma.LeadCreateManyAreaInput[]
   skipDuplicates?: boolean
 }
 
-export type LeadUpsertWithWhereUniqueWithoutDeveloperInput = {
+export type LeadUpsertWithWhereUniqueWithoutAreaInput = {
   where: Prisma.LeadWhereUniqueInput
-  update: Prisma.XOR<Prisma.LeadUpdateWithoutDeveloperInput, Prisma.LeadUncheckedUpdateWithoutDeveloperInput>
-  create: Prisma.XOR<Prisma.LeadCreateWithoutDeveloperInput, Prisma.LeadUncheckedCreateWithoutDeveloperInput>
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutAreaInput, Prisma.LeadUncheckedUpdateWithoutAreaInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutAreaInput, Prisma.LeadUncheckedCreateWithoutAreaInput>
 }
 
-export type LeadUpdateWithWhereUniqueWithoutDeveloperInput = {
+export type LeadUpdateWithWhereUniqueWithoutAreaInput = {
   where: Prisma.LeadWhereUniqueInput
-  data: Prisma.XOR<Prisma.LeadUpdateWithoutDeveloperInput, Prisma.LeadUncheckedUpdateWithoutDeveloperInput>
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutAreaInput, Prisma.LeadUncheckedUpdateWithoutAreaInput>
 }
 
-export type LeadUpdateManyWithWhereWithoutDeveloperInput = {
+export type LeadUpdateManyWithWhereWithoutAreaInput = {
   where: Prisma.LeadScalarWhereInput
-  data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutDeveloperInput>
+  data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutAreaInput>
 }
 
 export type LeadScalarWhereInput = {
@@ -851,7 +851,7 @@ export type LeadScalarWhereInput = {
   name?: Prisma.StringFilter<"Lead"> | string
   phone?: Prisma.StringFilter<"Lead"> | string
   email?: Prisma.StringNullableFilter<"Lead"> | string | null
-  developerId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  areaId?: Prisma.StringNullableFilter<"Lead"> | string | null
   projectId?: Prisma.StringNullableFilter<"Lead"> | string | null
   configurationId?: Prisma.StringNullableFilter<"Lead"> | string | null
   createdById?: Prisma.StringNullableFilter<"Lead"> | string | null
@@ -877,7 +877,7 @@ export type LeadCreateWithoutConfigurationInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutLeadsInput
+  area?: Prisma.AreaCreateNestedOneWithoutLeadsInput
   project?: Prisma.ProjectCreateNestedOneWithoutLeadsInput
   createdBy?: Prisma.AdminCreateNestedOneWithoutCreatedLeadsInput
   owner?: Prisma.AdminCreateNestedOneWithoutOwnedLeadsInput
@@ -888,7 +888,7 @@ export type LeadUncheckedCreateWithoutConfigurationInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   createdById?: string | null
   ownerId?: string | null
@@ -939,7 +939,7 @@ export type LeadCreateWithoutProjectInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutLeadsInput
+  area?: Prisma.AreaCreateNestedOneWithoutLeadsInput
   configuration?: Prisma.ConfigurationCreateNestedOneWithoutLeadsInput
   createdBy?: Prisma.AdminCreateNestedOneWithoutCreatedLeadsInput
   owner?: Prisma.AdminCreateNestedOneWithoutOwnedLeadsInput
@@ -950,7 +950,7 @@ export type LeadUncheckedCreateWithoutProjectInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   configurationId?: string | null
   createdById?: string | null
   ownerId?: string | null
@@ -1001,7 +1001,7 @@ export type LeadCreateWithoutCreatedByInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutLeadsInput
+  area?: Prisma.AreaCreateNestedOneWithoutLeadsInput
   project?: Prisma.ProjectCreateNestedOneWithoutLeadsInput
   configuration?: Prisma.ConfigurationCreateNestedOneWithoutLeadsInput
   owner?: Prisma.AdminCreateNestedOneWithoutOwnedLeadsInput
@@ -1012,7 +1012,7 @@ export type LeadUncheckedCreateWithoutCreatedByInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   ownerId?: string | null
@@ -1047,7 +1047,7 @@ export type LeadCreateWithoutOwnerInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutLeadsInput
+  area?: Prisma.AreaCreateNestedOneWithoutLeadsInput
   project?: Prisma.ProjectCreateNestedOneWithoutLeadsInput
   configuration?: Prisma.ConfigurationCreateNestedOneWithoutLeadsInput
   createdBy?: Prisma.AdminCreateNestedOneWithoutCreatedLeadsInput
@@ -1058,7 +1058,7 @@ export type LeadUncheckedCreateWithoutOwnerInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   createdById?: string | null
@@ -1113,7 +1113,7 @@ export type LeadUpdateManyWithWhereWithoutOwnerInput = {
   data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutOwnerInput>
 }
 
-export type LeadCreateManyDeveloperInput = {
+export type LeadCreateManyAreaInput = {
   id?: string
   name: string
   phone: string
@@ -1131,7 +1131,7 @@ export type LeadCreateManyDeveloperInput = {
   updatedAt?: Date | string
 }
 
-export type LeadUpdateWithoutDeveloperInput = {
+export type LeadUpdateWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1149,7 +1149,7 @@ export type LeadUpdateWithoutDeveloperInput = {
   owner?: Prisma.AdminUpdateOneWithoutOwnedLeadsNestedInput
 }
 
-export type LeadUncheckedUpdateWithoutDeveloperInput = {
+export type LeadUncheckedUpdateWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1167,7 +1167,7 @@ export type LeadUncheckedUpdateWithoutDeveloperInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type LeadUncheckedUpdateManyWithoutDeveloperInput = {
+export type LeadUncheckedUpdateManyWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1190,7 +1190,7 @@ export type LeadCreateManyConfigurationInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   createdById?: string | null
   ownerId?: string | null
@@ -1215,7 +1215,7 @@ export type LeadUpdateWithoutConfigurationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutLeadsNestedInput
+  area?: Prisma.AreaUpdateOneWithoutLeadsNestedInput
   project?: Prisma.ProjectUpdateOneWithoutLeadsNestedInput
   createdBy?: Prisma.AdminUpdateOneWithoutCreatedLeadsNestedInput
   owner?: Prisma.AdminUpdateOneWithoutOwnedLeadsNestedInput
@@ -1226,7 +1226,7 @@ export type LeadUncheckedUpdateWithoutConfigurationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1244,7 +1244,7 @@ export type LeadUncheckedUpdateManyWithoutConfigurationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1262,7 +1262,7 @@ export type LeadCreateManyProjectInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   configurationId?: string | null
   createdById?: string | null
   ownerId?: string | null
@@ -1287,7 +1287,7 @@ export type LeadUpdateWithoutProjectInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutLeadsNestedInput
+  area?: Prisma.AreaUpdateOneWithoutLeadsNestedInput
   configuration?: Prisma.ConfigurationUpdateOneWithoutLeadsNestedInput
   createdBy?: Prisma.AdminUpdateOneWithoutCreatedLeadsNestedInput
   owner?: Prisma.AdminUpdateOneWithoutOwnedLeadsNestedInput
@@ -1298,7 +1298,7 @@ export type LeadUncheckedUpdateWithoutProjectInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1316,7 +1316,7 @@ export type LeadUncheckedUpdateManyWithoutProjectInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1334,7 +1334,7 @@ export type LeadCreateManyCreatedByInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   ownerId?: string | null
@@ -1352,7 +1352,7 @@ export type LeadCreateManyOwnerInput = {
   name: string
   phone: string
   email?: string | null
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   createdById?: string | null
@@ -1377,7 +1377,7 @@ export type LeadUpdateWithoutCreatedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutLeadsNestedInput
+  area?: Prisma.AreaUpdateOneWithoutLeadsNestedInput
   project?: Prisma.ProjectUpdateOneWithoutLeadsNestedInput
   configuration?: Prisma.ConfigurationUpdateOneWithoutLeadsNestedInput
   owner?: Prisma.AdminUpdateOneWithoutOwnedLeadsNestedInput
@@ -1388,7 +1388,7 @@ export type LeadUncheckedUpdateWithoutCreatedByInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1406,7 +1406,7 @@ export type LeadUncheckedUpdateManyWithoutCreatedByInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1431,7 +1431,7 @@ export type LeadUpdateWithoutOwnerInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutLeadsNestedInput
+  area?: Prisma.AreaUpdateOneWithoutLeadsNestedInput
   project?: Prisma.ProjectUpdateOneWithoutLeadsNestedInput
   configuration?: Prisma.ConfigurationUpdateOneWithoutLeadsNestedInput
   createdBy?: Prisma.AdminUpdateOneWithoutCreatedLeadsNestedInput
@@ -1442,7 +1442,7 @@ export type LeadUncheckedUpdateWithoutOwnerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1460,7 +1460,7 @@ export type LeadUncheckedUpdateManyWithoutOwnerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1480,7 +1480,7 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   phone?: boolean
   email?: boolean
-  developerId?: boolean
+  areaId?: boolean
   projectId?: boolean
   configurationId?: boolean
   createdById?: boolean
@@ -1492,7 +1492,7 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.Lead$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Lead$areaArgs<ExtArgs>
   project?: boolean | Prisma.Lead$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Lead$configurationArgs<ExtArgs>
   createdBy?: boolean | Prisma.Lead$createdByArgs<ExtArgs>
@@ -1504,7 +1504,7 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   phone?: boolean
   email?: boolean
-  developerId?: boolean
+  areaId?: boolean
   projectId?: boolean
   configurationId?: boolean
   createdById?: boolean
@@ -1516,7 +1516,7 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.Lead$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Lead$areaArgs<ExtArgs>
   project?: boolean | Prisma.Lead$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Lead$configurationArgs<ExtArgs>
   createdBy?: boolean | Prisma.Lead$createdByArgs<ExtArgs>
@@ -1528,7 +1528,7 @@ export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   phone?: boolean
   email?: boolean
-  developerId?: boolean
+  areaId?: boolean
   projectId?: boolean
   configurationId?: boolean
   createdById?: boolean
@@ -1540,7 +1540,7 @@ export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.Lead$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Lead$areaArgs<ExtArgs>
   project?: boolean | Prisma.Lead$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Lead$configurationArgs<ExtArgs>
   createdBy?: boolean | Prisma.Lead$createdByArgs<ExtArgs>
@@ -1552,7 +1552,7 @@ export type LeadSelectScalar = {
   name?: boolean
   phone?: boolean
   email?: boolean
-  developerId?: boolean
+  areaId?: boolean
   projectId?: boolean
   configurationId?: boolean
   createdById?: boolean
@@ -1566,23 +1566,23 @@ export type LeadSelectScalar = {
   updatedAt?: boolean
 }
 
-export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "email" | "developerId" | "projectId" | "configurationId" | "createdById" | "ownerId" | "message" | "visitDate" | "visitTime" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "email" | "areaId" | "projectId" | "configurationId" | "createdById" | "ownerId" | "message" | "visitDate" | "visitTime" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
 export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.Lead$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Lead$areaArgs<ExtArgs>
   project?: boolean | Prisma.Lead$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Lead$configurationArgs<ExtArgs>
   createdBy?: boolean | Prisma.Lead$createdByArgs<ExtArgs>
   owner?: boolean | Prisma.Lead$ownerArgs<ExtArgs>
 }
 export type LeadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.Lead$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Lead$areaArgs<ExtArgs>
   project?: boolean | Prisma.Lead$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Lead$configurationArgs<ExtArgs>
   createdBy?: boolean | Prisma.Lead$createdByArgs<ExtArgs>
   owner?: boolean | Prisma.Lead$ownerArgs<ExtArgs>
 }
 export type LeadIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.Lead$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Lead$areaArgs<ExtArgs>
   project?: boolean | Prisma.Lead$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Lead$configurationArgs<ExtArgs>
   createdBy?: boolean | Prisma.Lead$createdByArgs<ExtArgs>
@@ -1592,7 +1592,7 @@ export type LeadIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Lead"
   objects: {
-    developer: Prisma.$DeveloperPayload<ExtArgs> | null
+    area: Prisma.$AreaPayload<ExtArgs> | null
     project: Prisma.$ProjectPayload<ExtArgs> | null
     configuration: Prisma.$ConfigurationPayload<ExtArgs> | null
     createdBy: Prisma.$AdminPayload<ExtArgs> | null
@@ -1603,7 +1603,7 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string
     phone: string
     email: string | null
-    developerId: string | null
+    areaId: string | null
     projectId: string | null
     configurationId: string | null
     createdById: string | null
@@ -2009,7 +2009,7 @@ readonly fields: LeadFieldRefs;
  */
 export interface Prisma__LeadClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  developer<T extends Prisma.Lead$developerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$developerArgs<ExtArgs>>): Prisma.Prisma__DeveloperClient<runtime.Types.Result.GetResult<Prisma.$DeveloperPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  area<T extends Prisma.Lead$areaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$areaArgs<ExtArgs>>): Prisma.Prisma__AreaClient<runtime.Types.Result.GetResult<Prisma.$AreaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   project<T extends Prisma.Lead$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$projectArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   configuration<T extends Prisma.Lead$configurationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$configurationArgs<ExtArgs>>): Prisma.Prisma__ConfigurationClient<runtime.Types.Result.GetResult<Prisma.$ConfigurationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.Lead$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$createdByArgs<ExtArgs>>): Prisma.Prisma__AdminClient<runtime.Types.Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2047,7 +2047,7 @@ export interface LeadFieldRefs {
   readonly name: Prisma.FieldRef<"Lead", 'String'>
   readonly phone: Prisma.FieldRef<"Lead", 'String'>
   readonly email: Prisma.FieldRef<"Lead", 'String'>
-  readonly developerId: Prisma.FieldRef<"Lead", 'String'>
+  readonly areaId: Prisma.FieldRef<"Lead", 'String'>
   readonly projectId: Prisma.FieldRef<"Lead", 'String'>
   readonly configurationId: Prisma.FieldRef<"Lead", 'String'>
   readonly createdById: Prisma.FieldRef<"Lead", 'String'>
@@ -2460,22 +2460,22 @@ export type LeadDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Lead.developer
+ * Lead.area
  */
-export type Lead$developerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Lead$areaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Developer
+   * Select specific fields to fetch from the Area
    */
-  select?: Prisma.DeveloperSelect<ExtArgs> | null
+  select?: Prisma.AreaSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Developer
+   * Omit specific fields from the Area
    */
-  omit?: Prisma.DeveloperOmit<ExtArgs> | null
+  omit?: Prisma.AreaOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DeveloperInclude<ExtArgs> | null
-  where?: Prisma.DeveloperWhereInput
+  include?: Prisma.AreaInclude<ExtArgs> | null
+  where?: Prisma.AreaWhereInput
 }
 
 /**

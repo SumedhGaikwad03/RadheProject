@@ -31,7 +31,7 @@ export function RuleOptions({
     return null;
   }
 
-  // Detect whether this is a compact set (e.g. 2, 3, 4, 5 BHK) or a list (e.g. locations/developers/budget)
+  // Detect whether this is a compact set (e.g. 2, 3, 4, 5 BHK) or a list (e.g. locations/areas/budget)
   const isCompactSet = options.length <= 6 && options.every((o) => o.label.length <= 8);
 
   return (

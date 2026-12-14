@@ -9,18 +9,18 @@
  * Provides validated form inputs for:
  * - Customer contact (Name, Phone, Email)
  * - Scheduled visit date (YYYY-MM-DD) and time slot (Morning, Afternoon, Evening)
- * - Cascading property context (Developer -> Project -> Configuration)
+ * - Cascading property context (Area -> Project -> Configuration)
  * - Client requirements, lead status, and internal notes
  */
 
 import { useEffect, useState, type FormEvent } from "react";
 import { AdminApiError } from "../../api/admin-client";
 import { getConfigurations } from "../../api/admin-configurations";
-import { getDevelopers } from "../../api/admin-developers";
+import { getAreas } from "../../api/admin-areas";
 import { createVisit, updateVisit } from "../../api/admin-leads";
 import { getProjects } from "../../api/admin-projects";
 import type { AdminConfiguration } from "../../types/admin-configuration";
-import type { AdminDeveloper } from "../../types/admin-developer";
+import type { AdminArea } from "../../types/admin-area";
 import type { AdminLead, LeadStatus } from "../../types/admin-lead";
 import type { AdminProject } from "../../types/admin-project";
 
@@ -37,7 +37,7 @@ type FormState = {
   email: string;
   visitDate: string;
   visitTime: string;
-  developerId: string;
+  areaId: string;
   projectId: string;
   configurationId: string;
   message: string;
@@ -51,7 +51,7 @@ const emptyForm: FormState = {
   email: "",
   visitDate: "",
   visitTime: "",
-  developerId: "",
+  areaId: "",
   projectId: "",
   configurationId: "",
   message: "",
@@ -83,7 +83,7 @@ export function VisitModal({
 }: VisitModalProps) {
   const isEdit = Boolean(visit);
   const [form, setForm] = useState<FormState>(emptyForm);
-  const [developers, setDevelopers] = useState<AdminDeveloper[]>([]);
+  const [areas, setAreas] = useState<AdminArea[]>([]);
   const [projects, setProjects] = useState<AdminProject[]>([]);
   const [configurations, setConfigurations] = useState<AdminConfiguration[]>([]);
   const [isLoadingContext, setIsLoadingContext] = useState(false);
@@ -104,12 +104,12 @@ export function VisitModal({
 
       try {
         const [devRes, projRes] = await Promise.all([
-          getDevelopers().catch(() => ({ data: [] })),
+          getAreas().catch(() => ({ data: [] })),
           getProjects().catch(() => ({ data: [] })),
         ]);
 
         if (!active) return;
-        setDevelopers(devRes.data);
+        setAreas(devRes.data);
         setProjects(projRes.data);
 
         if (visit) {
@@ -119,7 +119,7 @@ export function VisitModal({
             email: visit.email || "",
             visitDate: visit.visitDate || "",
             visitTime: visit.visitTime || "",
-            developerId: visit.developer?.id || "",
+            areaId: visit.area?.id || "",
             projectId: visit.project?.id || "",
             configurationId: visit.configuration?.id || "",
             message: visit.message || "",
@@ -174,20 +174,20 @@ export function VisitModal({
 
   if (!isOpen) return null;
 
-  // Filter projects by selected developer
-  const filteredProjects = form.developerId
-    ? projects.filter((p) => p.developerId === form.developerId)
+  // Filter projects by selected area
+  const filteredProjects = form.areaId
+    ? projects.filter((p) => p.areaId === form.areaId)
     : projects;
 
-  async function handleDeveloperChange(devId: string) {
+  async function handleAreaChange(nextAreaId: string) {
     const currentProject = projects.find((p) => p.id === form.projectId);
-    const keepProject = currentProject && (!devId || currentProject.developerId === devId);
+    const keepProject = currentProject && (!nextAreaId || currentProject.areaId === nextAreaId);
     const nextProjectId = keepProject ? form.projectId : "";
     const nextConfigId = keepProject ? form.configurationId : "";
 
     setForm((prev) => ({
       ...prev,
-      developerId: devId,
+      areaId: nextAreaId,
       projectId: nextProjectId,
       configurationId: nextConfigId,
     }));
@@ -210,7 +210,7 @@ export function VisitModal({
       setForm((prev) => ({
         ...prev,
         projectId: projId,
-        developerId: selectedProject ? selectedProject.developerId : prev.developerId,
+        areaId: selectedProject ? selectedProject.areaId : prev.areaId,
         configurationId: "",
       }));
 
@@ -237,7 +237,7 @@ export function VisitModal({
       email: form.email.trim() || null,
       visitDate: form.visitDate.trim(),
       visitTime: form.visitTime.trim() || null,
-      developerId: form.developerId || null,
+      areaId: form.areaId || null,
       projectId: form.projectId || null,
       configurationId: form.configurationId || null,
       message: form.message.trim() || null,
@@ -394,11 +394,11 @@ export function VisitModal({
               <label>
                 Area
                 <select
-                  value={form.developerId}
-                  onChange={(e) => void handleDeveloperChange(e.target.value)}
+                  value={form.areaId}
+                  onChange={(e) => void handleAreaChange(e.target.value)}
                 >
                   <option value="">General Enquiry / Any Area</option>
-                  {developers.map((dev) => (
+                  {areas.map((dev) => (
                     <option key={dev.id} value={dev.id}>
                       {dev.name}
                     </option>
@@ -415,7 +415,7 @@ export function VisitModal({
                   <option value="">General Enquiry / Any Project</option>
                   {filteredProjects.map((proj) => (
                     <option key={proj.id} value={proj.id}>
-                      {proj.name} ({proj.developer.name})
+                      {proj.name} ({proj.area.name})
                     </option>
                   ))}
                 </select>

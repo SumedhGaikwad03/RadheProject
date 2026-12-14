@@ -4,7 +4,7 @@
  *
  * RESPONSIBILITY:
  * Inspects the current target database and reports:
- * - Entity counts and publishing breakdown (Developers, Projects, Configurations, Media, Leads, Admins).
+ * - Entity counts and publishing breakdown (Areas, Projects, Configurations, Media, Leads, Admins).
  * - Real estate content completeness checks (missing configurations, prices, carpet area, descriptions, hero media).
  * - Referential and contextual invariants (media ownership, orphaned records).
  *
@@ -41,7 +41,7 @@ export async function runDatabaseAudit() {
   // 1. Fetch Entity Records concurrently (Read-Only)
   const [
     admins,
-    developers,
+    areas,
     projects,
     configurations,
     media,
@@ -53,12 +53,12 @@ export async function runDatabaseAudit() {
     firmProfile,
   ] = await Promise.all([
     prisma.admin.findMany(),
-    prisma.developer.findMany({
+    prisma.area.findMany({
       include: { projects: true, media: true },
     }),
     prisma.project.findMany({
       include: {
-        developer: true,
+        area: true,
         configurations: true,
         highlights: true,
         amenities: true,
@@ -81,12 +81,12 @@ export async function runDatabaseAudit() {
   console.log("--------------------------------------------------------------------------------");
   console.log("1. ENTITY SUMMARY COUNTS");
   console.log("--------------------------------------------------------------------------------");
-  const publishedDevs = developers.filter((d) => d.publishStatus === "PUBLISHED");
+  const publishedAreas = areas.filter((d) => d.publishStatus === "PUBLISHED");
   const publishedProjects = projects.filter((p) => p.publishStatus === "PUBLISHED");
   const activeMedia = media.filter((m) => m.isActive);
 
   console.log(`  - Admins:              ${admins.length} (Founders: ${admins.filter((a) => a.role === "FOUNDER").length}, Employees: ${admins.filter((a) => a.role === "EMPLOYEE").length}, Active: ${admins.filter((a) => a.isActive).length})`);
-  console.log(`  - Developers:          ${developers.length} (Published: ${publishedDevs.length}, Draft: ${developers.length - publishedDevs.length})`);
+  console.log(`  - Areas:               ${areas.length} (Published: ${publishedAreas.length}, Draft: ${areas.length - publishedAreas.length})`);
   console.log(`  - Projects:            ${projects.length} (Published: ${publishedProjects.length}, Featured: ${projects.filter((p) => p.featured).length})`);
   console.log(`  - Configurations:      ${configurations.length}`);
   console.log(`  - Project Highlights:  ${highlights.length}`);
@@ -102,11 +102,11 @@ export async function runDatabaseAudit() {
   console.log("2. MEDIA CONTEXT BREAKDOWN");
   console.log("--------------------------------------------------------------------------------");
   const homeMedia = media.filter((m) => m.context === "HOME");
-  const devMedia = media.filter((m) => m.context === "DEVELOPER");
+  const areaMedia = media.filter((m) => m.context === "AREA");
   const projMedia = media.filter((m) => m.context === "PROJECT");
   const configMedia = media.filter((m) => m.context === "CONFIGURATION");
   console.log(`  - HOME Media:          ${homeMedia.length} (Hero: ${homeMedia.filter((m) => m.category === "HERO").length}, Carousel: ${homeMedia.filter((m) => m.category === "HERO_CAROUSEL").length}, Cards: ${homeMedia.filter((m) => m.category === "CARD").length}, Gallery: ${homeMedia.filter((m) => m.category === "GALLERY").length})`);
-  console.log(`  - DEVELOPER Media:     ${devMedia.length}`);
+  console.log(`  - AREA Media:          ${areaMedia.length}`);
   console.log(`  - PROJECT Media:       ${projMedia.length} (Hero: ${projMedia.filter((m) => m.category === "HERO").length}, Gallery: ${projMedia.filter((m) => m.category === "GALLERY").length}, Floor Plans: ${projMedia.filter((m) => m.category === "FLOOR_PLAN").length}, Amenities: ${projMedia.filter((m) => m.category === "AMENITY").length})`);
   console.log(`  - CONFIGURATION Media: ${configMedia.length}`);
 
@@ -137,13 +137,13 @@ export async function runDatabaseAudit() {
     }
   }
 
-  // Check developers
-  for (const d of publishedDevs) {
+  // Check areas
+  for (const d of publishedAreas) {
     if (!d.description || d.description.trim().length === 0) {
-      issues.push(`Published Developer "${d.name}" (${d.slug}) is missing a description.`);
+      issues.push(`Published Area "${d.name}" (${d.slug}) is missing a description.`);
     }
     if (!d.websiteUrl || d.websiteUrl.trim().length === 0) {
-      issues.push(`Published Developer "${d.name}" (${d.slug}) is missing a website URL.`);
+      issues.push(`Published Area "${d.name}" (${d.slug}) is missing a website URL.`);
     }
   }
 
@@ -159,11 +159,11 @@ export async function runDatabaseAudit() {
 
   // Check media ownership integrity
   for (const m of media) {
-    if (m.context === "HOME" && (m.developerId || m.projectId || m.configurationId)) {
-      issues.push(`Media asset ${m.id} has context HOME but is bound to developer/project/configuration.`);
+    if (m.context === "HOME" && (m.areaId || m.projectId || m.configurationId)) {
+      issues.push(`Media asset ${m.id} has context HOME but is bound to area/project/configuration.`);
     }
-    if (m.context === "DEVELOPER" && (!m.developerId || m.projectId || m.configurationId)) {
-      issues.push(`Media asset ${m.id} has context DEVELOPER with invalid ownership links.`);
+    if (m.context === "AREA" && (!m.areaId || m.projectId || m.configurationId)) {
+      issues.push(`Media asset ${m.id} has context AREA with invalid ownership links.`);
     }
     if (m.context === "PROJECT" && (!m.projectId || m.configurationId)) {
       issues.push(`Media asset ${m.id} has context PROJECT with invalid ownership links.`);
@@ -174,7 +174,7 @@ export async function runDatabaseAudit() {
   }
 
   if (issues.length === 0) {
-    console.log("  ✓ All published developers, projects, configurations, and media meet completeness criteria!");
+    console.log("  ✓ All published areas, projects, configurations, and media meet completeness criteria!");
   } else {
     console.log(`  Found ${issues.length} potential content gap(s) or notice(s):`);
     for (const issue of issues) {

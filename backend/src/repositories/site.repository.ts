@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Executes Prisma queries to fetch active HOME-context media, published featured projects,
- * and published developers.
+ * and published areas.
  */
 
 import { prisma } from "../lib/prisma.js";
@@ -47,7 +47,7 @@ export class SiteRepository {
       where: {
         featured: true,
         publishStatus: "PUBLISHED",
-        developer: {
+        area: {
           publishStatus: "PUBLISHED",
         },
       },
@@ -64,7 +64,7 @@ export class SiteRepository {
         locationName: true,
         locationSlug: true,
         status: true,
-        developer: {
+        area: {
           select: {
             id: true,
             name: true,
@@ -95,8 +95,8 @@ export class SiteRepository {
     });
   }
 
-  findPublishedDevelopers() {
-    return prisma.developer.findMany({
+  findPublishedAreas() {
+    return prisma.area.findMany({
       where: {
         publishStatus: "PUBLISHED",
       },
@@ -104,7 +104,7 @@ export class SiteRepository {
         { name: "asc" },
         { id: "asc" },
       ],
-      // Bounded developer discovery limit: Returns top 50 published developers for homepage discovery
+      // Bounded area discovery limit: Returns top 50 published areas for homepage discovery
       take: 50,
       select: {
         id: true,
@@ -113,8 +113,8 @@ export class SiteRepository {
         logoUrl: true,
         media: {
           where: {
-            context: "DEVELOPER",
-            category: "DEVELOPER_BANNER",
+            context: "AREA",
+            category: "AREA_BANNER",
             isActive: true,
           },
           orderBy: [

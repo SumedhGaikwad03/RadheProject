@@ -6,7 +6,7 @@
  * Public Project Discovery Flow: ProjectPage -> ProjectHero.
  *
  * RESPONSIBILITY:
- * Composes a full-width cinematic hero background with project name, location, developer badge,
+ * Composes a full-width cinematic hero background with project name, location, area badge,
  * status indicator, and direct enquiry CTA button.
  */
 
@@ -125,8 +125,8 @@ export function ProjectHero({ project, contactRef, onOpenEnquiry }: ProjectHeroP
         <div className="project-hero-eyebrow-row">
           <span className="project-hero-status-label">{formatStatus(project.status)}</span>
           <span className="project-hero-meta-divider" aria-hidden="true">·</span>
-          <Link to={`/${project.developer.slug}`} className="project-hero-developer-link">
-            {project.developer.name}
+          <Link to={`/${project.area.slug}`} className="project-hero-area-link">
+            {project.area.name}
           </Link>
         </div>
 

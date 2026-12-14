@@ -7,12 +7,12 @@
  *
  * RESPONSIBILITY:
  * Encapsulates core business rules and workflows for media management:
- * - Validates hierarchical entity ownership by context (HOME, DEVELOPER, PROJECT, CONFIGURATION).
+ * - Validates hierarchical entity ownership by context (HOME, AREA, PROJECT, CONFIGURATION).
  * - Maps media types to Cloudinary resource types (IMAGE -> image, VIDEO -> video, DOCUMENT -> raw).
  * - Directs uploads to context-specific Cloudinary folders.
  * - Handles Cloudinary upload buffer streaming and database persistence.
  * - Performs asset cleanup rollback on Cloudinary if database write fails.
- * - Provides context, developer, project, and configuration listing and metadata updates.
+ * - Provides context, area, project, and configuration listing and metadata updates.
  */
 
 import type {
@@ -27,12 +27,12 @@ import {
 } from "../lib/cloudinary.js";
 
 import { configurationRepository } from "../repositories/configuration.repository.js";
-import { developerRepository } from "../repositories/developer.repository.js";
+import { areaRepository } from "../repositories/area.repository.js";
 import { mediaRepository } from "../repositories/media.repository.js";
 import { projectRepository } from "../repositories/project.repository.js";
 
 export type MediaUploadInput = {
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
 
@@ -66,7 +66,7 @@ export class MediaServiceError extends Error {
   constructor(
     public readonly code:
       | "INVALID_MEDIA_OWNER"
-      | "DEVELOPER_NOT_FOUND"
+      | "AREA_NOT_FOUND"
       | "PROJECT_NOT_FOUND"
       | "CONFIGURATION_NOT_FOUND"
       | "MEDIA_NOT_FOUND",
@@ -81,7 +81,7 @@ export class MediaServiceError extends Error {
 function toMediaResponse(media: {
   id: string;
 
-  developerId: string | null;
+  areaId: string | null;
   projectId: string | null;
   configurationId: string | null;
 
@@ -109,7 +109,7 @@ function toMediaResponse(media: {
   return {
     id: media.id,
 
-    developerId: media.developerId,
+    areaId: media.areaId,
     projectId: media.projectId,
     configurationId: media.configurationId,
 
@@ -139,7 +139,7 @@ function toMediaResponse(media: {
 // Validates that the entity ownership hierarchy exists in the database according to the context
 async function validateOwnership(input: MediaUploadInput) {
   const {
-    developerId,
+    areaId,
     projectId,
     configurationId,
     context,
@@ -151,14 +151,14 @@ async function validateOwnership(input: MediaUploadInput) {
    */
   if (context === "HOME") {
     if (
-      developerId ||
+      areaId ||
       projectId ||
       configurationId
     ) {
       throw new MediaServiceError(
         "INVALID_MEDIA_OWNER",
         400,
-        "HOME media cannot belong to a developer, project, or configuration",
+        "HOME media cannot belong to an area, project, or configuration",
       );
     }
 
@@ -166,15 +166,15 @@ async function validateOwnership(input: MediaUploadInput) {
   }
 
   /*
-   * DEVELOPER
-   * Developer media belongs only to a developer.
+   * AREA
+   * Area media belongs only to an area.
    */
-  if (context === "DEVELOPER") {
-    if (!developerId) {
+  if (context === "AREA") {
+    if (!areaId) {
       throw new MediaServiceError(
         "INVALID_MEDIA_OWNER",
         400,
-        "DEVELOPER media requires a developer",
+        "AREA media requires an area",
       );
     }
 
@@ -182,20 +182,20 @@ async function validateOwnership(input: MediaUploadInput) {
       throw new MediaServiceError(
         "INVALID_MEDIA_OWNER",
         400,
-        "DEVELOPER media cannot belong to a project or configuration",
+        "AREA media cannot belong to a project or configuration",
       );
     }
 
-    const developer =
-      await developerRepository.findById(
-        developerId,
+    const area =
+      await areaRepository.findById(
+        areaId,
       );
 
-    if (!developer) {
+    if (!area) {
       throw new MediaServiceError(
-        "DEVELOPER_NOT_FOUND",
+        "AREA_NOT_FOUND",
         404,
-        "Developer not found",
+        "Area not found",
       );
     }
 
@@ -204,14 +204,14 @@ async function validateOwnership(input: MediaUploadInput) {
 
   /*
    * PROJECT
-   * Project media belongs to a project and must identify its developer.
+   * Project media belongs to a project and must identify its area.
    */
   if (context === "PROJECT") {
-    if (!developerId || !projectId) {
+    if (!areaId || !projectId) {
       throw new MediaServiceError(
         "INVALID_MEDIA_OWNER",
         400,
-        "PROJECT media requires a developer and project",
+        "PROJECT media requires an area and project",
       );
     }
 
@@ -223,16 +223,16 @@ async function validateOwnership(input: MediaUploadInput) {
       );
     }
 
-    const developer =
-      await developerRepository.findById(
-        developerId,
+    const area =
+      await areaRepository.findById(
+        areaId,
       );
 
-    if (!developer) {
+    if (!area) {
       throw new MediaServiceError(
-        "DEVELOPER_NOT_FOUND",
+        "AREA_NOT_FOUND",
         404,
-        "Developer not found",
+        "Area not found",
       );
     }
 
@@ -250,12 +250,12 @@ async function validateOwnership(input: MediaUploadInput) {
     }
 
     if (
-      project.developerId !== developerId
+      project.areaId !== areaId
     ) {
       throw new MediaServiceError(
         "INVALID_MEDIA_OWNER",
         400,
-        "Project does not belong to the specified developer",
+        "Project does not belong to the specified area",
       );
     }
 
@@ -265,31 +265,31 @@ async function validateOwnership(input: MediaUploadInput) {
   /*
    * CONFIGURATION
    * Configuration media must identify the complete ownership chain:
-   * Developer -> Project -> Configuration
+   * Area -> Project -> Configuration
    */
   if (context === "CONFIGURATION") {
     if (
-      !developerId ||
+      !areaId ||
       !projectId ||
       !configurationId
     ) {
       throw new MediaServiceError(
         "INVALID_MEDIA_OWNER",
         400,
-        "CONFIGURATION media requires a developer, project, and configuration",
+        "CONFIGURATION media requires an area, project, and configuration",
       );
     }
 
-    const developer =
-      await developerRepository.findById(
-        developerId,
+    const area =
+      await areaRepository.findById(
+        areaId,
       );
 
-    if (!developer) {
+    if (!area) {
       throw new MediaServiceError(
-        "DEVELOPER_NOT_FOUND",
+        "AREA_NOT_FOUND",
         404,
-        "Developer not found",
+        "Area not found",
       );
     }
 
@@ -307,12 +307,12 @@ async function validateOwnership(input: MediaUploadInput) {
     }
 
     if (
-      project.developerId !== developerId
+      project.areaId !== areaId
     ) {
       throw new MediaServiceError(
         "INVALID_MEDIA_OWNER",
         400,
-        "Project does not belong to the specified developer",
+        "Project does not belong to the specified area",
       );
     }
 
@@ -372,8 +372,8 @@ function getCloudinaryFolder(
     return "virtual-reality/home";
   }
 
-  if (input.context === "DEVELOPER") {
-    return `virtual-reality/developers/${input.developerId}`;
+  if (input.context === "AREA") {
+    return `virtual-reality/areas/${input.areaId}`;
   }
 
   if (input.context === "PROJECT") {
@@ -409,7 +409,7 @@ export async function uploadMedia(
   try {
     const media =
       await mediaRepository.create({
-        developerId: input.developerId,
+        areaId: input.areaId,
         projectId: input.projectId,
         configurationId:
           input.configurationId,
@@ -455,7 +455,7 @@ export async function uploadMedia(
 }
 
 export type CreateMediaFromUrlInput = {
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
 
@@ -475,7 +475,7 @@ export type CreateMediaFromUrlInput = {
 
 export async function createMediaFromUrl(input: CreateMediaFromUrlInput) {
   await validateOwnership({
-    developerId: input.developerId,
+    areaId: input.areaId,
     projectId: input.projectId,
     configurationId: input.configurationId,
     context: input.context,
@@ -489,7 +489,7 @@ export async function createMediaFromUrl(input: CreateMediaFromUrlInput) {
   });
 
   const media = await mediaRepository.create({
-    developerId: input.developerId,
+    areaId: input.areaId,
     projectId: input.projectId,
     configurationId: input.configurationId,
 
@@ -515,24 +515,24 @@ export async function createMediaFromUrl(input: CreateMediaFromUrlInput) {
   };
 }
 
-export async function listDeveloperMedia(
-  developerId: string,
+export async function listAreaMedia(
+  areaId: string,
 ) {
   if (
-    !(await developerRepository.findById(
-      developerId,
+    !(await areaRepository.findById(
+      areaId,
     ))
   ) {
     throw new MediaServiceError(
-      "DEVELOPER_NOT_FOUND",
+      "AREA_NOT_FOUND",
       404,
-      "Developer not found",
+      "Area not found",
     );
   }
 
   const media =
-    await mediaRepository.findByDeveloperId(
-      developerId,
+    await mediaRepository.findByAreaId(
+      areaId,
     );
 
   return {
@@ -643,7 +643,7 @@ export async function updateMedia(
   // leave a media record inconsistent with its context. Owner IDs are intentionally not
   // accepted in MediaUpdateInput; the existing record remains the authority for ownership.
   await validateOwnership({
-    developerId: existing.developerId ?? undefined,
+    areaId: existing.areaId ?? undefined,
     projectId: existing.projectId ?? undefined,
     configurationId: existing.configurationId ?? undefined,
     context: input.context ?? existing.context,

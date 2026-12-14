@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Retrieves published projects and configurations for client-side search catalog construction,
- * strictly enforcing the publication boundary (Project AND Developer must be PUBLISHED).
+ * strictly enforcing the publication boundary (Project AND Area must be PUBLISHED).
  */
 
 import { prisma } from "../lib/prisma.js";
@@ -16,9 +16,9 @@ export class SearchCatalogRepository {
   findCatalog() {
     return prisma.project.findMany({
       where: {
-        // Enforces publication safety for both Project and Developer
+        // Enforces publication safety for both Project and Area
         publishStatus: "PUBLISHED",
-        developer: {
+        area: {
           publishStatus: "PUBLISHED",
         },
       },
@@ -37,7 +37,7 @@ export class SearchCatalogRepository {
         locationSlug: true,
         status: true,
 
-        developer: {
+        area: {
           select: {
             id: true,
             name: true,

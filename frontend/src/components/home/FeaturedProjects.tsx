@@ -3,7 +3,7 @@
  * Renders the featured projects section on the homepage as an editorial horizontal carousel.
  *
  * FLOW:
- * Homepage Content Flow: HomePage -> FeaturedProjects -> FeaturedProjectCard -> /:developerSlug/:locationSlug/:projectSlug.
+ * Homepage Content Flow: HomePage -> FeaturedProjects -> FeaturedProjectCard -> /:areaSlug/:locationSlug/:projectSlug.
  *
  * RESPONSIBILITY:
  * Composes an editorial horizontal showcase of featured project cards with subtle desktop prev/next controls,

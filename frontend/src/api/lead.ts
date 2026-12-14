@@ -4,7 +4,7 @@ export type CreateLeadPayload = {
   name: string;
   phone: string;
   email?: string;
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
   message?: string;

@@ -24,14 +24,14 @@ const leadSelect = {
   name: true,
   phone: true,
   email: true,
-  developerId: true,
+  areaId: true,
   projectId: true,
   configurationId: true,
   createdById: true,
   ownerId: true,
   createdBy: { select: { id: true, name: true, email: true, role: true } },
   owner: { select: { id: true, name: true, email: true, role: true } },
-  developer: { select: { id: true, name: true, slug: true } },
+  area: { select: { id: true, name: true, slug: true } },
   project: { select: { id: true, name: true, slug: true } },
   configuration: { select: { id: true, name: true } },
   message: true,
@@ -61,7 +61,7 @@ export type DashboardLeadItem = {
   name: string;
   phone: string;
   email: string | null;
-  developer: { id: string; name: string; slug: string } | null;
+  area: { id: string; name: string; slug: string } | null;
   project: { id: string; name: string; slug: string } | null;
   configuration: { id: string; name: string } | null;
   createdById: string | null;
@@ -112,7 +112,7 @@ function formatLeadItem(lead: any): DashboardLeadItem {
     name: lead.name,
     phone: lead.phone,
     email: lead.email,
-    developer: lead.developer,
+    area: lead.area,
     project: lead.project,
     configuration: lead.configuration,
     createdById: lead.createdById ?? null,

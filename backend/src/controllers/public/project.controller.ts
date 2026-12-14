@@ -14,7 +14,7 @@ import { getPublicProject } from "../../services/project.service.js";
 import { CACHE_POLICY_CATALOG } from "../../constants/cache.js";
 
 type ProjectRouteParams = {
-  developerSlug: string;
+  areaSlug: string;
   locationSlug: string;
   projectSlug: string;
 };
@@ -25,9 +25,9 @@ export async function getPublicProjectController(
   next: NextFunction,
 ) {
   try {
-    const { developerSlug, locationSlug, projectSlug } = req.params;
+    const { areaSlug, locationSlug, projectSlug } = req.params;
     const response = await getPublicProject(
-      developerSlug,
+      areaSlug,
       locationSlug,
       projectSlug,
     );

@@ -4,7 +4,7 @@
  *
  * FLOW:
  * Homepage Journey Flow:
- * AtmosphericHero -> ExploreDevelopers -> FeaturedProjects -> HomeGallery -> FirmOverview -> ContactAdvisorySection -> AboutFooter.
+ * AtmosphericHero -> ExploreAreas -> FeaturedProjects -> HomeGallery -> FirmOverview -> ContactAdvisorySection -> AboutFooter.
  *
  * RESPONSIBILITY:
  * Coordinates homepage state, executes destination-owned hash scrolling once DOM mounts,
@@ -17,7 +17,7 @@ import { useLocation } from "react-router-dom";
 import { AboutFooter } from "../components/home/AboutFooter";
 import { AtmosphericHero } from "../components/home/AtmosphericHero";
 import { ContactAdvisorySection } from "../components/home/ContactAdvisorySection";
-import { ExploreDevelopers } from "../components/home/ExploreDevelopers";
+import { ExploreAreas } from "../components/home/ExploreAreas";
 import { ExclusiveInterviewSection } from "../components/home/ExclusiveInterviewSection";
 import { FeaturedProjects } from "../components/home/FeaturedProjects";
 import { FirmOverview } from "../components/home/FirmOverview";
@@ -80,15 +80,15 @@ export function HomePage() {
 
       {/* 2. TRUST & EDITORIAL METRICS STRIP */}
       <TrustStatisticsStrip
-        developerCount={site.developers?.length}
+        areaCount={site.areas?.length}
         projectCount={site.featuredProjects?.length}
       />
 
       {/* 3. FEATURED PROJECTS */}
       <FeaturedProjects projects={site.featuredProjects} />
 
-      {/* 4. TRUSTED DEVELOPERS (DEEP FOREST BACKDROP) */}
-      <ExploreDevelopers developers={site.developers} />
+      {/* 4. CURATED AREAS (DEEP FOREST BACKDROP) */}
+      <ExploreAreas areas={site.areas} />
 
       {/* 5. FIRM GALLERY / MOMENTS */}
       <HomeGallery media={site.homeMedia} />

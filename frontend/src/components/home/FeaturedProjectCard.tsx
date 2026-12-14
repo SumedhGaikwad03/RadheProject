@@ -3,10 +3,10 @@
  * Renders an individual featured project card on the homepage.
  *
  * FLOW:
- * Homepage Content Flow: HomePage -> FeaturedProjects -> FeaturedProjectCard -> /:developerSlug/:locationSlug/:projectSlug.
+ * Homepage Content Flow: HomePage -> FeaturedProjects -> FeaturedProjectCard -> /:areaSlug/:locationSlug/:projectSlug.
  *
  * RESPONSIBILITY:
- * Displays project hero image, title, developer name, location, status badge,
+ * Displays project hero image, title, area name, location, status badge,
  * and makes the entire card clickable navigating directly to the public project page.
  */
 
@@ -37,9 +37,9 @@ function formatStatus(status: string) {
 
 export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
   const hasProjectPath = Boolean(
-    project.developer?.slug && project.location?.slug && project.slug,
+    project.area?.slug && project.location?.slug && project.slug,
   );
-  const projectPath = `/${project.developer?.slug}/${project.location?.slug}/${project.slug}`;
+  const projectPath = `/${project.area?.slug}/${project.location?.slug}/${project.slug}`;
 
   const cardContent = (
     <>
@@ -57,7 +57,7 @@ export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
         <span className="project-status-badge">{formatStatus(project.status)}</span>
       </div>
       <div className="featured-project-info">
-        <span className="project-developer-tag">{project.developer?.name}</span>
+        <span className="project-area-tag">{project.area?.name}</span>
         <h3 className="project-card-title">{project.name}</h3>
         <p className="project-card-location">{project.location?.name}</p>
       </div>

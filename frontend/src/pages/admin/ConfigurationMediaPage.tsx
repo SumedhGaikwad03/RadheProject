@@ -195,7 +195,7 @@ export function ConfigurationMediaPage() {
     setIsUploading(true);
 
     try {
-      // Configuration media requires context: "CONFIGURATION", valid configurationId, projectId, and developerId
+      // Configuration media requires context: "CONFIGURATION", valid configurationId, projectId, and areaId
       await uploadMedia({
         file: input.file,
         context: "CONFIGURATION",
@@ -203,7 +203,7 @@ export function ConfigurationMediaPage() {
         category: input.category,
         configurationId: configuration.id,
         projectId: configuration.projectId,
-        developerId: project.developerId,
+        areaId: project.areaId,
         slot: input.slot,
         title: input.title,
         altText: input.altText,
@@ -351,7 +351,7 @@ export function ConfigurationMediaPage() {
             projectId={project.id}
             projectName={project.name}
             active="configurations"
-            previewHref={`/${project.developer.slug}/${project.locationSlug}/${project.slug}`}
+            previewHref={`/${project.area.slug}/${project.locationSlug}/${project.slug}`}
           />
           <div className="admin-page-heading">
             <div>

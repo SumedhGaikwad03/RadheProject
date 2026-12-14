@@ -6,7 +6,7 @@
  * Natural Language Search Flow
  *
  * RESPONSIBILITY:
- * Defines TypeScript types for search result items, matched projects, developers, configurations,
+ * Defines TypeScript types for search result items, matched projects, areas, configurations,
  * and API response wrappers.
  */
 
@@ -24,7 +24,7 @@ export type SearchResult = {
     };
     status: ProjectStatus;
   };
-  developer: {
+  area: {
     id: string;
     name: string;
     slug: string;

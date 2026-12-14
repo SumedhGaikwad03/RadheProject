@@ -17,12 +17,12 @@ type SearchResultCardProps = {
 };
 
 export function SearchResultCard({ result }: SearchResultCardProps) {
-  const projectPath = `/${result.developer.slug}/${result.project.location.slug}/${result.project.slug}`;
+  const projectPath = `/${result.area.slug}/${result.project.location.slug}/${result.project.slug}`;
 
   return (
     <article className="property-search-result">
       <h3>{result.project.name}</h3>
-      <p>Developer: {result.developer.name}</p>
+      <p>Area: {result.area.name}</p>
       <p>Location: {result.project.location.name}</p>
       <p>Project status: {result.project.status}</p>
       <h4>Matching configuration: {result.configuration.name}</h4>

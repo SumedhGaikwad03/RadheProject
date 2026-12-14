@@ -2,26 +2,26 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import { AdminApiError } from "../../api/admin-client";
 import { analyzeImport } from "../../api/admin-import";
-import { createDeveloper } from "../../api/admin-developers";
+import { createArea } from "../../api/admin-areas";
 import { createProject } from "../../api/admin-projects";
 import { createConfiguration } from "../../api/admin-configurations";
 import { AdminLayout } from "../../components/admin/AdminLayout";
 import type { ImportDraft } from "../../types/admin-import";
-import type { AdminDeveloperInput } from "../../types/admin-developer";
+import type { AdminAreaInput } from "../../types/admin-area";
 import type { AdminProjectInput } from "../../types/admin-project";
 import type { AdminConfigurationInput } from "../../types/admin-configuration";
 
 function requestErrorMessage(error: unknown, analyzing: boolean) {
   if (!(error instanceof AdminApiError)) return analyzing ? "Unable to analyze this page." : "Unable to complete the import.";
   if (error.status === 400) return analyzing ? "Please enter a valid website URL." : "Please complete the required import fields.";
-  if (error.status === 409) return "A developer or project with this slug already exists.";
-  if (error.status === 404) return "A required developer or project was not found.";
+  if (error.status === 409) return "An area or project with this slug already exists.";
+  if (error.status === 404) return "A required area or project was not found.";
   if (error.status === null) return "Unable to reach the server. Please try again.";
   return analyzing ? "Unable to analyze this page." : "Unable to complete the import.";
 }
 
-function setDraftField<K extends keyof ImportDraft["developer"]>(draft: ImportDraft, field: K, value: string) {
-  return { ...draft, developer: { ...draft.developer, [field]: value || null } };
+function setDraftField<K extends keyof ImportDraft["area"]>(draft: ImportDraft, field: K, value: string) {
+  return { ...draft, area: { ...draft.area, [field]: value || null } };
 }
 
 function positiveInteger(value: number | null): value is number {
@@ -58,7 +58,7 @@ export function ImportPage() {
     }
   }
 
-  function updateDeveloper(field: keyof ImportDraft["developer"], value: string) {
+  function updateAreaField(field: keyof ImportDraft["area"], value: string) {
     setDraft((current) => current ? setDraftField(current, field, value) : current);
   }
 
@@ -84,23 +84,23 @@ export function ImportPage() {
     if (!draft) return;
     setError(null);
     setResult(null);
-    if (!draft.developer.name || !draft.developer.slug || !draft.project.name || !draft.project.slug ||
+    if (!draft.area.name || !draft.area.slug || !draft.project.name || !draft.project.slug ||
       !draft.project.locationName || !draft.project.locationSlug || !draft.project.address || !draft.project.status) {
-      setError("Complete the required developer and project fields before importing.");
+      setError("Complete the required area and project fields before importing.");
       return;
     }
     setIsImporting(true);
     try {
-      const developerPayload: AdminDeveloperInput = {
-        name: draft.developer.name,
-        slug: draft.developer.slug,
-        ...(draft.developer.description ? { description: draft.developer.description } : {}),
-        ...(draft.developer.logoUrl ? { logoUrl: draft.developer.logoUrl } : {}),
-        ...(draft.developer.websiteUrl ? { websiteUrl: draft.developer.websiteUrl } : {}),
+      const areaPayload: AdminAreaInput = {
+        name: draft.area.name,
+        slug: draft.area.slug,
+        ...(draft.area.description ? { description: draft.area.description } : {}),
+        ...(draft.area.logoUrl ? { logoUrl: draft.area.logoUrl } : {}),
+        ...(draft.area.websiteUrl ? { websiteUrl: draft.area.websiteUrl } : {}),
       };
-      const developerResponse = await createDeveloper(developerPayload);
+      const areaResponse = await createArea(areaPayload);
       const projectPayload: AdminProjectInput = {
-        developerId: developerResponse.data.id,
+        areaId: areaResponse.data.id,
         name: draft.project.name,
         slug: draft.project.slug,
         locationName: draft.project.locationName,
@@ -145,17 +145,17 @@ export function ImportPage() {
   return (
     <AdminLayout>
       <h1>Import Preview</h1>
-      <p>Analyze one developer or project page, review the extracted data, then approve it through the existing admin APIs.</p>
+      <p>Analyze one area or project page, review the extracted data, then approve it through the existing admin APIs.</p>
       <form className="admin-import-url-form" onSubmit={handleAnalyze}>
-        <label>Developer / Project URL<input required type="url" placeholder="https://developer.com/project/example" value={url} onChange={(event) => setUrl(event.target.value)} /></label>
+        <label>Area / Project URL<input required type="url" placeholder="https://example.com/project/example" value={url} onChange={(event) => setUrl(event.target.value)} /></label>
         <button className="admin-action admin-action--primary" type="submit" disabled={isAnalyzing}>{isAnalyzing ? "Analyzing..." : "Analyze"}</button>
       </form>
       {error && <p role="alert">{error}</p>}
       {result && <p role="status">{result}</p>}
       {draft && (
         <div className="admin-import-preview">
-          <section className="admin-card"><h2>Developer</h2>
-            {(["name", "slug", "description", "logoUrl", "websiteUrl"] as const).map((field) => <label key={field}>{field}<input value={draft.developer[field] ?? ""} onChange={(event) => updateDeveloper(field, event.target.value)} /></label>)}
+          <section className="admin-card"><h2>Area</h2>
+            {(["name", "slug", "description", "logoUrl", "websiteUrl"] as const).map((field) => <label key={field}>{field}<input value={draft.area[field] ?? ""} onChange={(event) => updateAreaField(field, event.target.value)} /></label>)}
           </section>
           <section className="admin-card"><h2>Project</h2>
             {(["name", "slug", "description", "locationName", "locationSlug", "address", "mapsUrl"] as const).map((field) => <label key={field}>{field}<input value={draft.project[field] ?? ""} onChange={(event) => updateProject(field, event.target.value)} /></label>)}

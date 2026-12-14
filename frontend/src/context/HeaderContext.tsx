@@ -1,30 +1,30 @@
 /*
  * PURPOSE:
- * Header contextual state provider for public developer identity attribution.
+ * Header contextual state provider for public area identity attribution.
  *
  * FLOW:
  * Application Root -> HeaderProvider -> HeaderContext.
  *
  * RESPONSIBILITY:
- * Provides contextual developerName state allowing DeveloperPage and ProjectPage to dynamically
- * communicate developer identity in the shared GlobalHeader without header duplication or extra API calls.
+ * Provides contextual areaName state allowing AreaPage and ProjectPage to dynamically
+ * communicate area identity in the shared GlobalHeader without header duplication or extra API calls.
  */
 
 import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
 
 type HeaderContextType = {
-  developerName: string | null;
-  setDeveloperName: (name: string | null) => void;
+  areaName: string | null;
+  setAreaName: (name: string | null) => void;
 };
 
 const HeaderContext = createContext<HeaderContextType | undefined>(undefined);
 
 export function HeaderProvider({ children }: { children: ReactNode }) {
-  const [developerName, setDeveloperName] = useState<string | null>(null);
+  const [areaName, setAreaName] = useState<string | null>(null);
 
   return (
-    <HeaderContext.Provider value={{ developerName, setDeveloperName }}>
+    <HeaderContext.Provider value={{ areaName, setAreaName }}>
       {children}
     </HeaderContext.Provider>
   );

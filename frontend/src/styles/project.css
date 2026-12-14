@@ -14,7 +14,7 @@
  * 5. ProjectVisualStory (Visual gallery & categorized media)
  * 6. ProjectAmenities (3–4 col desktop / 2 col mobile amenity grid)
  * 7. ProjectLocation (Location details & Maps CTA)
- * 8. ProjectDeveloper (Developer card & bidirectional Developer Page link)
+ * 8. ProjectArea (Area card & bidirectional Area Page link)
  * 9. LeadSection (Centered dark enquiry card, zero horizontal skew)
  *
  * DESIGN DIRECTION:
@@ -183,7 +183,7 @@
 .project-overview-container,
 .project-amenities-container,
 .project-location-container,
-.project-developer-container {
+.project-area-container {
   max-width: var(--w-reading);
   margin-inline: auto;
 }
@@ -303,7 +303,7 @@
   user-select: none;
 }
 
-.project-hero-developer-link {
+.project-hero-area-link {
   color: rgba(255, 255, 255, 0.85);
   font-size: 0.76rem;
   font-weight: 600;
@@ -314,7 +314,7 @@
   border-bottom: 1px solid transparent;
 }
 
-.project-hero-developer-link:hover {
+.project-hero-area-link:hover {
   color: #ffffff;
   border-bottom-color: rgba(255, 255, 255, 0.65);
 }
@@ -1076,9 +1076,9 @@
 }
 
 /* ==========================================================================
-   9. Project Developer
+   9. Project Area
    ========================================================================== */
-.project-developer-section {
+.project-area-section {
   width: 100%;
   max-width: var(--w-content);
   margin-inline: auto;
@@ -1086,7 +1086,7 @@
   box-sizing: border-box;
 }
 
-.project-developer-title {
+.project-area-title {
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 700;
   color: var(--c-ink);
@@ -1096,7 +1096,7 @@
   line-height: 1.2;
 }
 
-.project-developer-card {
+.project-area-card {
   display: flex;
   align-items: center;
   gap: 1.75rem;
@@ -1109,7 +1109,7 @@
   box-sizing: border-box;
 }
 
-.project-developer-banner-container {
+.project-area-banner-container {
   max-width: 14rem;
   width: 100%;
   display: flex;
@@ -1118,7 +1118,7 @@
   flex-shrink: 0;
 }
 
-.project-developer-banner-img {
+.project-area-banner-img {
   max-width: 100%;
   max-height: 4.5rem;
   width: auto;
@@ -1127,7 +1127,7 @@
   object-position: left center;
 }
 
-.project-developer-logo {
+.project-area-logo {
   max-width: 9rem;
   max-height: 3.5rem;
   width: auto;
@@ -1136,7 +1136,7 @@
   flex-shrink: 0;
 }
 
-.project-developer-badge {
+.project-area-badge {
   width: 3.25rem;
   height: 3.25rem;
   min-width: 3.25rem;
@@ -1151,12 +1151,12 @@
   flex-shrink: 0;
 }
 
-.project-developer-info {
+.project-area-info {
   flex: 1;
   min-width: 0;
 }
 
-.developer-name-heading {
+.area-name-heading {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--c-ink);
@@ -1165,14 +1165,14 @@
   line-height: 1.2;
 }
 
-.developer-tagline {
+.area-tagline {
   font-size: 0.9rem;
   color: var(--c-ink-faint);
   margin: 0 0 1rem 0;
   line-height: 1.5;
 }
 
-.project-developer-link {
+.project-area-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -1186,12 +1186,12 @@
   letter-spacing: 0.01em;
 }
 
-.project-developer-link:hover {
+.project-area-link:hover {
   opacity: 0.65;
   transform: translateX(4px);
 }
 
-.project-developer-link:focus-visible {
+.project-area-link:focus-visible {
   outline: 2px solid var(--c-ink);
   outline-offset: 3px;
   border-radius: 2px;
@@ -1430,7 +1430,7 @@
     padding: 0.18rem 0.48rem;
   }
 
-  .project-hero-developer-link {
+  .project-hero-area-link {
     font-size: 0.72rem;
   }
 
@@ -1475,8 +1475,8 @@
     padding: 1rem 1.15rem;
   }
 
-  /* Developer card: stack vertically */
-  .project-developer-card {
+  /* Area card: stack vertically */
+  .project-area-card {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
@@ -1484,12 +1484,12 @@
     text-align: left;
   }
 
-  .project-developer-banner-container {
+  .project-area-banner-container {
     max-width: 100%;
     justify-content: flex-start;
   }
 
-  .project-developer-banner-img {
+  .project-area-banner-img {
     max-height: 3.5rem;
   }
 
@@ -2387,7 +2387,7 @@
   letter-spacing: -0.02em;
 }
 
-.enquiry-modal-developer-by {
+.enquiry-modal-area-by {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;

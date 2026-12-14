@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Transforms freeform text queries into structured PropertySearchQuery objects by extracting
- * BHK requirements, location/developer slugs, Indian currency price limits (converted to paise),
+ * BHK requirements, location/area slugs, Indian currency price limits (converted to paise),
  * carpet area boundaries, availability status, and construction status.
  */
 
@@ -17,7 +17,7 @@ import type {
 } from "../../../generated/prisma/enums.js";
 
 export type PropertySearchQuery = {
-  developerSlug?: string;
+  areaSlug?: string;
   locationSlug?: string;
   projectSlug?: string;
   bhk?: number;
@@ -61,7 +61,7 @@ function parseLocation(input: string) {
   return locationAliases[match[1].trim().toLowerCase()];
 }
 
-function parseDeveloper(input: string) {
+function parseArea(input: string) {
   const match = input.match(/^\s*([a-z0-9]+(?:[-\s][a-z0-9]+)*)\s+projects?\s*$/i);
   return match ? toSlug(match[1]) : undefined;
 }
@@ -71,7 +71,7 @@ function parseProjectCandidate(input: string, query: PropertySearchQuery) {
   if (
     query.bhk !== undefined ||
     query.locationSlug !== undefined ||
-    query.developerSlug !== undefined ||
+    query.areaSlug !== undefined ||
     query.maxPrice !== undefined ||
     query.minCarpetArea !== undefined ||
     query.maxCarpetArea !== undefined ||
@@ -107,8 +107,8 @@ export function generatePropertySearchQuery(input: string): PropertySearchQuery 
   const locationSlug = parseLocation(normalized);
   if (locationSlug) query.locationSlug = locationSlug;
 
-  const developerSlug = parseDeveloper(normalized);
-  if (developerSlug) query.developerSlug = developerSlug;
+  const areaSlug = parseArea(normalized);
+  if (areaSlug) query.areaSlug = areaSlug;
 
   const priceMatch = normalized.match(
     /\b(?:under|below|up\s+to|upto|max(?:imum)?)\s+(?:₹\s*)?(\d+(?:\.\d+)?)\s*(crore|cr|lakh|lac)\b/i,

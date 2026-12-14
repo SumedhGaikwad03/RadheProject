@@ -51,7 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Developer: 'Developer',
+  Area: 'Area',
   Configuration: 'Configuration',
   Project: 'Project',
   ProjectHighlight: 'ProjectHighlight',
@@ -83,7 +83,7 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const DeveloperScalarFieldEnum = {
+export const AreaScalarFieldEnum = {
   id: 'id',
   name: 'name',
   slug: 'slug',
@@ -95,7 +95,7 @@ export const DeveloperScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type DeveloperScalarFieldEnum = (typeof DeveloperScalarFieldEnum)[keyof typeof DeveloperScalarFieldEnum]
+export type AreaScalarFieldEnum = (typeof AreaScalarFieldEnum)[keyof typeof AreaScalarFieldEnum]
 
 
 export const ConfigurationScalarFieldEnum = {
@@ -117,7 +117,7 @@ export type ConfigurationScalarFieldEnum = (typeof ConfigurationScalarFieldEnum)
 
 export const ProjectScalarFieldEnum = {
   id: 'id',
-  developerId: 'developerId',
+  areaId: 'areaId',
   name: 'name',
   slug: 'slug',
   description: 'description',
@@ -161,7 +161,7 @@ export type ProjectAmenityScalarFieldEnum = (typeof ProjectAmenityScalarFieldEnu
 
 export const MediaScalarFieldEnum = {
   id: 'id',
-  developerId: 'developerId',
+  areaId: 'areaId',
   projectId: 'projectId',
   configurationId: 'configurationId',
   context: 'context',
@@ -189,7 +189,7 @@ export const LeadScalarFieldEnum = {
   name: 'name',
   phone: 'phone',
   email: 'email',
-  developerId: 'developerId',
+  areaId: 'areaId',
   projectId: 'projectId',
   configurationId: 'configurationId',
   createdById: 'createdById',

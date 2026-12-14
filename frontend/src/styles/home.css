@@ -539,7 +539,7 @@
   background-color: var(--home-white);
 }
 
-.project-developer-tag {
+.project-area-tag {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--home-forest-deep);
@@ -563,9 +563,9 @@
 }
 
 /* ==========================================================================
-   4. Trusted Developers Section (Deep Forest Architectural Frame)
+   4. Curated Areas Section (Deep Forest Architectural Frame)
    ========================================================================== */
-.explore-developers-section {
+.explore-areas-section {
   display: flex;
   flex-direction: column;
   background-color: var(--home-forest-deep);
@@ -576,26 +576,26 @@
   color: var(--home-ivory-soft);
 }
 
-.explore-developers-section .section-eyebrow {
+.explore-areas-section .section-eyebrow {
   color: var(--home-sand-warm);
 }
 
-.explore-developers-section .section-title {
+.explore-areas-section .section-title {
   color: var(--home-ivory-soft);
 }
 
-.explore-developers-section .section-subtitle {
+.explore-areas-section .section-subtitle {
   color: #CBD5E1;
 }
 
-.explore-developers-list {
+.explore-areas-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
 
-.developer-row-item {
+.area-row-item {
   display: flex;
   align-items: stretch;
   overflow: hidden;
@@ -608,18 +608,18 @@
   box-sizing: border-box;
 }
 
-.developer-row-item:hover {
+.area-row-item:hover {
   border-color: var(--home-sand-warm);
   background-color: #1A5E48;
   transform: translateY(-3px);
 }
 
-.developer-row-item:focus-visible {
+.area-row-item:focus-visible {
   outline: 2px solid var(--home-sand-warm);
   outline-offset: 2px;
 }
 
-.developer-row-content {
+.area-row-content {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -628,7 +628,7 @@
   width: 100%;
 }
 
-.developer-row-logo {
+.area-row-logo {
   width: 100%;
   height: 7.5rem;
   object-fit: contain;
@@ -639,7 +639,7 @@
   border-radius: 0.45rem;
 }
 
-.developer-row-badge {
+.area-row-badge {
   display: grid;
   place-items: center;
   width: 100%;
@@ -652,7 +652,7 @@
   font-weight: 700;
 }
 
-.developer-row-name {
+.area-row-name {
   font-family: var(--home-font-serif);
   font-size: 1.2rem;
   font-weight: 700;
@@ -660,7 +660,7 @@
   line-height: 1.25;
 }
 
-.developer-row-meta {
+.area-row-meta {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--home-sand-warm);
@@ -669,11 +669,11 @@
   gap: 0.35rem;
 }
 
-.developer-row-arrow {
+.area-row-arrow {
   display: none;
 }
 
-.no-developers-notice {
+.no-areas-notice {
   font-size: 0.95rem;
   color: #CBD5E1;
   padding: 1rem 0;
@@ -2250,12 +2250,12 @@
     font-size: clamp(2rem, 6.5vw, 2.65rem);
   }
 
-  .explore-developers-section {
+  .explore-areas-section {
     padding: 2rem 1.25rem;
     border-radius: var(--home-r-card);
   }
 
-  .explore-developers-list {
+  .explore-areas-list {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   }
 

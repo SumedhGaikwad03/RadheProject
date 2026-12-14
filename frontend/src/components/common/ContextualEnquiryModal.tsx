@@ -1,6 +1,6 @@
 /*
  * PURPOSE:
- * Provides an accessible, non-intrusive contextual enquiry modal for Project and Developer pages.
+ * Provides an accessible, non-intrusive contextual enquiry modal for Project and Area pages.
  *
  * FLOW:
  * CTA Click (Schedule a Visit / Request a Callback / Configuration / SubNav) -> ContextualEnquiryModal -> Lead API -> Success feedback
@@ -27,13 +27,13 @@ export type ConfigurationContextInfo = {
 type ContextualEnquiryModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  contextType: "project" | "developer";
+  contextType: "project" | "area";
   entityName: string;
-  developerName?: string;
+  areaName?: string;
   locationName?: string;
   projectThumbnailUrl?: string | null;
   projectId?: string;
-  developerId?: string;
+  areaId?: string;
   configurationId?: string;
   configurationInfo?: ConfigurationContextInfo | null;
   triggerRef?: React.RefObject<HTMLElement | null>;
@@ -62,11 +62,11 @@ export function ContextualEnquiryModal({
   onClose,
   contextType,
   entityName,
-  developerName,
+  areaName,
   locationName,
   projectThumbnailUrl,
   projectId,
-  developerId,
+  areaId,
   configurationId,
   configurationInfo,
   triggerRef,
@@ -211,7 +211,7 @@ export function ContextualEnquiryModal({
         email: email.trim() || undefined,
         message: structuredMessage || undefined,
         projectId,
-        developerId,
+        areaId,
         configurationId: effectiveConfigId,
       });
 
@@ -347,8 +347,8 @@ export function ContextualEnquiryModal({
                   {locationName && (
                     <span className="enquiry-project-context-location">{locationName}</span>
                   )}
-                  {developerName && (
-                    <span className="enquiry-project-context-dev">in {developerName}</span>
+                  {areaName && (
+                    <span className="enquiry-project-context-dev">in {areaName}</span>
                   )}
                 </div>
               </div>

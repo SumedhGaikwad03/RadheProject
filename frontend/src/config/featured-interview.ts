@@ -45,7 +45,7 @@ export const FEATURED_INTERVIEW = {
   ctaLabel: "Watch Full Interview",
 } as const;
 
-export function isFeaturedInterviewDeveloper(
+export function isFeaturedInterviewArea(
   slug?: string | null,
   name?: string | null,
 ): boolean {

@@ -6,8 +6,8 @@ import { HomePage } from "../pages/HomePage";
 import { PublicShell } from "../components/shell/PublicShell";
 
 // Lazy-loaded secondary public pages
-const DeveloperPage = lazy(() =>
-  import("../pages/DeveloperPage").then((m) => ({ default: m.DeveloperPage })),
+const AreaPage = lazy(() =>
+  import("../pages/AreaPage").then((m) => ({ default: m.AreaPage })),
 );
 const EnquiryPage = lazy(() =>
   import("../pages/EnquiryPage").then((m) => ({ default: m.EnquiryPage })),
@@ -35,11 +35,11 @@ const AdminLoginPage = lazy(() =>
 const AdminDashboardPage = lazy(() =>
   import("../pages/admin/AdminDashboardPage").then((m) => ({ default: m.AdminDashboardPage })),
 );
-const DevelopersPage = lazy(() =>
-  import("../pages/admin/DevelopersPage").then((m) => ({ default: m.DevelopersPage })),
+const AreasPage = lazy(() =>
+  import("../pages/admin/AreasPage").then((m) => ({ default: m.AreasPage })),
 );
-const DeveloperFormPage = lazy(() =>
-  import("../pages/admin/DevelopersPage").then((m) => ({ default: m.DeveloperFormPage })),
+const AreaFormPage = lazy(() =>
+  import("../pages/admin/AreasPage").then((m) => ({ default: m.AreaFormPage })),
 );
 const ProjectsPage = lazy(() =>
   import("../pages/admin/ProjectsPage").then((m) => ({ default: m.ProjectsPage })),
@@ -146,35 +146,35 @@ export function AppRouter() {
         }
       />
 
-      {/* Admin developers */}
+      {/* Admin areas */}
       <Route
-        path="/admin/developers"
+        path="/admin/areas"
         element={
           <FounderRoute>
             <Suspense fallback={<AdminSuspenseFallback />}>
-              <DevelopersPage />
+              <AreasPage />
             </Suspense>
           </FounderRoute>
         }
       />
 
       <Route
-        path="/admin/developers/new"
+        path="/admin/areas/new"
         element={
           <FounderRoute>
             <Suspense fallback={<AdminSuspenseFallback />}>
-              <DeveloperFormPage />
+              <AreaFormPage />
             </Suspense>
           </FounderRoute>
         }
       />
 
       <Route
-        path="/admin/developers/:id"
+        path="/admin/areas/:id"
         element={
           <FounderRoute>
             <Suspense fallback={<AdminSuspenseFallback />}>
-              <DeveloperFormPage />
+              <AreaFormPage />
             </Suspense>
           </FounderRoute>
         }
@@ -493,7 +493,7 @@ export function AppRouter() {
           }
         />
         <Route
-          path="/:developerSlug/:locationSlug/:projectSlug"
+          path="/:areaSlug/:locationSlug/:projectSlug"
           element={
             <Suspense fallback={<PublicSuspenseFallback />}>
               <ProjectPage />
@@ -501,10 +501,10 @@ export function AppRouter() {
           }
         />
         <Route
-          path="/:developerSlug"
+          path="/:areaSlug"
           element={
             <Suspense fallback={<PublicSuspenseFallback />}>
-              <DeveloperPage />
+              <AreaPage />
             </Suspense>
           }
         />

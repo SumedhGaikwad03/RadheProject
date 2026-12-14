@@ -225,10 +225,10 @@ async function main() {
     prisma.projectAmenity.deleteMany({}),
     prisma.configuration.deleteMany({}),
     prisma.project.deleteMany({}),
-    prisma.developer.deleteMany({}),
+    prisma.area.deleteMany({}),
   ]);
 
-  let totalDevelopers = 0;
+  let totalAreas = 0;
   let totalProjects = 0;
   let totalConfigurations = 0;
   let totalHighlights = 0;
@@ -236,23 +236,23 @@ async function main() {
 
   console.log("\n[SEEDING] Creating realistic Pune property dataset...");
 
-  for (const devData of dataset) {
-    const developer = await prisma.developer.create({
+  for (const areaData of dataset) {
+    const area = await prisma.area.create({
       data: {
-        name: devData.name,
-        slug: devData.slug,
-        description: devData.description,
-        websiteUrl: devData.websiteUrl,
-        publishStatus: devData.publishStatus,
+        name: areaData.name,
+        slug: areaData.slug,
+        description: areaData.description,
+        websiteUrl: areaData.websiteUrl,
+        publishStatus: areaData.publishStatus,
       },
     });
-    totalDevelopers++;
-    console.log(`\n  + Developer: ${developer.name} (${developer.slug})`);
+    totalAreas++;
+    console.log(`\n  + Area: ${area.name} (${area.slug})`);
 
-    for (const projData of devData.projects) {
+    for (const projData of areaData.projects) {
       const project = await prisma.project.create({
         data: {
-          developerId: developer.id,
+          areaId: area.id,
           name: projData.name,
           slug: projData.slug,
           description: projData.description,
@@ -318,7 +318,7 @@ async function main() {
   console.log("SEEDING VERIFICATION SUMMARY");
   console.log("==================================================");
   console.table({
-    "Developers Created": totalDevelopers,
+    "Areas Created": totalAreas,
     "Projects Created": totalProjects,
     "Configurations Created": totalConfigurations,
     "Highlights Created": totalHighlights,
@@ -328,7 +328,7 @@ async function main() {
   });
 
   if (
-    totalDevelopers === 3 &&
+    totalAreas === 3 &&
     totalProjects === 6 &&
     totalConfigurations === 30 &&
     mediaCount === 0 &&

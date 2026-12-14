@@ -13,7 +13,7 @@
 import type { NextFunction, Request, Response } from "express";
 
 export type MediaUploadBody = {
-  developerId?: unknown;
+  areaId?: unknown;
   projectId?: unknown;
   configurationId?: unknown;
 
@@ -51,7 +51,7 @@ const mediaTypes = new Set([
 
 const mediaContexts = new Set([
   "HOME",
-  "DEVELOPER",
+  "AREA",
   "PROJECT",
   "CONFIGURATION",
 ]);
@@ -69,8 +69,8 @@ const mediaCategories = new Set([
   "FLOOR_PLAN",
   "BROCHURE",
   "PROJECT_VIDEO",
-  "DEVELOPER_BANNER",
-  "DEVELOPER_HERO",
+  "AREA_BANNER",
+  "AREA_HERO",
 ]);
 
 const updateFields = [
@@ -130,8 +130,8 @@ function validateContextOwnership(
 ) {
   const context = body.context;
 
-  const hasDeveloper =
-    isNonEmptyString(body.developerId);
+  const hasArea =
+    isNonEmptyString(body.areaId);
 
   const hasProject =
     isNonEmptyString(body.projectId);
@@ -141,30 +141,30 @@ function validateContextOwnership(
 
   /*
    * HOME media belongs to the firm itself.
-   * It must not have an entity owner (no developer, project, or configuration).
+   * It must not have an entity owner (no area, project, or configuration).
    */
   if (context === "HOME") {
-    return !hasDeveloper &&
+    return !hasArea &&
       !hasProject &&
       !hasConfiguration;
   }
 
   /*
-   * DEVELOPER media requires a developerId.
+   * AREA media requires an areaId.
    */
-  if (context === "DEVELOPER") {
-    return hasDeveloper;
+  if (context === "AREA") {
+    return hasArea;
   }
 
   /*
-   * PROJECT media requires a projectId (and developerId).
+   * PROJECT media requires a projectId (and areaId).
    */
   if (context === "PROJECT") {
     return hasProject;
   }
 
   /*
-   * CONFIGURATION media requires a configurationId (and developerId, projectId).
+   * CONFIGURATION media requires a configurationId (and areaId, projectId).
    */
   if (context === "CONFIGURATION") {
     return hasConfiguration;
@@ -443,7 +443,7 @@ export function validateMediaOwnerParam(
   const owner =
     req.params.projectId ??
     req.params.configurationId ??
-    req.params.developerId;
+    req.params.areaId;
 
   if (
     typeof owner !== "string" ||

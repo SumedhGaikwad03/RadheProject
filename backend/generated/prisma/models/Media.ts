@@ -36,7 +36,7 @@ export type MediaSumAggregateOutputType = {
 
 export type MediaMinAggregateOutputType = {
   id: string | null
-  developerId: string | null
+  areaId: string | null
   projectId: string | null
   configurationId: string | null
   context: $Enums.MediaContext | null
@@ -58,7 +58,7 @@ export type MediaMinAggregateOutputType = {
 
 export type MediaMaxAggregateOutputType = {
   id: string | null
-  developerId: string | null
+  areaId: string | null
   projectId: string | null
   configurationId: string | null
   context: $Enums.MediaContext | null
@@ -80,7 +80,7 @@ export type MediaMaxAggregateOutputType = {
 
 export type MediaCountAggregateOutputType = {
   id: number
-  developerId: number
+  areaId: number
   projectId: number
   configurationId: number
   context: number
@@ -112,7 +112,7 @@ export type MediaSumAggregateInputType = {
 
 export type MediaMinAggregateInputType = {
   id?: true
-  developerId?: true
+  areaId?: true
   projectId?: true
   configurationId?: true
   context?: true
@@ -134,7 +134,7 @@ export type MediaMinAggregateInputType = {
 
 export type MediaMaxAggregateInputType = {
   id?: true
-  developerId?: true
+  areaId?: true
   projectId?: true
   configurationId?: true
   context?: true
@@ -156,7 +156,7 @@ export type MediaMaxAggregateInputType = {
 
 export type MediaCountAggregateInputType = {
   id?: true
-  developerId?: true
+  areaId?: true
   projectId?: true
   configurationId?: true
   context?: true
@@ -265,7 +265,7 @@ export type MediaGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type MediaGroupByOutputType = {
   id: string
-  developerId: string | null
+  areaId: string | null
   projectId: string | null
   configurationId: string | null
   context: $Enums.MediaContext
@@ -310,7 +310,7 @@ export type MediaWhereInput = {
   OR?: Prisma.MediaWhereInput[]
   NOT?: Prisma.MediaWhereInput | Prisma.MediaWhereInput[]
   id?: Prisma.StringFilter<"Media"> | string
-  developerId?: Prisma.StringNullableFilter<"Media"> | string | null
+  areaId?: Prisma.StringNullableFilter<"Media"> | string | null
   projectId?: Prisma.StringNullableFilter<"Media"> | string | null
   configurationId?: Prisma.StringNullableFilter<"Media"> | string | null
   context?: Prisma.EnumMediaContextFilter<"Media"> | $Enums.MediaContext
@@ -328,7 +328,7 @@ export type MediaWhereInput = {
   sourceUrl?: Prisma.StringNullableFilter<"Media"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Media"> | Date | string
-  developer?: Prisma.XOR<Prisma.DeveloperNullableScalarRelationFilter, Prisma.DeveloperWhereInput> | null
+  area?: Prisma.XOR<Prisma.AreaNullableScalarRelationFilter, Prisma.AreaWhereInput> | null
   project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
   configuration?: Prisma.XOR<Prisma.ConfigurationNullableScalarRelationFilter, Prisma.ConfigurationWhereInput> | null
   firmProfiles?: Prisma.FirmProfileListRelationFilter
@@ -336,7 +336,7 @@ export type MediaWhereInput = {
 
 export type MediaOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  areaId?: Prisma.SortOrderInput | Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   configurationId?: Prisma.SortOrderInput | Prisma.SortOrder
   context?: Prisma.SortOrder
@@ -354,7 +354,7 @@ export type MediaOrderByWithRelationInput = {
   sourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  developer?: Prisma.DeveloperOrderByWithRelationInput
+  area?: Prisma.AreaOrderByWithRelationInput
   project?: Prisma.ProjectOrderByWithRelationInput
   configuration?: Prisma.ConfigurationOrderByWithRelationInput
   firmProfiles?: Prisma.FirmProfileOrderByRelationAggregateInput
@@ -365,7 +365,7 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.MediaWhereInput | Prisma.MediaWhereInput[]
   OR?: Prisma.MediaWhereInput[]
   NOT?: Prisma.MediaWhereInput | Prisma.MediaWhereInput[]
-  developerId?: Prisma.StringNullableFilter<"Media"> | string | null
+  areaId?: Prisma.StringNullableFilter<"Media"> | string | null
   projectId?: Prisma.StringNullableFilter<"Media"> | string | null
   configurationId?: Prisma.StringNullableFilter<"Media"> | string | null
   context?: Prisma.EnumMediaContextFilter<"Media"> | $Enums.MediaContext
@@ -383,7 +383,7 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   sourceUrl?: Prisma.StringNullableFilter<"Media"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Media"> | Date | string
-  developer?: Prisma.XOR<Prisma.DeveloperNullableScalarRelationFilter, Prisma.DeveloperWhereInput> | null
+  area?: Prisma.XOR<Prisma.AreaNullableScalarRelationFilter, Prisma.AreaWhereInput> | null
   project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
   configuration?: Prisma.XOR<Prisma.ConfigurationNullableScalarRelationFilter, Prisma.ConfigurationWhereInput> | null
   firmProfiles?: Prisma.FirmProfileListRelationFilter
@@ -391,7 +391,7 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
 
 export type MediaOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  areaId?: Prisma.SortOrderInput | Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   configurationId?: Prisma.SortOrderInput | Prisma.SortOrder
   context?: Prisma.SortOrder
@@ -421,7 +421,7 @@ export type MediaScalarWhereWithAggregatesInput = {
   OR?: Prisma.MediaScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MediaScalarWhereWithAggregatesInput | Prisma.MediaScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Media"> | string
-  developerId?: Prisma.StringNullableWithAggregatesFilter<"Media"> | string | null
+  areaId?: Prisma.StringNullableWithAggregatesFilter<"Media"> | string | null
   projectId?: Prisma.StringNullableWithAggregatesFilter<"Media"> | string | null
   configurationId?: Prisma.StringNullableWithAggregatesFilter<"Media"> | string | null
   context?: Prisma.EnumMediaContextWithAggregatesFilter<"Media"> | $Enums.MediaContext
@@ -458,7 +458,7 @@ export type MediaCreateInput = {
   sourceUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutMediaInput
+  area?: Prisma.AreaCreateNestedOneWithoutMediaInput
   project?: Prisma.ProjectCreateNestedOneWithoutMediaInput
   configuration?: Prisma.ConfigurationCreateNestedOneWithoutMediaInput
   firmProfiles?: Prisma.FirmProfileCreateNestedManyWithoutFounderImageMediaInput
@@ -466,7 +466,7 @@ export type MediaCreateInput = {
 
 export type MediaUncheckedCreateInput = {
   id?: string
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   context: $Enums.MediaContext
@@ -504,7 +504,7 @@ export type MediaUpdateInput = {
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutMediaNestedInput
+  area?: Prisma.AreaUpdateOneWithoutMediaNestedInput
   project?: Prisma.ProjectUpdateOneWithoutMediaNestedInput
   configuration?: Prisma.ConfigurationUpdateOneWithoutMediaNestedInput
   firmProfiles?: Prisma.FirmProfileUpdateManyWithoutFounderImageMediaNestedInput
@@ -512,7 +512,7 @@ export type MediaUpdateInput = {
 
 export type MediaUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   context?: Prisma.EnumMediaContextFieldUpdateOperationsInput | $Enums.MediaContext
@@ -535,7 +535,7 @@ export type MediaUncheckedUpdateInput = {
 
 export type MediaCreateManyInput = {
   id?: string
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   context: $Enums.MediaContext
@@ -576,7 +576,7 @@ export type MediaUpdateManyMutationInput = {
 
 export type MediaUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   context?: Prisma.EnumMediaContextFieldUpdateOperationsInput | $Enums.MediaContext
@@ -608,7 +608,7 @@ export type MediaOrderByRelationAggregateInput = {
 
 export type MediaCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   configurationId?: Prisma.SortOrder
   context?: Prisma.SortOrder
@@ -634,7 +634,7 @@ export type MediaAvgOrderByAggregateInput = {
 
 export type MediaMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   configurationId?: Prisma.SortOrder
   context?: Prisma.SortOrder
@@ -656,7 +656,7 @@ export type MediaMaxOrderByAggregateInput = {
 
 export type MediaMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   configurationId?: Prisma.SortOrder
   context?: Prisma.SortOrder
@@ -685,45 +685,45 @@ export type MediaNullableScalarRelationFilter = {
   isNot?: Prisma.MediaWhereInput | null
 }
 
-export type MediaCreateNestedManyWithoutDeveloperInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutDeveloperInput, Prisma.MediaUncheckedCreateWithoutDeveloperInput> | Prisma.MediaCreateWithoutDeveloperInput[] | Prisma.MediaUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutDeveloperInput | Prisma.MediaCreateOrConnectWithoutDeveloperInput[]
-  createMany?: Prisma.MediaCreateManyDeveloperInputEnvelope
+export type MediaCreateNestedManyWithoutAreaInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutAreaInput, Prisma.MediaUncheckedCreateWithoutAreaInput> | Prisma.MediaCreateWithoutAreaInput[] | Prisma.MediaUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutAreaInput | Prisma.MediaCreateOrConnectWithoutAreaInput[]
+  createMany?: Prisma.MediaCreateManyAreaInputEnvelope
   connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
 }
 
-export type MediaUncheckedCreateNestedManyWithoutDeveloperInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutDeveloperInput, Prisma.MediaUncheckedCreateWithoutDeveloperInput> | Prisma.MediaCreateWithoutDeveloperInput[] | Prisma.MediaUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutDeveloperInput | Prisma.MediaCreateOrConnectWithoutDeveloperInput[]
-  createMany?: Prisma.MediaCreateManyDeveloperInputEnvelope
+export type MediaUncheckedCreateNestedManyWithoutAreaInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutAreaInput, Prisma.MediaUncheckedCreateWithoutAreaInput> | Prisma.MediaCreateWithoutAreaInput[] | Prisma.MediaUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutAreaInput | Prisma.MediaCreateOrConnectWithoutAreaInput[]
+  createMany?: Prisma.MediaCreateManyAreaInputEnvelope
   connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
 }
 
-export type MediaUpdateManyWithoutDeveloperNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutDeveloperInput, Prisma.MediaUncheckedCreateWithoutDeveloperInput> | Prisma.MediaCreateWithoutDeveloperInput[] | Prisma.MediaUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutDeveloperInput | Prisma.MediaCreateOrConnectWithoutDeveloperInput[]
-  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutDeveloperInput | Prisma.MediaUpsertWithWhereUniqueWithoutDeveloperInput[]
-  createMany?: Prisma.MediaCreateManyDeveloperInputEnvelope
+export type MediaUpdateManyWithoutAreaNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutAreaInput, Prisma.MediaUncheckedCreateWithoutAreaInput> | Prisma.MediaCreateWithoutAreaInput[] | Prisma.MediaUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutAreaInput | Prisma.MediaCreateOrConnectWithoutAreaInput[]
+  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutAreaInput | Prisma.MediaUpsertWithWhereUniqueWithoutAreaInput[]
+  createMany?: Prisma.MediaCreateManyAreaInputEnvelope
   set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
   disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
   delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
   connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  update?: Prisma.MediaUpdateWithWhereUniqueWithoutDeveloperInput | Prisma.MediaUpdateWithWhereUniqueWithoutDeveloperInput[]
-  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutDeveloperInput | Prisma.MediaUpdateManyWithWhereWithoutDeveloperInput[]
+  update?: Prisma.MediaUpdateWithWhereUniqueWithoutAreaInput | Prisma.MediaUpdateWithWhereUniqueWithoutAreaInput[]
+  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutAreaInput | Prisma.MediaUpdateManyWithWhereWithoutAreaInput[]
   deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
-export type MediaUncheckedUpdateManyWithoutDeveloperNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutDeveloperInput, Prisma.MediaUncheckedCreateWithoutDeveloperInput> | Prisma.MediaCreateWithoutDeveloperInput[] | Prisma.MediaUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutDeveloperInput | Prisma.MediaCreateOrConnectWithoutDeveloperInput[]
-  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutDeveloperInput | Prisma.MediaUpsertWithWhereUniqueWithoutDeveloperInput[]
-  createMany?: Prisma.MediaCreateManyDeveloperInputEnvelope
+export type MediaUncheckedUpdateManyWithoutAreaNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutAreaInput, Prisma.MediaUncheckedCreateWithoutAreaInput> | Prisma.MediaCreateWithoutAreaInput[] | Prisma.MediaUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutAreaInput | Prisma.MediaCreateOrConnectWithoutAreaInput[]
+  upsert?: Prisma.MediaUpsertWithWhereUniqueWithoutAreaInput | Prisma.MediaUpsertWithWhereUniqueWithoutAreaInput[]
+  createMany?: Prisma.MediaCreateManyAreaInputEnvelope
   set?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
   disconnect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
   delete?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
   connect?: Prisma.MediaWhereUniqueInput | Prisma.MediaWhereUniqueInput[]
-  update?: Prisma.MediaUpdateWithWhereUniqueWithoutDeveloperInput | Prisma.MediaUpdateWithWhereUniqueWithoutDeveloperInput[]
-  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutDeveloperInput | Prisma.MediaUpdateManyWithWhereWithoutDeveloperInput[]
+  update?: Prisma.MediaUpdateWithWhereUniqueWithoutAreaInput | Prisma.MediaUpdateWithWhereUniqueWithoutAreaInput[]
+  updateMany?: Prisma.MediaUpdateManyWithWhereWithoutAreaInput | Prisma.MediaUpdateManyWithWhereWithoutAreaInput[]
   deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
@@ -843,7 +843,7 @@ export type MediaUpdateOneWithoutFirmProfilesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutFirmProfilesInput, Prisma.MediaUpdateWithoutFirmProfilesInput>, Prisma.MediaUncheckedUpdateWithoutFirmProfilesInput>
 }
 
-export type MediaCreateWithoutDeveloperInput = {
+export type MediaCreateWithoutAreaInput = {
   id?: string
   context: $Enums.MediaContext
   slot?: string | null
@@ -865,7 +865,7 @@ export type MediaCreateWithoutDeveloperInput = {
   firmProfiles?: Prisma.FirmProfileCreateNestedManyWithoutFounderImageMediaInput
 }
 
-export type MediaUncheckedCreateWithoutDeveloperInput = {
+export type MediaUncheckedCreateWithoutAreaInput = {
   id?: string
   projectId?: string | null
   configurationId?: string | null
@@ -887,30 +887,30 @@ export type MediaUncheckedCreateWithoutDeveloperInput = {
   firmProfiles?: Prisma.FirmProfileUncheckedCreateNestedManyWithoutFounderImageMediaInput
 }
 
-export type MediaCreateOrConnectWithoutDeveloperInput = {
+export type MediaCreateOrConnectWithoutAreaInput = {
   where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutDeveloperInput, Prisma.MediaUncheckedCreateWithoutDeveloperInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutAreaInput, Prisma.MediaUncheckedCreateWithoutAreaInput>
 }
 
-export type MediaCreateManyDeveloperInputEnvelope = {
-  data: Prisma.MediaCreateManyDeveloperInput | Prisma.MediaCreateManyDeveloperInput[]
+export type MediaCreateManyAreaInputEnvelope = {
+  data: Prisma.MediaCreateManyAreaInput | Prisma.MediaCreateManyAreaInput[]
   skipDuplicates?: boolean
 }
 
-export type MediaUpsertWithWhereUniqueWithoutDeveloperInput = {
+export type MediaUpsertWithWhereUniqueWithoutAreaInput = {
   where: Prisma.MediaWhereUniqueInput
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutDeveloperInput, Prisma.MediaUncheckedUpdateWithoutDeveloperInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutDeveloperInput, Prisma.MediaUncheckedCreateWithoutDeveloperInput>
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutAreaInput, Prisma.MediaUncheckedUpdateWithoutAreaInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutAreaInput, Prisma.MediaUncheckedCreateWithoutAreaInput>
 }
 
-export type MediaUpdateWithWhereUniqueWithoutDeveloperInput = {
+export type MediaUpdateWithWhereUniqueWithoutAreaInput = {
   where: Prisma.MediaWhereUniqueInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutDeveloperInput, Prisma.MediaUncheckedUpdateWithoutDeveloperInput>
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutAreaInput, Prisma.MediaUncheckedUpdateWithoutAreaInput>
 }
 
-export type MediaUpdateManyWithWhereWithoutDeveloperInput = {
+export type MediaUpdateManyWithWhereWithoutAreaInput = {
   where: Prisma.MediaScalarWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateManyMutationInput, Prisma.MediaUncheckedUpdateManyWithoutDeveloperInput>
+  data: Prisma.XOR<Prisma.MediaUpdateManyMutationInput, Prisma.MediaUncheckedUpdateManyWithoutAreaInput>
 }
 
 export type MediaScalarWhereInput = {
@@ -918,7 +918,7 @@ export type MediaScalarWhereInput = {
   OR?: Prisma.MediaScalarWhereInput[]
   NOT?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
   id?: Prisma.StringFilter<"Media"> | string
-  developerId?: Prisma.StringNullableFilter<"Media"> | string | null
+  areaId?: Prisma.StringNullableFilter<"Media"> | string | null
   projectId?: Prisma.StringNullableFilter<"Media"> | string | null
   configurationId?: Prisma.StringNullableFilter<"Media"> | string | null
   context?: Prisma.EnumMediaContextFilter<"Media"> | $Enums.MediaContext
@@ -955,14 +955,14 @@ export type MediaCreateWithoutConfigurationInput = {
   sourceUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutMediaInput
+  area?: Prisma.AreaCreateNestedOneWithoutMediaInput
   project?: Prisma.ProjectCreateNestedOneWithoutMediaInput
   firmProfiles?: Prisma.FirmProfileCreateNestedManyWithoutFounderImageMediaInput
 }
 
 export type MediaUncheckedCreateWithoutConfigurationInput = {
   id?: string
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   context: $Enums.MediaContext
   slot?: string | null
@@ -1025,14 +1025,14 @@ export type MediaCreateWithoutProjectInput = {
   sourceUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutMediaInput
+  area?: Prisma.AreaCreateNestedOneWithoutMediaInput
   configuration?: Prisma.ConfigurationCreateNestedOneWithoutMediaInput
   firmProfiles?: Prisma.FirmProfileCreateNestedManyWithoutFounderImageMediaInput
 }
 
 export type MediaUncheckedCreateWithoutProjectInput = {
   id?: string
-  developerId?: string | null
+  areaId?: string | null
   configurationId?: string | null
   context: $Enums.MediaContext
   slot?: string | null
@@ -1095,14 +1095,14 @@ export type MediaCreateWithoutFirmProfilesInput = {
   sourceUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer?: Prisma.DeveloperCreateNestedOneWithoutMediaInput
+  area?: Prisma.AreaCreateNestedOneWithoutMediaInput
   project?: Prisma.ProjectCreateNestedOneWithoutMediaInput
   configuration?: Prisma.ConfigurationCreateNestedOneWithoutMediaInput
 }
 
 export type MediaUncheckedCreateWithoutFirmProfilesInput = {
   id?: string
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   configurationId?: string | null
   context: $Enums.MediaContext
@@ -1155,14 +1155,14 @@ export type MediaUpdateWithoutFirmProfilesInput = {
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutMediaNestedInput
+  area?: Prisma.AreaUpdateOneWithoutMediaNestedInput
   project?: Prisma.ProjectUpdateOneWithoutMediaNestedInput
   configuration?: Prisma.ConfigurationUpdateOneWithoutMediaNestedInput
 }
 
 export type MediaUncheckedUpdateWithoutFirmProfilesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   context?: Prisma.EnumMediaContextFieldUpdateOperationsInput | $Enums.MediaContext
@@ -1182,7 +1182,7 @@ export type MediaUncheckedUpdateWithoutFirmProfilesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type MediaCreateManyDeveloperInput = {
+export type MediaCreateManyAreaInput = {
   id?: string
   projectId?: string | null
   configurationId?: string | null
@@ -1203,7 +1203,7 @@ export type MediaCreateManyDeveloperInput = {
   updatedAt?: Date | string
 }
 
-export type MediaUpdateWithoutDeveloperInput = {
+export type MediaUpdateWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   context?: Prisma.EnumMediaContextFieldUpdateOperationsInput | $Enums.MediaContext
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1225,7 +1225,7 @@ export type MediaUpdateWithoutDeveloperInput = {
   firmProfiles?: Prisma.FirmProfileUpdateManyWithoutFounderImageMediaNestedInput
 }
 
-export type MediaUncheckedUpdateWithoutDeveloperInput = {
+export type MediaUncheckedUpdateWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1247,7 +1247,7 @@ export type MediaUncheckedUpdateWithoutDeveloperInput = {
   firmProfiles?: Prisma.FirmProfileUncheckedUpdateManyWithoutFounderImageMediaNestedInput
 }
 
-export type MediaUncheckedUpdateManyWithoutDeveloperInput = {
+export type MediaUncheckedUpdateManyWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1270,7 +1270,7 @@ export type MediaUncheckedUpdateManyWithoutDeveloperInput = {
 
 export type MediaCreateManyConfigurationInput = {
   id?: string
-  developerId?: string | null
+  areaId?: string | null
   projectId?: string | null
   context: $Enums.MediaContext
   slot?: string | null
@@ -1306,14 +1306,14 @@ export type MediaUpdateWithoutConfigurationInput = {
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutMediaNestedInput
+  area?: Prisma.AreaUpdateOneWithoutMediaNestedInput
   project?: Prisma.ProjectUpdateOneWithoutMediaNestedInput
   firmProfiles?: Prisma.FirmProfileUpdateManyWithoutFounderImageMediaNestedInput
 }
 
 export type MediaUncheckedUpdateWithoutConfigurationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   context?: Prisma.EnumMediaContextFieldUpdateOperationsInput | $Enums.MediaContext
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1335,7 +1335,7 @@ export type MediaUncheckedUpdateWithoutConfigurationInput = {
 
 export type MediaUncheckedUpdateManyWithoutConfigurationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   context?: Prisma.EnumMediaContextFieldUpdateOperationsInput | $Enums.MediaContext
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1356,7 +1356,7 @@ export type MediaUncheckedUpdateManyWithoutConfigurationInput = {
 
 export type MediaCreateManyProjectInput = {
   id?: string
-  developerId?: string | null
+  areaId?: string | null
   configurationId?: string | null
   context: $Enums.MediaContext
   slot?: string | null
@@ -1392,14 +1392,14 @@ export type MediaUpdateWithoutProjectInput = {
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneWithoutMediaNestedInput
+  area?: Prisma.AreaUpdateOneWithoutMediaNestedInput
   configuration?: Prisma.ConfigurationUpdateOneWithoutMediaNestedInput
   firmProfiles?: Prisma.FirmProfileUpdateManyWithoutFounderImageMediaNestedInput
 }
 
 export type MediaUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   context?: Prisma.EnumMediaContextFieldUpdateOperationsInput | $Enums.MediaContext
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1421,7 +1421,7 @@ export type MediaUncheckedUpdateWithoutProjectInput = {
 
 export type MediaUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   configurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   context?: Prisma.EnumMediaContextFieldUpdateOperationsInput | $Enums.MediaContext
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1473,7 +1473,7 @@ export type MediaCountOutputTypeCountFirmProfilesArgs<ExtArgs extends runtime.Ty
 
 export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  developerId?: boolean
+  areaId?: boolean
   projectId?: boolean
   configurationId?: boolean
   context?: boolean
@@ -1491,7 +1491,7 @@ export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sourceUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.Media$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Media$areaArgs<ExtArgs>
   project?: boolean | Prisma.Media$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Media$configurationArgs<ExtArgs>
   firmProfiles?: boolean | Prisma.Media$firmProfilesArgs<ExtArgs>
@@ -1500,7 +1500,7 @@ export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 
 export type MediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  developerId?: boolean
+  areaId?: boolean
   projectId?: boolean
   configurationId?: boolean
   context?: boolean
@@ -1518,14 +1518,14 @@ export type MediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   sourceUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.Media$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Media$areaArgs<ExtArgs>
   project?: boolean | Prisma.Media$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Media$configurationArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
 
 export type MediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  developerId?: boolean
+  areaId?: boolean
   projectId?: boolean
   configurationId?: boolean
   context?: boolean
@@ -1543,14 +1543,14 @@ export type MediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   sourceUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.Media$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Media$areaArgs<ExtArgs>
   project?: boolean | Prisma.Media$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Media$configurationArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
 
 export type MediaSelectScalar = {
   id?: boolean
-  developerId?: boolean
+  areaId?: boolean
   projectId?: boolean
   configurationId?: boolean
   context?: boolean
@@ -1570,21 +1570,21 @@ export type MediaSelectScalar = {
   updatedAt?: boolean
 }
 
-export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "developerId" | "projectId" | "configurationId" | "context" | "slot" | "type" | "category" | "title" | "url" | "thumbnailUrl" | "altText" | "sortOrder" | "isPrimary" | "isActive" | "source" | "sourceUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["media"]>
+export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "areaId" | "projectId" | "configurationId" | "context" | "slot" | "type" | "category" | "title" | "url" | "thumbnailUrl" | "altText" | "sortOrder" | "isPrimary" | "isActive" | "source" | "sourceUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["media"]>
 export type MediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.Media$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Media$areaArgs<ExtArgs>
   project?: boolean | Prisma.Media$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Media$configurationArgs<ExtArgs>
   firmProfiles?: boolean | Prisma.Media$firmProfilesArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MediaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.Media$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Media$areaArgs<ExtArgs>
   project?: boolean | Prisma.Media$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Media$configurationArgs<ExtArgs>
 }
 export type MediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.Media$developerArgs<ExtArgs>
+  area?: boolean | Prisma.Media$areaArgs<ExtArgs>
   project?: boolean | Prisma.Media$projectArgs<ExtArgs>
   configuration?: boolean | Prisma.Media$configurationArgs<ExtArgs>
 }
@@ -1592,14 +1592,14 @@ export type MediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Media"
   objects: {
-    developer: Prisma.$DeveloperPayload<ExtArgs> | null
+    area: Prisma.$AreaPayload<ExtArgs> | null
     project: Prisma.$ProjectPayload<ExtArgs> | null
     configuration: Prisma.$ConfigurationPayload<ExtArgs> | null
     firmProfiles: Prisma.$FirmProfilePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    developerId: string | null
+    areaId: string | null
     projectId: string | null
     configurationId: string | null
     context: $Enums.MediaContext
@@ -2011,7 +2011,7 @@ readonly fields: MediaFieldRefs;
  */
 export interface Prisma__MediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  developer<T extends Prisma.Media$developerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$developerArgs<ExtArgs>>): Prisma.Prisma__DeveloperClient<runtime.Types.Result.GetResult<Prisma.$DeveloperPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  area<T extends Prisma.Media$areaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$areaArgs<ExtArgs>>): Prisma.Prisma__AreaClient<runtime.Types.Result.GetResult<Prisma.$AreaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   project<T extends Prisma.Media$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$projectArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   configuration<T extends Prisma.Media$configurationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$configurationArgs<ExtArgs>>): Prisma.Prisma__ConfigurationClient<runtime.Types.Result.GetResult<Prisma.$ConfigurationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   firmProfiles<T extends Prisma.Media$firmProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$firmProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FirmProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2045,7 +2045,7 @@ export interface Prisma__MediaClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface MediaFieldRefs {
   readonly id: Prisma.FieldRef<"Media", 'String'>
-  readonly developerId: Prisma.FieldRef<"Media", 'String'>
+  readonly areaId: Prisma.FieldRef<"Media", 'String'>
   readonly projectId: Prisma.FieldRef<"Media", 'String'>
   readonly configurationId: Prisma.FieldRef<"Media", 'String'>
   readonly context: Prisma.FieldRef<"Media", 'MediaContext'>
@@ -2464,22 +2464,22 @@ export type MediaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Media.developer
+ * Media.area
  */
-export type Media$developerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Media$areaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Developer
+   * Select specific fields to fetch from the Area
    */
-  select?: Prisma.DeveloperSelect<ExtArgs> | null
+  select?: Prisma.AreaSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Developer
+   * Omit specific fields from the Area
    */
-  omit?: Prisma.DeveloperOmit<ExtArgs> | null
+  omit?: Prisma.AreaOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DeveloperInclude<ExtArgs> | null
-  where?: Prisma.DeveloperWhereInput
+  include?: Prisma.AreaInclude<ExtArgs> | null
+  where?: Prisma.AreaWhereInput
 }
 
 /**

@@ -26,7 +26,7 @@ export type AggregateProject = {
 
 export type ProjectMinAggregateOutputType = {
   id: string | null
-  developerId: string | null
+  areaId: string | null
   name: string | null
   slug: string | null
   description: string | null
@@ -43,7 +43,7 @@ export type ProjectMinAggregateOutputType = {
 
 export type ProjectMaxAggregateOutputType = {
   id: string | null
-  developerId: string | null
+  areaId: string | null
   name: string | null
   slug: string | null
   description: string | null
@@ -60,7 +60,7 @@ export type ProjectMaxAggregateOutputType = {
 
 export type ProjectCountAggregateOutputType = {
   id: number
-  developerId: number
+  areaId: number
   name: number
   slug: number
   description: number
@@ -79,7 +79,7 @@ export type ProjectCountAggregateOutputType = {
 
 export type ProjectMinAggregateInputType = {
   id?: true
-  developerId?: true
+  areaId?: true
   name?: true
   slug?: true
   description?: true
@@ -96,7 +96,7 @@ export type ProjectMinAggregateInputType = {
 
 export type ProjectMaxAggregateInputType = {
   id?: true
-  developerId?: true
+  areaId?: true
   name?: true
   slug?: true
   description?: true
@@ -113,7 +113,7 @@ export type ProjectMaxAggregateInputType = {
 
 export type ProjectCountAggregateInputType = {
   id?: true
-  developerId?: true
+  areaId?: true
   name?: true
   slug?: true
   description?: true
@@ -203,7 +203,7 @@ export type ProjectGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type ProjectGroupByOutputType = {
   id: string
-  developerId: string
+  areaId: string
   name: string
   slug: string
   description: string | null
@@ -241,7 +241,7 @@ export type ProjectWhereInput = {
   OR?: Prisma.ProjectWhereInput[]
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   id?: Prisma.StringFilter<"Project"> | string
-  developerId?: Prisma.StringFilter<"Project"> | string
+  areaId?: Prisma.StringFilter<"Project"> | string
   name?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringNullableFilter<"Project"> | string | null
@@ -254,7 +254,7 @@ export type ProjectWhereInput = {
   publishStatus?: Prisma.EnumPublishStatusFilter<"Project"> | $Enums.PublishStatus
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
-  developer?: Prisma.XOR<Prisma.DeveloperScalarRelationFilter, Prisma.DeveloperWhereInput>
+  area?: Prisma.XOR<Prisma.AreaScalarRelationFilter, Prisma.AreaWhereInput>
   configurations?: Prisma.ConfigurationListRelationFilter
   media?: Prisma.MediaListRelationFilter
   highlights?: Prisma.ProjectHighlightListRelationFilter
@@ -264,7 +264,7 @@ export type ProjectWhereInput = {
 
 export type ProjectOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -277,7 +277,7 @@ export type ProjectOrderByWithRelationInput = {
   publishStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  developer?: Prisma.DeveloperOrderByWithRelationInput
+  area?: Prisma.AreaOrderByWithRelationInput
   configurations?: Prisma.ConfigurationOrderByRelationAggregateInput
   media?: Prisma.MediaOrderByRelationAggregateInput
   highlights?: Prisma.ProjectHighlightOrderByRelationAggregateInput
@@ -287,11 +287,11 @@ export type ProjectOrderByWithRelationInput = {
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  developerId_slug?: Prisma.ProjectDeveloperIdSlugCompoundUniqueInput
+  areaId_slug?: Prisma.ProjectAreaIdSlugCompoundUniqueInput
   AND?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   OR?: Prisma.ProjectWhereInput[]
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
-  developerId?: Prisma.StringFilter<"Project"> | string
+  areaId?: Prisma.StringFilter<"Project"> | string
   name?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringNullableFilter<"Project"> | string | null
@@ -304,17 +304,17 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   publishStatus?: Prisma.EnumPublishStatusFilter<"Project"> | $Enums.PublishStatus
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
-  developer?: Prisma.XOR<Prisma.DeveloperScalarRelationFilter, Prisma.DeveloperWhereInput>
+  area?: Prisma.XOR<Prisma.AreaScalarRelationFilter, Prisma.AreaWhereInput>
   configurations?: Prisma.ConfigurationListRelationFilter
   media?: Prisma.MediaListRelationFilter
   highlights?: Prisma.ProjectHighlightListRelationFilter
   amenities?: Prisma.ProjectAmenityListRelationFilter
   leads?: Prisma.LeadListRelationFilter
-}, "id" | "developerId_slug">
+}, "id" | "areaId_slug">
 
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -337,7 +337,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   OR?: Prisma.ProjectScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProjectScalarWhereWithAggregatesInput | Prisma.ProjectScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  developerId?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  areaId?: Prisma.StringWithAggregatesFilter<"Project"> | string
   name?: Prisma.StringWithAggregatesFilter<"Project"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Project"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
@@ -366,7 +366,7 @@ export type ProjectCreateInput = {
   publishStatus?: $Enums.PublishStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer: Prisma.DeveloperCreateNestedOneWithoutProjectsInput
+  area: Prisma.AreaCreateNestedOneWithoutProjectsInput
   configurations?: Prisma.ConfigurationCreateNestedManyWithoutProjectInput
   media?: Prisma.MediaCreateNestedManyWithoutProjectInput
   highlights?: Prisma.ProjectHighlightCreateNestedManyWithoutProjectInput
@@ -376,7 +376,7 @@ export type ProjectCreateInput = {
 
 export type ProjectUncheckedCreateInput = {
   id?: string
-  developerId: string
+  areaId: string
   name: string
   slug: string
   description?: string | null
@@ -410,7 +410,7 @@ export type ProjectUpdateInput = {
   publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneRequiredWithoutProjectsNestedInput
+  area?: Prisma.AreaUpdateOneRequiredWithoutProjectsNestedInput
   configurations?: Prisma.ConfigurationUpdateManyWithoutProjectNestedInput
   media?: Prisma.MediaUpdateManyWithoutProjectNestedInput
   highlights?: Prisma.ProjectHighlightUpdateManyWithoutProjectNestedInput
@@ -420,7 +420,7 @@ export type ProjectUpdateInput = {
 
 export type ProjectUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.StringFieldUpdateOperationsInput | string
+  areaId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -442,7 +442,7 @@ export type ProjectUncheckedUpdateInput = {
 
 export type ProjectCreateManyInput = {
   id?: string
-  developerId: string
+  areaId: string
   name: string
   slug: string
   description?: string | null
@@ -475,7 +475,7 @@ export type ProjectUpdateManyMutationInput = {
 
 export type ProjectUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.StringFieldUpdateOperationsInput | string
+  areaId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -505,14 +505,14 @@ export type ProjectScalarRelationFilter = {
   isNot?: Prisma.ProjectWhereInput
 }
 
-export type ProjectDeveloperIdSlugCompoundUniqueInput = {
-  developerId: string
+export type ProjectAreaIdSlugCompoundUniqueInput = {
+  areaId: string
   slug: string
 }
 
 export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -529,7 +529,7 @@ export type ProjectCountOrderByAggregateInput = {
 
 export type ProjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -546,7 +546,7 @@ export type ProjectMaxOrderByAggregateInput = {
 
 export type ProjectMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  developerId?: Prisma.SortOrder
+  areaId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -566,45 +566,45 @@ export type ProjectNullableScalarRelationFilter = {
   isNot?: Prisma.ProjectWhereInput | null
 }
 
-export type ProjectCreateNestedManyWithoutDeveloperInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutDeveloperInput, Prisma.ProjectUncheckedCreateWithoutDeveloperInput> | Prisma.ProjectCreateWithoutDeveloperInput[] | Prisma.ProjectUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutDeveloperInput | Prisma.ProjectCreateOrConnectWithoutDeveloperInput[]
-  createMany?: Prisma.ProjectCreateManyDeveloperInputEnvelope
+export type ProjectCreateNestedManyWithoutAreaInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAreaInput, Prisma.ProjectUncheckedCreateWithoutAreaInput> | Prisma.ProjectCreateWithoutAreaInput[] | Prisma.ProjectUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAreaInput | Prisma.ProjectCreateOrConnectWithoutAreaInput[]
+  createMany?: Prisma.ProjectCreateManyAreaInputEnvelope
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
 }
 
-export type ProjectUncheckedCreateNestedManyWithoutDeveloperInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutDeveloperInput, Prisma.ProjectUncheckedCreateWithoutDeveloperInput> | Prisma.ProjectCreateWithoutDeveloperInput[] | Prisma.ProjectUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutDeveloperInput | Prisma.ProjectCreateOrConnectWithoutDeveloperInput[]
-  createMany?: Prisma.ProjectCreateManyDeveloperInputEnvelope
+export type ProjectUncheckedCreateNestedManyWithoutAreaInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAreaInput, Prisma.ProjectUncheckedCreateWithoutAreaInput> | Prisma.ProjectCreateWithoutAreaInput[] | Prisma.ProjectUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAreaInput | Prisma.ProjectCreateOrConnectWithoutAreaInput[]
+  createMany?: Prisma.ProjectCreateManyAreaInputEnvelope
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
 }
 
-export type ProjectUpdateManyWithoutDeveloperNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutDeveloperInput, Prisma.ProjectUncheckedCreateWithoutDeveloperInput> | Prisma.ProjectCreateWithoutDeveloperInput[] | Prisma.ProjectUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutDeveloperInput | Prisma.ProjectCreateOrConnectWithoutDeveloperInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutDeveloperInput | Prisma.ProjectUpsertWithWhereUniqueWithoutDeveloperInput[]
-  createMany?: Prisma.ProjectCreateManyDeveloperInputEnvelope
+export type ProjectUpdateManyWithoutAreaNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAreaInput, Prisma.ProjectUncheckedCreateWithoutAreaInput> | Prisma.ProjectCreateWithoutAreaInput[] | Prisma.ProjectUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAreaInput | Prisma.ProjectCreateOrConnectWithoutAreaInput[]
+  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutAreaInput | Prisma.ProjectUpsertWithWhereUniqueWithoutAreaInput[]
+  createMany?: Prisma.ProjectCreateManyAreaInputEnvelope
   set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutDeveloperInput | Prisma.ProjectUpdateWithWhereUniqueWithoutDeveloperInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutDeveloperInput | Prisma.ProjectUpdateManyWithWhereWithoutDeveloperInput[]
+  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutAreaInput | Prisma.ProjectUpdateWithWhereUniqueWithoutAreaInput[]
+  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutAreaInput | Prisma.ProjectUpdateManyWithWhereWithoutAreaInput[]
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
-export type ProjectUncheckedUpdateManyWithoutDeveloperNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutDeveloperInput, Prisma.ProjectUncheckedCreateWithoutDeveloperInput> | Prisma.ProjectCreateWithoutDeveloperInput[] | Prisma.ProjectUncheckedCreateWithoutDeveloperInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutDeveloperInput | Prisma.ProjectCreateOrConnectWithoutDeveloperInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutDeveloperInput | Prisma.ProjectUpsertWithWhereUniqueWithoutDeveloperInput[]
-  createMany?: Prisma.ProjectCreateManyDeveloperInputEnvelope
+export type ProjectUncheckedUpdateManyWithoutAreaNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAreaInput, Prisma.ProjectUncheckedCreateWithoutAreaInput> | Prisma.ProjectCreateWithoutAreaInput[] | Prisma.ProjectUncheckedCreateWithoutAreaInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAreaInput | Prisma.ProjectCreateOrConnectWithoutAreaInput[]
+  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutAreaInput | Prisma.ProjectUpsertWithWhereUniqueWithoutAreaInput[]
+  createMany?: Prisma.ProjectCreateManyAreaInputEnvelope
   set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutDeveloperInput | Prisma.ProjectUpdateWithWhereUniqueWithoutDeveloperInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutDeveloperInput | Prisma.ProjectUpdateManyWithWhereWithoutDeveloperInput[]
+  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutAreaInput | Prisma.ProjectUpdateWithWhereUniqueWithoutAreaInput[]
+  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutAreaInput | Prisma.ProjectUpdateManyWithWhereWithoutAreaInput[]
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
@@ -690,7 +690,7 @@ export type ProjectUpdateOneWithoutLeadsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutLeadsInput, Prisma.ProjectUpdateWithoutLeadsInput>, Prisma.ProjectUncheckedUpdateWithoutLeadsInput>
 }
 
-export type ProjectCreateWithoutDeveloperInput = {
+export type ProjectCreateWithoutAreaInput = {
   id?: string
   name: string
   slug: string
@@ -711,7 +711,7 @@ export type ProjectCreateWithoutDeveloperInput = {
   leads?: Prisma.LeadCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectUncheckedCreateWithoutDeveloperInput = {
+export type ProjectUncheckedCreateWithoutAreaInput = {
   id?: string
   name: string
   slug: string
@@ -732,30 +732,30 @@ export type ProjectUncheckedCreateWithoutDeveloperInput = {
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectCreateOrConnectWithoutDeveloperInput = {
+export type ProjectCreateOrConnectWithoutAreaInput = {
   where: Prisma.ProjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutDeveloperInput, Prisma.ProjectUncheckedCreateWithoutDeveloperInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAreaInput, Prisma.ProjectUncheckedCreateWithoutAreaInput>
 }
 
-export type ProjectCreateManyDeveloperInputEnvelope = {
-  data: Prisma.ProjectCreateManyDeveloperInput | Prisma.ProjectCreateManyDeveloperInput[]
+export type ProjectCreateManyAreaInputEnvelope = {
+  data: Prisma.ProjectCreateManyAreaInput | Prisma.ProjectCreateManyAreaInput[]
   skipDuplicates?: boolean
 }
 
-export type ProjectUpsertWithWhereUniqueWithoutDeveloperInput = {
+export type ProjectUpsertWithWhereUniqueWithoutAreaInput = {
   where: Prisma.ProjectWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProjectUpdateWithoutDeveloperInput, Prisma.ProjectUncheckedUpdateWithoutDeveloperInput>
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutDeveloperInput, Prisma.ProjectUncheckedCreateWithoutDeveloperInput>
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutAreaInput, Prisma.ProjectUncheckedUpdateWithoutAreaInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAreaInput, Prisma.ProjectUncheckedCreateWithoutAreaInput>
 }
 
-export type ProjectUpdateWithWhereUniqueWithoutDeveloperInput = {
+export type ProjectUpdateWithWhereUniqueWithoutAreaInput = {
   where: Prisma.ProjectWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProjectUpdateWithoutDeveloperInput, Prisma.ProjectUncheckedUpdateWithoutDeveloperInput>
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutAreaInput, Prisma.ProjectUncheckedUpdateWithoutAreaInput>
 }
 
-export type ProjectUpdateManyWithWhereWithoutDeveloperInput = {
+export type ProjectUpdateManyWithWhereWithoutAreaInput = {
   where: Prisma.ProjectScalarWhereInput
-  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutDeveloperInput>
+  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutAreaInput>
 }
 
 export type ProjectScalarWhereInput = {
@@ -763,7 +763,7 @@ export type ProjectScalarWhereInput = {
   OR?: Prisma.ProjectScalarWhereInput[]
   NOT?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
   id?: Prisma.StringFilter<"Project"> | string
-  developerId?: Prisma.StringFilter<"Project"> | string
+  areaId?: Prisma.StringFilter<"Project"> | string
   name?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringNullableFilter<"Project"> | string | null
@@ -792,7 +792,7 @@ export type ProjectCreateWithoutConfigurationsInput = {
   publishStatus?: $Enums.PublishStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer: Prisma.DeveloperCreateNestedOneWithoutProjectsInput
+  area: Prisma.AreaCreateNestedOneWithoutProjectsInput
   media?: Prisma.MediaCreateNestedManyWithoutProjectInput
   highlights?: Prisma.ProjectHighlightCreateNestedManyWithoutProjectInput
   amenities?: Prisma.ProjectAmenityCreateNestedManyWithoutProjectInput
@@ -801,7 +801,7 @@ export type ProjectCreateWithoutConfigurationsInput = {
 
 export type ProjectUncheckedCreateWithoutConfigurationsInput = {
   id?: string
-  developerId: string
+  areaId: string
   name: string
   slug: string
   description?: string | null
@@ -850,7 +850,7 @@ export type ProjectUpdateWithoutConfigurationsInput = {
   publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneRequiredWithoutProjectsNestedInput
+  area?: Prisma.AreaUpdateOneRequiredWithoutProjectsNestedInput
   media?: Prisma.MediaUpdateManyWithoutProjectNestedInput
   highlights?: Prisma.ProjectHighlightUpdateManyWithoutProjectNestedInput
   amenities?: Prisma.ProjectAmenityUpdateManyWithoutProjectNestedInput
@@ -859,7 +859,7 @@ export type ProjectUpdateWithoutConfigurationsInput = {
 
 export type ProjectUncheckedUpdateWithoutConfigurationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.StringFieldUpdateOperationsInput | string
+  areaId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -892,7 +892,7 @@ export type ProjectCreateWithoutHighlightsInput = {
   publishStatus?: $Enums.PublishStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer: Prisma.DeveloperCreateNestedOneWithoutProjectsInput
+  area: Prisma.AreaCreateNestedOneWithoutProjectsInput
   configurations?: Prisma.ConfigurationCreateNestedManyWithoutProjectInput
   media?: Prisma.MediaCreateNestedManyWithoutProjectInput
   amenities?: Prisma.ProjectAmenityCreateNestedManyWithoutProjectInput
@@ -901,7 +901,7 @@ export type ProjectCreateWithoutHighlightsInput = {
 
 export type ProjectUncheckedCreateWithoutHighlightsInput = {
   id?: string
-  developerId: string
+  areaId: string
   name: string
   slug: string
   description?: string | null
@@ -950,7 +950,7 @@ export type ProjectUpdateWithoutHighlightsInput = {
   publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneRequiredWithoutProjectsNestedInput
+  area?: Prisma.AreaUpdateOneRequiredWithoutProjectsNestedInput
   configurations?: Prisma.ConfigurationUpdateManyWithoutProjectNestedInput
   media?: Prisma.MediaUpdateManyWithoutProjectNestedInput
   amenities?: Prisma.ProjectAmenityUpdateManyWithoutProjectNestedInput
@@ -959,7 +959,7 @@ export type ProjectUpdateWithoutHighlightsInput = {
 
 export type ProjectUncheckedUpdateWithoutHighlightsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.StringFieldUpdateOperationsInput | string
+  areaId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -992,7 +992,7 @@ export type ProjectCreateWithoutAmenitiesInput = {
   publishStatus?: $Enums.PublishStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer: Prisma.DeveloperCreateNestedOneWithoutProjectsInput
+  area: Prisma.AreaCreateNestedOneWithoutProjectsInput
   configurations?: Prisma.ConfigurationCreateNestedManyWithoutProjectInput
   media?: Prisma.MediaCreateNestedManyWithoutProjectInput
   highlights?: Prisma.ProjectHighlightCreateNestedManyWithoutProjectInput
@@ -1001,7 +1001,7 @@ export type ProjectCreateWithoutAmenitiesInput = {
 
 export type ProjectUncheckedCreateWithoutAmenitiesInput = {
   id?: string
-  developerId: string
+  areaId: string
   name: string
   slug: string
   description?: string | null
@@ -1050,7 +1050,7 @@ export type ProjectUpdateWithoutAmenitiesInput = {
   publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneRequiredWithoutProjectsNestedInput
+  area?: Prisma.AreaUpdateOneRequiredWithoutProjectsNestedInput
   configurations?: Prisma.ConfigurationUpdateManyWithoutProjectNestedInput
   media?: Prisma.MediaUpdateManyWithoutProjectNestedInput
   highlights?: Prisma.ProjectHighlightUpdateManyWithoutProjectNestedInput
@@ -1059,7 +1059,7 @@ export type ProjectUpdateWithoutAmenitiesInput = {
 
 export type ProjectUncheckedUpdateWithoutAmenitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.StringFieldUpdateOperationsInput | string
+  areaId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1092,7 +1092,7 @@ export type ProjectCreateWithoutMediaInput = {
   publishStatus?: $Enums.PublishStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer: Prisma.DeveloperCreateNestedOneWithoutProjectsInput
+  area: Prisma.AreaCreateNestedOneWithoutProjectsInput
   configurations?: Prisma.ConfigurationCreateNestedManyWithoutProjectInput
   highlights?: Prisma.ProjectHighlightCreateNestedManyWithoutProjectInput
   amenities?: Prisma.ProjectAmenityCreateNestedManyWithoutProjectInput
@@ -1101,7 +1101,7 @@ export type ProjectCreateWithoutMediaInput = {
 
 export type ProjectUncheckedCreateWithoutMediaInput = {
   id?: string
-  developerId: string
+  areaId: string
   name: string
   slug: string
   description?: string | null
@@ -1150,7 +1150,7 @@ export type ProjectUpdateWithoutMediaInput = {
   publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneRequiredWithoutProjectsNestedInput
+  area?: Prisma.AreaUpdateOneRequiredWithoutProjectsNestedInput
   configurations?: Prisma.ConfigurationUpdateManyWithoutProjectNestedInput
   highlights?: Prisma.ProjectHighlightUpdateManyWithoutProjectNestedInput
   amenities?: Prisma.ProjectAmenityUpdateManyWithoutProjectNestedInput
@@ -1159,7 +1159,7 @@ export type ProjectUpdateWithoutMediaInput = {
 
 export type ProjectUncheckedUpdateWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.StringFieldUpdateOperationsInput | string
+  areaId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1192,7 +1192,7 @@ export type ProjectCreateWithoutLeadsInput = {
   publishStatus?: $Enums.PublishStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  developer: Prisma.DeveloperCreateNestedOneWithoutProjectsInput
+  area: Prisma.AreaCreateNestedOneWithoutProjectsInput
   configurations?: Prisma.ConfigurationCreateNestedManyWithoutProjectInput
   media?: Prisma.MediaCreateNestedManyWithoutProjectInput
   highlights?: Prisma.ProjectHighlightCreateNestedManyWithoutProjectInput
@@ -1201,7 +1201,7 @@ export type ProjectCreateWithoutLeadsInput = {
 
 export type ProjectUncheckedCreateWithoutLeadsInput = {
   id?: string
-  developerId: string
+  areaId: string
   name: string
   slug: string
   description?: string | null
@@ -1250,7 +1250,7 @@ export type ProjectUpdateWithoutLeadsInput = {
   publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  developer?: Prisma.DeveloperUpdateOneRequiredWithoutProjectsNestedInput
+  area?: Prisma.AreaUpdateOneRequiredWithoutProjectsNestedInput
   configurations?: Prisma.ConfigurationUpdateManyWithoutProjectNestedInput
   media?: Prisma.MediaUpdateManyWithoutProjectNestedInput
   highlights?: Prisma.ProjectHighlightUpdateManyWithoutProjectNestedInput
@@ -1259,7 +1259,7 @@ export type ProjectUpdateWithoutLeadsInput = {
 
 export type ProjectUncheckedUpdateWithoutLeadsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  developerId?: Prisma.StringFieldUpdateOperationsInput | string
+  areaId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1278,7 +1278,7 @@ export type ProjectUncheckedUpdateWithoutLeadsInput = {
   amenities?: Prisma.ProjectAmenityUncheckedUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectCreateManyDeveloperInput = {
+export type ProjectCreateManyAreaInput = {
   id?: string
   name: string
   slug: string
@@ -1294,7 +1294,7 @@ export type ProjectCreateManyDeveloperInput = {
   updatedAt?: Date | string
 }
 
-export type ProjectUpdateWithoutDeveloperInput = {
+export type ProjectUpdateWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1315,7 +1315,7 @@ export type ProjectUpdateWithoutDeveloperInput = {
   leads?: Prisma.LeadUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectUncheckedUpdateWithoutDeveloperInput = {
+export type ProjectUncheckedUpdateWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1336,7 +1336,7 @@ export type ProjectUncheckedUpdateWithoutDeveloperInput = {
   leads?: Prisma.LeadUncheckedUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectUncheckedUpdateManyWithoutDeveloperInput = {
+export type ProjectUncheckedUpdateManyWithoutAreaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1421,7 +1421,7 @@ export type ProjectCountOutputTypeCountLeadsArgs<ExtArgs extends runtime.Types.E
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  developerId?: boolean
+  areaId?: boolean
   name?: boolean
   slug?: boolean
   description?: boolean
@@ -1434,7 +1434,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   publishStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.DeveloperDefaultArgs<ExtArgs>
+  area?: boolean | Prisma.AreaDefaultArgs<ExtArgs>
   configurations?: boolean | Prisma.Project$configurationsArgs<ExtArgs>
   media?: boolean | Prisma.Project$mediaArgs<ExtArgs>
   highlights?: boolean | Prisma.Project$highlightsArgs<ExtArgs>
@@ -1445,7 +1445,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  developerId?: boolean
+  areaId?: boolean
   name?: boolean
   slug?: boolean
   description?: boolean
@@ -1458,12 +1458,12 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   publishStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.DeveloperDefaultArgs<ExtArgs>
+  area?: boolean | Prisma.AreaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  developerId?: boolean
+  areaId?: boolean
   name?: boolean
   slug?: boolean
   description?: boolean
@@ -1476,12 +1476,12 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   publishStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  developer?: boolean | Prisma.DeveloperDefaultArgs<ExtArgs>
+  area?: boolean | Prisma.AreaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectScalar = {
   id?: boolean
-  developerId?: boolean
+  areaId?: boolean
   name?: boolean
   slug?: boolean
   description?: boolean
@@ -1496,9 +1496,9 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "developerId" | "name" | "slug" | "description" | "locationName" | "locationSlug" | "address" | "mapsUrl" | "status" | "featured" | "publishStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "areaId" | "name" | "slug" | "description" | "locationName" | "locationSlug" | "address" | "mapsUrl" | "status" | "featured" | "publishStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.DeveloperDefaultArgs<ExtArgs>
+  area?: boolean | Prisma.AreaDefaultArgs<ExtArgs>
   configurations?: boolean | Prisma.Project$configurationsArgs<ExtArgs>
   media?: boolean | Prisma.Project$mediaArgs<ExtArgs>
   highlights?: boolean | Prisma.Project$highlightsArgs<ExtArgs>
@@ -1507,16 +1507,16 @@ export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.DeveloperDefaultArgs<ExtArgs>
+  area?: boolean | Prisma.AreaDefaultArgs<ExtArgs>
 }
 export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  developer?: boolean | Prisma.DeveloperDefaultArgs<ExtArgs>
+  area?: boolean | Prisma.AreaDefaultArgs<ExtArgs>
 }
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
   objects: {
-    developer: Prisma.$DeveloperPayload<ExtArgs>
+    area: Prisma.$AreaPayload<ExtArgs>
     configurations: Prisma.$ConfigurationPayload<ExtArgs>[]
     media: Prisma.$MediaPayload<ExtArgs>[]
     highlights: Prisma.$ProjectHighlightPayload<ExtArgs>[]
@@ -1525,7 +1525,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    developerId: string
+    areaId: string
     name: string
     slug: string
     description: string | null
@@ -1932,7 +1932,7 @@ readonly fields: ProjectFieldRefs;
  */
 export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  developer<T extends Prisma.DeveloperDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DeveloperDefaultArgs<ExtArgs>>): Prisma.Prisma__DeveloperClient<runtime.Types.Result.GetResult<Prisma.$DeveloperPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  area<T extends Prisma.AreaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AreaDefaultArgs<ExtArgs>>): Prisma.Prisma__AreaClient<runtime.Types.Result.GetResult<Prisma.$AreaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   configurations<T extends Prisma.Project$configurationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$configurationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConfigurationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   media<T extends Prisma.Project$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   highlights<T extends Prisma.Project$highlightsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$highlightsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectHighlightPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1968,7 +1968,7 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface ProjectFieldRefs {
   readonly id: Prisma.FieldRef<"Project", 'String'>
-  readonly developerId: Prisma.FieldRef<"Project", 'String'>
+  readonly areaId: Prisma.FieldRef<"Project", 'String'>
   readonly name: Prisma.FieldRef<"Project", 'String'>
   readonly slug: Prisma.FieldRef<"Project", 'String'>
   readonly description: Prisma.FieldRef<"Project", 'String'>

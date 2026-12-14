@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Provides quick anchor navigation buttons to jump directly between Overview, Configurations,
- * Amenities, Location, Developer, and Enquiry sections.
+ * Amenities, Location, Area, and Enquiry sections.
  */
 
 import { scrollToElement } from "../../scroll/scrollTo";
@@ -79,10 +79,10 @@ export function ProjectSubNav({
 
         <button
           type="button"
-          onClick={() => scrollToSection("project-developer-heading")}
+          onClick={() => scrollToSection("project-area-heading")}
           className="sub-nav-item"
         >
-          Developer
+          Area
         </button>
 
         <button

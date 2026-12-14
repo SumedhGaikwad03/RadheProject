@@ -28,7 +28,7 @@ export async function searchProperties(query: PropertySearchQuery) {
         },
         status: property.project.status,
       },
-      developer: property.project.developer,
+      area: property.project.area,
       configuration: {
         id: property.id,
         name: property.name,

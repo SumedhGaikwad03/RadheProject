@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Encapsulates the asynchronous lifecycle (AbortController, loading state, 404 vs error mapping)
- * for fetching a public project, its configurations, and media by developer, location, and project slugs.
+ * for fetching a public project, its configurations, and media by area, location, and project slugs.
  */
 
 import { useEffect, useState } from "react";
@@ -57,7 +57,7 @@ function getInitialProjectData(targetCacheKey: string): Project | null {
       "id" in raw.data &&
       "name" in raw.data &&
       "slug" in raw.data &&
-      "developer" in raw.data &&
+      "area" in raw.data &&
       "location" in raw.data
     ) {
       return raw.data as Project;
@@ -70,13 +70,13 @@ function getInitialProjectData(targetCacheKey: string): Project | null {
 }
 
 export function useProject(
-  developerSlug: string | undefined,
+  areaSlug: string | undefined,
   locationSlug: string | undefined,
   projectSlug: string | undefined,
 ) {
   const cacheKey =
-    developerSlug && locationSlug && projectSlug
-      ? `${developerSlug}/${locationSlug}/${projectSlug}`
+    areaSlug && locationSlug && projectSlug
+      ? `${areaSlug}/${locationSlug}/${projectSlug}`
       : null;
 
   // Hydrate cache synchronously from initial data bootstrap on first load if matching
@@ -98,7 +98,7 @@ export function useProject(
   );
 
   useEffect(() => {
-    if (!developerSlug || !locationSlug || !projectSlug || !cacheKey) {
+    if (!areaSlug || !locationSlug || !projectSlug || !cacheKey) {
       setIsLoading(false);
       setLoadError("error");
       return;
@@ -117,7 +117,7 @@ export function useProject(
     setProject(null);
 
     getProject(
-      developerSlug,
+      areaSlug,
       locationSlug,
       projectSlug,
       controller.signal,
@@ -144,7 +144,7 @@ export function useProject(
       });
 
     return () => controller.abort();
-  }, [developerSlug, locationSlug, projectSlug, cacheKey]);
+  }, [areaSlug, locationSlug, projectSlug, cacheKey]);
 
   return { project, isLoading, loadError };
 }

@@ -7,7 +7,7 @@ export type AdminLead = {
   name: string;
   phone: string;
   email: string | null;
-  developer: { id: string; name: string; slug: string } | null;
+  area: { id: string; name: string; slug: string } | null;
   project: { id: string; name: string; slug: string } | null;
   configuration: { id: string; name: string } | null;
   createdById?: string | null;
@@ -37,7 +37,7 @@ export type AdminLeadCreateInput = {
   name: string;
   phone: string;
   email?: string | null;
-  developerId?: string | null;
+  areaId?: string | null;
   projectId?: string | null;
   configurationId?: string | null;
   message?: string | null;
@@ -51,7 +51,7 @@ export type AdminLeadUpdateInput = {
   name?: string;
   phone?: string;
   email?: string | null;
-  developerId?: string | null;
+  areaId?: string | null;
   projectId?: string | null;
   configurationId?: string | null;
   message?: string | null;
@@ -74,7 +74,7 @@ export type AdminLeadQuery = {
   search?: string;
   status?: string;
   type?: "ALL" | "PROPERTY" | "RENTAL";
-  developerId?: string;
+  areaId?: string;
   projectId?: string;
   configurationId?: string;
 };
@@ -91,7 +91,7 @@ export type AdminVisitCreateInput = {
   visitDate: string;
   visitTime?: string | null;
   email?: string | null;
-  developerId?: string | null;
+  areaId?: string | null;
   projectId?: string | null;
   configurationId?: string | null;
   message?: string | null;
@@ -105,7 +105,7 @@ export type AdminVisitUpdateInput = {
   visitDate?: string | null;
   visitTime?: string | null;
   email?: string | null;
-  developerId?: string | null;
+  areaId?: string | null;
   projectId?: string | null;
   configurationId?: string | null;
   message?: string | null;
