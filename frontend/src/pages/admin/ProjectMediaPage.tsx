@@ -360,7 +360,7 @@ export function ProjectMediaPage() {
               <p>Project Media</p>
               <h1>{project.name}</h1>
               <p>
-                {project.developer?.name ?? "Developer"} · {project.locationName} · Manage images, videos, and media assets organized by category.
+                {project.developer?.name ?? "Area"} · {project.locationName} · Manage images, videos, and media assets organized by category.
               </p>
             </div>
           </div>

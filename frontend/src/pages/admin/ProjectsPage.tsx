@@ -156,8 +156,8 @@ function ProjectListPage({ onAdd }: { onAdd: () => void }) {
                       <h2>{project.name}</h2>
                       {isActive ? (
                         isParentDeveloperInactive ? (
-                          <span className="admin-badge admin-badge--warning" title="Developer is inactive; this project is currently not visible publicly.">
-                            Active (Developer Inactive)
+                          <span className="admin-badge admin-badge--warning" title="Area is inactive; this project is currently not visible publicly.">
+                            Active (Area Inactive)
                           </span>
                         ) : (
                           <span className="admin-badge admin-badge--active">Active</span>
@@ -170,7 +170,7 @@ function ProjectListPage({ onAdd }: { onAdd: () => void }) {
                       )}
                     </div>
                     <p className="admin-project-meta-line">
-                      {project.slug} · Developer: <strong>{project.developer.name}</strong> · Location: {project.locationName}
+                      {project.slug} · Area: <strong>{project.developer.name}</strong> · Location: {project.locationName}
                     </p>
                   </div>
 

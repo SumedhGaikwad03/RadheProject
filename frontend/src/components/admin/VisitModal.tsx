@@ -145,7 +145,7 @@ export function VisitModal({
           setConfigurations([]);
         }
       } catch {
-        if (active) setError("Unable to load developers and projects. Please retry.");
+        if (active) setError("Unable to load areas and projects. Please retry.");
       } finally {
         if (active) setIsLoadingContext(false);
       }
@@ -309,7 +309,7 @@ export function VisitModal({
 
         {isLoadingContext ? (
           <p style={{ padding: "1.5rem 0", textAlign: "center", color: "var(--admin-text-muted)" }}>
-            Loading properties and developers...
+            Loading properties and areas...
           </p>
         ) : (
           <form className="admin-lead-update-form" onSubmit={handleSubmit}>
@@ -392,12 +392,12 @@ export function VisitModal({
                 Property Context
               </legend>
               <label>
-                Developer
+                Area
                 <select
                   value={form.developerId}
                   onChange={(e) => void handleDeveloperChange(e.target.value)}
                 >
-                  <option value="">General Enquiry / Any Developer</option>
+                  <option value="">General Enquiry / Any Area</option>
                   {developers.map((dev) => (
                     <option key={dev.id} value={dev.id}>
                       {dev.name}

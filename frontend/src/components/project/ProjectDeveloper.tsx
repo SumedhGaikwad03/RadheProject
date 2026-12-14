@@ -23,9 +23,9 @@ export function ProjectDeveloper({ developer }: ProjectDeveloperProps) {
   return (
     <section className="project-developer-section" aria-labelledby="project-developer-heading">
       <div className="project-developer-container">
-        <span className="section-eyebrow">DEVELOPER</span>
+        <span className="section-eyebrow">AREA</span>
         <h2 id="project-developer-heading" className="project-developer-title">
-          Developed by {developer.name}
+          Projects in {developer.name}
         </h2>
 
         <div className="project-developer-card">
@@ -52,10 +52,10 @@ export function ProjectDeveloper({ developer }: ProjectDeveloperProps) {
           <div className="project-developer-info">
             <h3 className="developer-name-heading">{developer.name}</h3>
             <p className="developer-tagline">
-              {developer.description || "Explore full developer portfolio and active developments."}
+              {developer.description || "Explore all projects and active developments in this area."}
             </p>
             <Link to={`/${developer.slug}`} className="project-developer-link">
-              Explore Developer Profile →
+              Explore Area Projects →
             </Link>
           </div>
         </div>

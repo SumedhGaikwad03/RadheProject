@@ -78,7 +78,7 @@ function errorMessage(error: unknown, context: "list" | "load" | "save" | "devel
   if (!(error instanceof AdminApiError)) return "Something went wrong. Please try again.";
   if (error.status === 400) return "Please check the project details and try again.";
   if (error.status === 404) {
-    if (context === "developers") return "Developer not found.";
+    if (context === "developers") return "Area not found.";
     if (context === "load") return "Project not found.";
     if (context === "save") return "Project or developer not found.";
   }
@@ -292,7 +292,7 @@ export function ProjectFormPage() {
     setSuccess(null);
     const payload = cleanPayload(form);
     if (!payload.developerId) {
-      setError("Select a developer before saving the project.");
+      setError("Select an area before saving the project.");
       return;
     }
     if (!payload.name || !payload.slug || !payload.locationName || !payload.locationSlug || !payload.address) {
@@ -444,21 +444,21 @@ export function ProjectFormPage() {
       {success && <p role="status">{success}</p>}
       {developerError && <p role="alert">{developerError}</p>}
       {!developerError && developers.length === 0 && (
-        <p role="alert">No developers available. Create a developer first.</p>
+        <p role="alert">No areas available. Create an area first.</p>
       )}
 
       {form.publishStatus === "PUBLISHED" && developers.find((d) => d.id === form.developerId)?.publishStatus === "DRAFT" && (
         <div className="admin-warning-callout" role="status" style={{ margin: "1rem 0" }}>
           <p>
-            <strong>Parent Developer Inactive:</strong> Project is marked Active, but its developer (
+            <strong>Parent Area Inactive:</strong> Project is marked Active, but its area (
             <em>{developers.find((d) => d.id === form.developerId)?.name}</em>) is inactive. The project is currently not publicly visible.
           </p>
         </div>
       )}
 
       <form className="admin-project-form" onSubmit={handleSubmit}>
-        <label>Developer<select required value={form.developerId} onChange={(event) => setField("developerId", event.target.value)} disabled={developers.length === 0}>
-          <option value="">Select a developer</option>
+        <label>Area<select required value={form.developerId} onChange={(event) => setField("developerId", event.target.value)} disabled={developers.length === 0}>
+          <option value="">Select an area</option>
           {developers.map((developer) => (
             <option key={developer.id} value={developer.id}>
               {developer.name} {developer.publishStatus === "DRAFT" ? "(Inactive)" : ""}
@@ -491,7 +491,7 @@ export function ProjectFormPage() {
           </select>
           <small>
             {form.publishStatus === "PUBLISHED"
-              ? "Available on the public website when its developer is also active."
+              ? "Available on the public website when its area is also active."
               : "Inactive and hidden from public website. Existing data is preserved."}
           </small>
         </label>

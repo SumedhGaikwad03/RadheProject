@@ -50,7 +50,7 @@ export function DeactivateDeveloperModal({
     >
       <div className="admin-modal-content">
         <div className="admin-modal-header">
-          <h2 id="deactivate-developer-title">Deactivate this developer?</h2>
+          <h2 id="deactivate-developer-title">Deactivate this area?</h2>
           <button
             type="button"
             className="admin-modal-close-btn"
@@ -75,7 +75,7 @@ export function DeactivateDeveloperModal({
 
           <div className="admin-warning-callout">
             <p>
-              This will remove the developer and its projects from public visibility. Existing projects and data will be preserved.
+              This will remove the area and its projects from public visibility. Existing projects and data will be preserved.
             </p>
           </div>
 
@@ -94,7 +94,7 @@ export function DeactivateDeveloperModal({
               onClick={onConfirm}
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Deactivating..." : "Deactivate Developer"}
+              {isSubmitting ? "Deactivating..." : "Deactivate Area"}
             </button>
           </div>
         </div>

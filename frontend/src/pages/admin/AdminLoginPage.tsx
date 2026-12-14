@@ -82,7 +82,7 @@ export function AdminLoginPage() {
         <header className="admin-login-header">
           <p className="admin-login-eyebrow">Virtual Reality</p>
           <h1>Administration Portal</h1>
-          <p className="admin-login-subtitle">Sign in to manage projects, developers, and leads.</p>
+          <p className="admin-login-subtitle">Sign in to manage projects, areas, and leads.</p>
         </header>
 
         {error && (

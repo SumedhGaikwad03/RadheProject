@@ -55,13 +55,13 @@ export function DeveloperProjects({ developer }: DeveloperProjectsProps) {
         <div className="section-header-editorial">
           <span className="section-eyebrow">PORTFOLIO</span>
           <h2 id="developer-projects-heading" className="section-title">
-            Projects by Developer
+            Projects in {developer.name}
           </h2>
         </div>
         <div className="zero-projects-card">
           <h3 className="zero-projects-title">Projects coming soon.</h3>
           <p className="zero-projects-description">
-            Explore this developer's upcoming portfolio as new projects are published.
+            Explore upcoming developments in {developer.name} as new projects are published.
           </p>
         </div>
       </section>
@@ -74,7 +74,7 @@ export function DeveloperProjects({ developer }: DeveloperProjectsProps) {
         <div>
           <span className="section-eyebrow">PORTFOLIO</span>
           <h2 id="developer-projects-heading" className="section-title">
-            Projects by Developer
+            Projects in {developer.name}
           </h2>
         </div>
         <div className="featured-carousel-controls" aria-label="Projects carousel navigation">
@@ -103,7 +103,7 @@ export function DeveloperProjects({ developer }: DeveloperProjectsProps) {
         className="featured-project-scroll-container"
         ref={scrollContainerRef}
         tabIndex={0}
-        aria-label="Projects by developer carousel"
+        aria-label="Projects in area carousel"
       >
         <div className="featured-project-list">
           {projects.map((project: DeveloperProjectCard) => {

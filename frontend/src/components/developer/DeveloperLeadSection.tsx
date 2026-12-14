@@ -93,7 +93,7 @@ export function DeveloperLeadSection({ developer }: DeveloperLeadSectionProps) {
           Interested in {developer.name}?
         </h2>
         <p className="developer-lead-subtitle">
-          Connect directly with {developer.name} for current and upcoming developments.
+          Connect with our team for current and upcoming developments in {developer.name}.
         </p>
 
         {submitted && (
@@ -152,7 +152,7 @@ export function DeveloperLeadSection({ developer }: DeveloperLeadSectionProps) {
               rows={3}
               value={form.message}
               onChange={(e) => updateField("message", e.target.value)}
-              placeholder={`Share what you're looking for with ${developer.name}...`}
+              placeholder={`Share what you're looking for in ${developer.name}...`}
               className="form-textarea"
             />
           </label>

@@ -26,15 +26,15 @@ function errorMessage(error: unknown) {
   }
 
   if (error.status === 400) {
-    return "Please check the developer details and try again.";
+    return "Please check the area details and try again.";
   }
 
   if (error.status === 404) {
-    return "Developer not found.";
+    return "Area not found.";
   }
 
   if (error.status === 409) {
-    return "That developer slug is already in use.";
+    return "That area slug is already in use.";
   }
 
   if (error.status === null) {
@@ -94,7 +94,7 @@ function DeveloperListPage({
       setDevelopers((prev) =>
         prev.map((d) => (d.id === developer.id ? response.data : d)),
       );
-      setSuccessMessage(`Developer "${developer.name}" activated successfully.`);
+      setSuccessMessage(`Area "${developer.name}" activated successfully.`);
     } catch (requestError) {
       setActionError(errorMessage(requestError));
     } finally {
@@ -114,7 +114,7 @@ function DeveloperListPage({
       setDevelopers((prev) =>
         prev.map((d) => (d.id === deactivatingDeveloper.id ? response.data : d)),
       );
-      setSuccessMessage(`Developer "${deactivatingDeveloper.name}" deactivated.`);
+      setSuccessMessage(`Area "${deactivatingDeveloper.name}" deactivated.`);
       setDeactivatingDeveloper(null);
     } catch (requestError) {
       setActionError(errorMessage(requestError));
@@ -127,18 +127,18 @@ function DeveloperListPage({
     <AdminLayout>
       <div className="admin-page-heading">
         <div>
-          <h1>Developers</h1>
+          <h1>Areas</h1>
           <p>
-            Manage the developers shown on the public site.
+            Manage the areas shown on the public site.
           </p>
         </div>
 
         <button className="admin-action admin-action--primary" type="button" onClick={onAdd}>
-          Add Developer
+          Add Area
         </button>
       </div>
 
-      {isLoading && <p>Loading developers...</p>}
+      {isLoading && <p>Loading areas...</p>}
 
       {error && <p role="alert">{error}</p>}
       {actionError && <div className="admin-alert admin-alert-error" role="alert" style={{ marginBottom: "1rem" }}>{actionError}</div>}
@@ -148,7 +148,7 @@ function DeveloperListPage({
         !error &&
         developers.length === 0 && (
           <section className="admin-card">
-            <p>No developers have been added yet.</p>
+            <p>No areas have been added yet.</p>
           </section>
         )}
 

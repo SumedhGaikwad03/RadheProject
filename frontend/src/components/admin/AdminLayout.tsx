@@ -229,7 +229,7 @@ export function AdminLayout({
               <span className="admin-drawer-section-title">Management</span>
               <div className="admin-drawer-links">
                 <NavLink to="/admin/developers" onClick={closeDrawer}>
-                  Developers
+                  Areas
                 </NavLink>
                 <NavLink to="/admin/media" onClick={closeDrawer}>
                   Home Media
@@ -324,7 +324,7 @@ export function AdminLayout({
                 role="menu"
               >
                 <NavLink to="/admin/developers" role="menuitem" onClick={closeMore}>
-                  Developers
+                  Areas
                 </NavLink>
                 <NavLink to="/admin/media" role="menuitem" onClick={closeMore}>
                   Home Media

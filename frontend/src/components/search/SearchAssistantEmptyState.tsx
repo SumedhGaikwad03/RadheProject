@@ -77,7 +77,7 @@ export function SearchAssistantEmptyState({
             onClick={() => onRemoveAttribute("developerSlug")}
             className="rule-option-btn rule-option-btn--list recovery-action-btn"
           >
-            <span className="rule-option-label">Any developer</span>
+            <span className="rule-option-label">Any area</span>
             <span className="rule-option-arrow" aria-hidden="true">↺</span>
           </button>
         )}

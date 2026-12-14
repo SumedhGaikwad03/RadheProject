@@ -19,7 +19,7 @@ export function DeveloperIntro({ developer }: DeveloperIntroProps) {
   return (
     <section className="developer-intro-section" aria-labelledby="developer-about-heading">
       <div className="developer-intro-container">
-        <span className="section-eyebrow">ABOUT THE DEVELOPER</span>
+        <span className="section-eyebrow">ABOUT THE AREA</span>
         <h2 id="developer-about-heading" className="developer-intro-title">
           {developer.name}
         </h2>
@@ -27,7 +27,7 @@ export function DeveloperIntro({ developer }: DeveloperIntroProps) {
           <p className="developer-intro-description">{developer.description}</p>
         ) : (
           <p className="developer-intro-description fallback">
-            Distinguished real-estate developer committed to architectural elegance, structural excellence, and prime location developments.
+            Explore curated residential developments and projects available in this area.
           </p>
         )}
       </div>

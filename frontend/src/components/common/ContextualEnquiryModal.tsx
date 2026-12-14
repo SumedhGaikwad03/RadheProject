@@ -295,7 +295,7 @@ export function ContextualEnquiryModal({
               <div className="enquiry-modal-eyebrow-row">
                 <span className="enquiry-modal-eyebrow">
                   {!isProject
-                    ? "DEVELOPER ENQUIRY"
+                    ? "AREA ENQUIRY"
                     : isSchedule
                     ? step === 1
                       ? "PROJECT VISIT"
@@ -322,7 +322,7 @@ export function ContextualEnquiryModal({
               {step === 1 && (
                 <p className="enquiry-modal-subtitle">
                   {!isProject
-                    ? "Connect directly for portfolio details, upcoming launches, and pricing."
+                    ? "Connect directly for projects, upcoming launches, and pricing in this area."
                     : isSchedule
                     ? `Experience ${entityName} in person. Share your details and we'll arrange a personalised site visit.`
                     : `Connect directly with our advisory team regarding ${entityName}.`}
@@ -348,7 +348,7 @@ export function ContextualEnquiryModal({
                     <span className="enquiry-project-context-location">{locationName}</span>
                   )}
                   {developerName && (
-                    <span className="enquiry-project-context-dev">by {developerName}</span>
+                    <span className="enquiry-project-context-dev">in {developerName}</span>
                   )}
                 </div>
               </div>

@@ -20,9 +20,9 @@ export function DeveloperHeader({ developer }: DeveloperHeaderProps) {
   return (
     <header className="developer-header">
       {developer.logoUrl ? (
-        <img src={getOptimizedImageUrl(developer.logoUrl)} alt={`${developer.name} logo`} />
+        <img src={getOptimizedImageUrl(developer.logoUrl)} alt={`${developer.name} area image`} />
       ) : (
-        <div className="developer-logo-fallback" aria-label="Developer logo unavailable">
+        <div className="developer-logo-fallback" aria-label="Area emblem unavailable">
           {developer.name.slice(0, 1).toUpperCase()}
         </div>
       )}

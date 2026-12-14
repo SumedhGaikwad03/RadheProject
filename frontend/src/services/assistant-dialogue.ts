@@ -108,7 +108,7 @@ function getAcknowledgement(
 
     case "developer": {
       if (selection.value === "__ANY_DEVELOPER__") {
-        return "Open to all developers, got it.";
+        return "Open to all areas, got it.";
       }
       const devName =
         catalog.find((p) => p.developer.slug === selection.value)?.developer.name ||
@@ -147,7 +147,7 @@ function getNextRulePrompt(
       return "Would you prefer ready-to-move or under-construction options?";
 
     case "developer":
-      return "Any developer you're particularly interested in?";
+      return "Any area you're particularly interested in?";
 
     case "availability":
       return "What availability status are you looking for?";

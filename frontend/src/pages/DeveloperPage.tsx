@@ -84,7 +84,7 @@ export function DeveloperPage() {
   if (isLoading) {
     return (
       <div className="home-loading-state" aria-busy="true">
-        <p>Loading developer profile...</p>
+        <p>Loading area...</p>
       </div>
     );
   }
@@ -92,8 +92,8 @@ export function DeveloperPage() {
   if (loadError === "not-found" || !developer) {
     return (
       <div className="developer-not-found-state">
-        <h2>Developer Not Found</h2>
-        <p>The requested developer profile is not available.</p>
+        <h2>Area Not Found</h2>
+        <p>The requested area is not available.</p>
       </div>
     );
   }

@@ -22,21 +22,21 @@ export function ExploreDevelopers({ developers = [] }: ExploreDevelopersProps) {
   return (
     <section id="developers" className="explore-developers-section" aria-labelledby="developers-heading">
       <div className="section-header-editorial">
-        <span className="section-eyebrow">DEVELOPERS</span>
+        <span className="section-eyebrow">AREAS</span>
         <h2 id="developers-heading" className="section-title">
-          Developments From Established Developers
+          Sort by Area
         </h2>
         <p className="section-subtitle">
-          Explore residential projects from established developers across Pune.
+          Explore residential projects organized by area.
         </p>
       </div>
 
       {developers.length === 0 ? (
-        <p className="no-developers-notice">No developers currently available.</p>
+        <p className="no-developers-notice">No areas currently available.</p>
       ) : (
         <div className="explore-developers-list" role="list">
           {developers.map((developer) => {
-            const initialLetter = developer.name ? developer.name.charAt(0).toUpperCase() : "D";
+            const initialLetter = developer.name ? developer.name.charAt(0).toUpperCase() : "A";
 
             return (
               <Link
@@ -49,14 +49,14 @@ export function ExploreDevelopers({ developers = [] }: ExploreDevelopersProps) {
                   {developer.bannerMedia ? (
                     <img
                       src={getOptimizedImageUrl(developer.bannerMedia.thumbnailUrl ?? developer.bannerMedia.url, { width: 800 })}
-                      alt={developer.bannerMedia.altText || `${developer.name} brand banner`}
+                      alt={developer.bannerMedia.altText || `${developer.name} area banner`}
                       className="developer-row-logo"
                       loading="lazy"
                     />
                   ) : developer.logoUrl ? (
                     <img
                       src={getOptimizedImageUrl(developer.logoUrl)}
-                      alt={`${developer.name} logo`}
+                      alt={`${developer.name} area image`}
                       className="developer-row-logo"
                       loading="lazy"
                     />

@@ -332,7 +332,7 @@ const priceRule: QueryRule = {
 // 5. Developer preference rule (with "Any developer" option when >= 2 developers exist)
 const developerRule: QueryRule = {
   id: "developer",
-  question: "Do you have a preferred developer?",
+  question: "Do you have a preferred area?",
 
   getOptions: (catalog, query) => {
     if (
@@ -362,7 +362,7 @@ const developerRule: QueryRule = {
           value: slug,
         })),
       {
-        label: "Any developer",
+        label: "Any area",
         value: "__ANY_DEVELOPER__",
       },
     ];

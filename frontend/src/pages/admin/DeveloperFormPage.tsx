@@ -51,15 +51,15 @@ function errorMessage(error: unknown) {
   }
 
   if (error.status === 400) {
-    return "Please check the developer details and try again.";
+    return "Please check the area details and try again.";
   }
 
   if (error.status === 404) {
-    return "Developer not found.";
+    return "Area not found.";
   }
 
   if (error.status === 409) {
-    return "That developer slug is already in use.";
+    return "That area slug is already in use.";
   }
 
   if (error.status === null) {
@@ -187,7 +187,7 @@ export function DeveloperFormPage() {
   if (isLoading) {
     return (
       <AdminLayout>
-        <p>Loading developer...</p>
+        <p>Loading area...</p>
       </AdminLayout>
     );
   }
@@ -196,11 +196,11 @@ export function DeveloperFormPage() {
     <AdminLayout>
       <div className="admin-top-bar">
         <Link className="admin-action admin-action--secondary" to="/admin/developers">
-          ← Back to Developers
+          ← Back to Areas
         </Link>
       </div>
 
-      <h1>{isEditing ? "Edit Developer" : "Add Developer"}</h1>
+      <h1>{isEditing ? "Edit Area" : "Add Area"}</h1>
 
       {error && <p role="alert">{error}</p>}
 
@@ -288,7 +288,7 @@ export function DeveloperFormPage() {
           type="submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Saving..." : "Save Developer"}
+          {isSubmitting ? "Saving..." : "Save Area"}
         </button>
       </form>
 

@@ -33,12 +33,12 @@ export function DeveloperHero({ developer, onOpenEnquiry }: DeveloperHeroProps) 
   }
 
   return (
-    <section className="developer-hero" aria-label={`${developer.name} profile hero`}>
+    <section className="developer-hero" aria-label={`${developer.name} area hero`}>
       <div className="developer-hero-media-wrapper">
         {heroImageUrl ? (
           <img
             src={heroImageUrl}
-            alt={heroMedia?.altText || `${developer.name} atmospheric profile hero`}
+            alt={heroMedia?.altText || `${developer.name} area hero`}
             className="developer-hero-image"
             loading="eager"
             decoding="async"
@@ -50,7 +50,7 @@ export function DeveloperHero({ developer, onOpenEnquiry }: DeveloperHeroProps) 
       </div>
 
       <div className="floating-developer-hero-content">
-        <span className="developer-hero-eyebrow">DEVELOPER PROFILE</span>
+        <span className="developer-hero-eyebrow">AREA</span>
         <h1 className="developer-hero-headline">{developer.name}</h1>
 
         <div className="developer-hero-actions">

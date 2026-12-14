@@ -29,8 +29,8 @@ export function TrustStatisticsStrip({
         <div className="trust-stat-item">
           <span className="trust-stat-number">{devDisplay}</span>
           <div className="trust-stat-meta">
-            <strong className="trust-stat-label">Established Developers</strong>
-            <span className="trust-stat-desc">Leading builders with proven track records</span>
+            <strong className="trust-stat-label">Curated Areas</strong>
+            <span className="trust-stat-desc">Explore residential developments sorted by area</span>
           </div>
         </div>
 

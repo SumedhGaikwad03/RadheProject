@@ -48,7 +48,7 @@ export function DeveloperMediaSection({ developerId }: DeveloperMediaSectionProp
       const response = await getDeveloperMedia(developerId);
       setMediaList(response.data);
     } catch {
-      setError("Failed to load developer media.");
+      setError("Failed to load area media.");
     } finally {
       setIsLoading(false);
     }
@@ -83,10 +83,10 @@ export function DeveloperMediaSection({ developerId }: DeveloperMediaSectionProp
       });
 
       setBannerFile(null);
-      setSuccess("Developer banner uploaded successfully.");
+      setSuccess("Area banner uploaded successfully.");
       await loadMedia();
     } catch {
-      setError("Failed to upload developer banner. Please try again.");
+      setError("Failed to upload area banner. Please try again.");
     } finally {
       setIsUploadingBanner(false);
     }
@@ -110,10 +110,10 @@ export function DeveloperMediaSection({ developerId }: DeveloperMediaSectionProp
       });
 
       setHeroFile(null);
-      setSuccess("Developer hero image uploaded successfully.");
+      setSuccess("Area hero image uploaded successfully.");
       await loadMedia();
     } catch {
-      setError("Failed to upload developer hero. Please try again.");
+      setError("Failed to upload area hero. Please try again.");
     } finally {
       setIsUploadingHero(false);
     }
@@ -143,14 +143,14 @@ export function DeveloperMediaSection({ developerId }: DeveloperMediaSectionProp
   }
 
   if (isLoading) {
-    return <p>Loading developer media...</p>;
+    return <p>Loading area media...</p>;
   }
 
   return (
     <section className="admin-developer-media-section">
       <div className="admin-section-heading">
-        <h2>Developer Media</h2>
-        <p>Manage the brand banner and atmospheric hero imagery for this developer's profile page.</p>
+        <h2>Area Media</h2>
+        <p>Manage the banner and atmospheric hero imagery for this area's page.</p>
       </div>
 
       {error && <div className="admin-alert admin-alert-error" role="alert">{error}</div>}
@@ -160,14 +160,14 @@ export function DeveloperMediaSection({ developerId }: DeveloperMediaSectionProp
         {/* SLOT 1: BRAND BANNER */}
         <div className="admin-media-slot-card">
           <div className="slot-header">
-            <h3>Brand Banner</h3>
-            <p>Wide developer logo or brand identity banner used at the top of the public Developer Page.</p>
+            <h3>Area Banner</h3>
+            <p>Wide area banner used at the top of the public Area Page.</p>
           </div>
 
           {activeBanner ? (
             <div className="slot-preview-container">
               <div className="preview-image-wrapper banner-preview">
-                <img src={activeBanner.url} alt={activeBanner.altText || "Brand Banner"} />
+                <img src={activeBanner.url} alt={activeBanner.altText || "Area Banner"} />
               </div>
               <div className="slot-actions">
                 <button
@@ -184,13 +184,13 @@ export function DeveloperMediaSection({ developerId }: DeveloperMediaSectionProp
             </div>
           ) : (
             <div className="slot-empty-state">
-              <p className="empty-state-text">No brand banner uploaded yet.</p>
+              <p className="empty-state-text">No area banner uploaded yet.</p>
             </div>
           )}
 
           <form onSubmit={handleBannerUpload} className="slot-upload-form">
             <label className="form-label">
-              <span>{activeBanner ? "Replace Brand Banner" : "Upload Brand Banner"}</span>
+              <span>{activeBanner ? "Replace Area Banner" : "Upload Area Banner"}</span>
               <input
                 type="file"
                 accept="image/*"
@@ -212,14 +212,14 @@ export function DeveloperMediaSection({ developerId }: DeveloperMediaSectionProp
         {/* SLOT 2: DEVELOPER HERO */}
         <div className="admin-media-slot-card">
           <div className="slot-header">
-            <h3>Developer Hero</h3>
-            <p>Large atmospheric hero photography used as the primary background for the Developer Page.</p>
+            <h3>Area Hero</h3>
+            <p>Large atmospheric hero photography used as the primary background for the Area Page.</p>
           </div>
 
           {activeHero ? (
             <div className="slot-preview-container">
               <div className="preview-image-wrapper hero-preview">
-                <img src={activeHero.url} alt={activeHero.altText || "Developer Hero"} />
+                <img src={activeHero.url} alt={activeHero.altText || "Area Hero"} />
               </div>
               <div className="slot-actions">
                 <button
@@ -236,13 +236,13 @@ export function DeveloperMediaSection({ developerId }: DeveloperMediaSectionProp
             </div>
           ) : (
             <div className="slot-empty-state">
-              <p className="empty-state-text">No developer hero image uploaded yet.</p>
+              <p className="empty-state-text">No area hero image uploaded yet.</p>
             </div>
           )}
 
           <form onSubmit={handleHeroUpload} className="slot-upload-form">
             <label className="form-label">
-              <span>{activeHero ? "Replace Developer Hero" : "Upload Developer Hero"}</span>
+              <span>{activeHero ? "Replace Area Hero" : "Upload Area Hero"}</span>
               <input
                 type="file"
                 accept="image/*"

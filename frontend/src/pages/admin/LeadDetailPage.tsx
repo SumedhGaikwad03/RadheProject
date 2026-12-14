@@ -181,7 +181,7 @@ export function LeadDetailPage() {
         <h2>Contact Details</h2>
         <p><strong>Phone:</strong> {lead.phone}</p>
         <p><strong>Email:</strong> {lead.email ?? "—"}</p>
-        <p><strong>Developer:</strong> {lead.developer?.name ?? "—"}</p>
+        <p><strong>Area:</strong> {lead.developer?.name ?? "—"}</p>
         <p><strong>Project:</strong> {lead.project?.name ?? "General enquiry"}</p>
         <p><strong>Configuration:</strong> {lead.configuration?.name ?? "—"}</p>
         <p>

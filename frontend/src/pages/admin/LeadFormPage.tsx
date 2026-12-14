@@ -253,7 +253,7 @@ export function LeadFormPage() {
         </label>
 
         <label>
-          Associated Developer
+          Associated Area
           <select
             value={form.developerId}
             onChange={(e) => handleDeveloperChange(e.target.value)}
