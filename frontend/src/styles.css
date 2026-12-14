@@ -1,0 +1,17 @@
+/*
+ * PURPOSE:
+ * Central stylesheet entry point for the application.
+ *
+ * FLOW:
+ * main.tsx -> styles.css -> domain stylesheets.
+ *
+ * RESPONSIBILITY:
+ * Orchestrates CSS import order (foundations, layout, components, public domains, admin domains)
+ * without containing inline style rules.
+ */
+
+@import "./styles/globals.css";
+@import "./styles/layout.css";
+@import "./styles/components.css";
+
+@import "./styles/home.css";

@@ -1,0 +1,119 @@
+/*
+ * PURPOSE:
+ * Defines application-wide visual foundations, box-sizing rules, and reset defaults.
+ *
+ * FLOW:
+ * Application -> global CSS foundation -> domain styles.
+ *
+ * RESPONSIBILITY:
+ * Owns root color scheme, typography resets, responsive box-sizing, image bounds,
+ * and universal form control primitives without domain-specific styling.
+ */
+
+:root {
+  /* Core Architectural Neutrals */
+  --color-bg: #FAFAF8;              /* Neutral architectural off-white page canvas */
+  --color-surface: #FFFFFF;         /* Pure white for cards and elevated surfaces */
+  --color-surface-muted: #F6F6F3;   /* Very subtle neutral secondary surface */
+  --color-border: #E6E6E2;          /* Clean neutral border */
+  --color-border-strong: #D9D9D4;   /* Enhanced neutral border definition */
+  --color-white: #FFFFFF;           /* Crisp white for high-contrast accents */
+
+  /* Architectural Typography */
+  --color-text: #202622;            /* Warm charcoal body and headings */
+  --color-text-muted: #68706A;      /* Muted slate-sage secondary text */
+
+  /* Brand Palette (Warm Deep Forest) */
+  --color-forest: #18382E;          /* Deep warm forest */
+  --color-forest-dark: #112821;     /* Deep anchor forest / footer / hero backdrop */
+  --color-forest-surface: #1E463A;  /* Soft elevated forest surface */
+  --color-forest-light: #718276;    /* Muted sage secondary accent */
+
+  /* Restrained Architectural Accents */
+  --color-clay: #B86F55;            /* Muted terracotta accent */
+  --color-brass: #A99168;           /* Subtle brass accent */
+
+  font-family: Arial, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-text-size-adjust: 100%;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, a, label {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+img, video, picture, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 36rem;
+  box-sizing: border-box;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+button {
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.6rem;
+  max-width: 100%;
+}
+
+textarea {
+  min-height: 6rem;
+}
+
+button {
+  cursor: pointer;
+}

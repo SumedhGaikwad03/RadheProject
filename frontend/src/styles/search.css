@@ -1,0 +1,1146 @@
+/*
+ * PURPOSE:
+ * Owns public Pure Rule-Based Conversational Property Search presentation styles for Tara.
+ *
+ * FLOW:
+ * SearchPage -> SearchAssistant & SearchResults -> Search-specific selectors.
+ *
+ * RESPONSIBILITY:
+ * Provides a warm, compact, conversational layout for:
+ * 1. TaraAvatar & AssistantHeader (Identity & concise opening)
+ * 2. ConversationMessages (Tara & User message thread with strategic avatar placement)
+ * 3. QuerySummary (Subtle conversational search context trail)
+ * 4. RuleOptions (Premium option selection buttons with min >=44px tap targets & clear hierarchy)
+ * 5. SearchAssistantEmptyState (Zero-matches conversational recovery guidance)
+ * 6. SearchResults (Matching property result cards payoff)
+ * 7. PropertyAssistantOverlay (Floating desktop panel & mobile bottom sheet)
+ */
+
+.search-page-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg, #FAFAF8);
+  color: var(--color-text, #202622);
+  overflow-x: hidden;
+  padding-top: var(--header-height, 4.5rem);
+}
+
+.search-page-main {
+  flex: 1;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 3.5rem) 1.25rem clamp(2.5rem, 5vw, 4.5rem);
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1. Tara Visual Avatar
+   ========================================================================== */
+.tara-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(17, 40, 33, 0.14);
+  background-color: var(--color-forest-dark, #112821);
+  border: 1px solid rgba(169, 145, 104, 0.35);
+}
+
+.tara-avatar--sm {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.tara-avatar--md {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+
+.tara-avatar--lg {
+  width: 2.65rem;
+  height: 2.65rem;
+}
+
+.tara-avatar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tara-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tara-avatar-placeholder {
+  width: 1.65rem;
+  height: 1.65rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   2. Conversational Assistant Card Container & Header
+   ========================================================================== */
+.search-assistant-card {
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E6E6E2);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 4px 20px rgba(17, 40, 33, 0.04);
+  margin-bottom: 2rem;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+.assistant-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border, #E6E6E2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.assistant-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.assistant-header-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.assistant-header-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brass, #A99168);
+  line-height: 1;
+}
+
+.assistant-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.assistant-header-title {
+  margin: 0;
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+  font-size: clamp(1.35rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  color: var(--color-text, #202622);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.assistant-header-subline {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #68706A);
+  line-height: 1.4;
+}
+
+/* Loading & Empty states */
+.search-assistant-loading-box,
+.search-assistant-error-box,
+.search-assistant-empty-catalog-box {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted, #68706A);
+  font-size: 0.9rem;
+}
+
+.search-assistant-error-text {
+  color: var(--color-clay, #B86F55);
+  margin-bottom: 1rem;
+}
+
+.retry-btn {
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   3. Messaging Thread (Tara & User Bubbles)
+   ========================================================================== */
+.conversation-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.conversation-bubble-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  max-width: 88%;
+}
+
+.conversation-bubble-wrapper.assistant {
+  align-self: flex-start;
+}
+
+.conversation-bubble-wrapper.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.assistant-avatar-slot {
+  width: 1.65rem;
+  height: 1.65rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.conversation-bubble {
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.conversation-bubble.assistant {
+  background-color: var(--color-surface-muted, #F6F6F3);
+  border: 1px solid var(--color-border, #E6E6E2);
+  color: var(--color-text, #202622);
+  border-top-left-radius: 0.2rem;
+  box-shadow: 0 1px 3px rgba(17, 40, 33, 0.02);
+}
+
+.conversation-bubble.user {
+  background-color: var(--color-forest, #18382E);
+  color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-forest, #18382E);
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(17, 40, 33, 0.1);
+  letter-spacing: 0.01em;
+}
+
+.conversation-bubble p {
+  margin: 0;
+}
+
+.bubble-paragraph-spaced {
+  margin-top: 0.5rem !important;
+}
+
+/* ==========================================================================
+   4. Subtle Conversational Query Summary Trail
+   ========================================================================== */
+.query-summary-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-surface-muted, #F6F6F3);
+  border: 1px solid var(--color-border, #E6E6E2);
+  border-radius: 0.5rem;
+}
+
+.summary-trail-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted, #68706A);
+}
+
+.summary-chips-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border-strong, #D9D9D4);
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-forest, #18382E);
+  transition: all 0.15s ease;
+}
+
+.summary-chip:hover {
+  background-color: #f3f3ee;
+  border-color: var(--color-brass, #A99168);
+}
+
+.chip-remove-btn {
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--color-text-muted, #68706A);
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.15s ease;
+}
+
+.chip-remove-btn:hover {
+  color: var(--color-clay, #B86F55);
+}
+
+/* ==========================================================================
+   5. Premium Rule Option Selection Buttons
+   ========================================================================== */
+.rule-options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+/* Intent options container (Buy vs Rent entry) */
+.tara-intent-options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.tara-intent-btn {
+  min-height: 52px;
+  padding: 0.85rem 1.15rem;
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E6E6E2);
+  border-radius: 0.65rem;
+  color: var(--color-text, #202622);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 1px 3px rgba(17, 40, 33, 0.02);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.tara-intent-btn-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.tara-intent-btn-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-text, #202622);
+  letter-spacing: -0.01em;
+}
+
+.tara-intent-btn-subline {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #68706A);
+}
+
+.tara-intent-arrow {
+  color: var(--color-brass, #A99168);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.tara-intent-btn:hover {
+  border-color: var(--color-brass, #A99168);
+  background-color: var(--color-surface-muted, #F6F6F3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 40, 33, 0.06);
+}
+
+.tara-intent-btn:hover .tara-intent-arrow {
+  color: var(--color-forest, #18382E);
+  transform: translateX(3px);
+}
+
+.tara-intent-btn:active {
+  background-color: var(--color-border, #E6E6E2);
+  transform: translateY(0);
+}
+
+.tara-intent-btn:focus-visible {
+  outline: 2px solid var(--color-forest, #18382E);
+  outline-offset: 2px;
+}
+
+/* Compact grid for BHK pill choices */
+.rule-options-grid--compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+/* List grid for locations, developers, budgets */
+.rule-options-grid--list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.5rem;
+}
+
+.rule-option-btn {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E6E6E2);
+  border-radius: 0.55rem;
+  color: var(--color-text, #202622);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  box-shadow: 0 1px 2px rgba(17, 40, 33, 0.02);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.rule-option-btn--compact {
+  justify-content: center;
+  text-align: center;
+}
+
+.rule-option-label {
+  letter-spacing: -0.01em;
+}
+
+.rule-option-arrow {
+  color: var(--color-brass, #A99168);
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.rule-option-btn:hover {
+  border-color: var(--color-brass, #A99168);
+  background-color: var(--color-surface-muted, #F6F6F3);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(17, 40, 33, 0.06);
+}
+
+.rule-option-btn:hover .rule-option-arrow {
+  color: var(--color-forest, #18382E);
+  transform: translateX(2px);
+}
+
+.rule-option-btn:active {
+  background-color: var(--color-border, #E6E6E2);
+  transform: translateY(0);
+}
+
+.rule-option-btn:focus-visible {
+  outline: 2px solid var(--color-forest, #18382E);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   6. Subtle Bottom Utility Controls Row
+   ========================================================================== */
+.assistant-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border, #E6E6E2);
+}
+
+.assistant-control-btn {
+  background: none;
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #68706A);
+  cursor: pointer;
+  padding: 0.2rem 0.35rem;
+  transition: color 0.15s ease;
+}
+
+.assistant-control-btn:hover {
+  color: var(--color-forest, #18382E);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. Conversational Zero-Matches Recovery State
+   ========================================================================== */
+.assistant-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.assistant-empty-bubble {
+  padding: 0.85rem 1.15rem;
+  background-color: var(--color-surface-muted, #F6F6F3);
+  border: 1px solid var(--color-border, #E6E6E2);
+  border-left: 3px solid var(--color-brass, #A99168);
+  border-radius: 0.55rem;
+  color: var(--color-text, #202622);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.assistant-empty-bubble p {
+  margin: 0;
+}
+
+.assistant-recovery-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.5rem;
+}
+
+.recovery-action-btn {
+  border-color: var(--color-border-strong, #D9D9D4);
+  color: var(--color-forest, #18382E);
+}
+
+.recovery-action-btn:hover {
+  border-color: var(--color-brass, #A99168);
+  background-color: var(--color-surface-muted, #F6F6F3);
+}
+
+/* ==========================================================================
+   8. Matching Property Results Payoff Section
+   ========================================================================== */
+.search-results-section {
+  width: 100%;
+  animation: fadeInResults 0.3s ease-out;
+}
+
+.search-results-header {
+  margin-bottom: 1.5rem;
+}
+
+.search-results-count-title {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 700;
+  color: var(--color-text, #202622);
+  margin: 0;
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+  letter-spacing: -0.015em;
+}
+
+.property-result-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.5rem;
+}
+
+.property-result-card {
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E6E6E2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(24, 56, 46, 0.03);
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.property-result-card:hover {
+  border-color: var(--color-border-strong, #D9D9D4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(24, 56, 46, 0.06);
+}
+
+.property-result-card-header h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text, #202622);
+  margin: 0 0 0.25rem 0;
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+}
+
+.property-result-card-header p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted, #68706A);
+  margin: 0;
+}
+
+.property-result-card-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border, #E6E6E2);
+  border-bottom: 1px solid var(--color-border, #E6E6E2);
+}
+
+.property-result-card-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.property-result-card-details span {
+  font-size: 0.72rem;
+  color: var(--color-text-muted, #68706A);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.property-result-card-details strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text, #202622);
+}
+
+.property-result-card-footer a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-forest, #18382E);
+  text-decoration: none;
+  border-bottom: 2px solid var(--color-forest, #18382E);
+  padding-bottom: 0.15rem;
+  transition: opacity 0.2s ease;
+}
+
+.property-result-card-footer a:hover {
+  opacity: 0.7;
+}
+
+@keyframes fadeInResults {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   8.5. Tara Compact Project Summary Cards (1-2 Results Flow) & Persistent View All
+   ========================================================================== */
+.tara-compact-results-flow,
+.tara-stopped-results-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  animation: fadeInResults 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tara-compact-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tara-compact-project-card {
+  display: flex;
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E6E6E2);
+  border-radius: 0.65rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(17, 40, 33, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  color: inherit;
+}
+
+.tara-compact-project-card:hover {
+  border-color: var(--color-brass, #A99168);
+  box-shadow: 0 6px 16px rgba(17, 40, 33, 0.08);
+  transform: translateY(-1px);
+}
+
+.tara-compact-project-media {
+  width: 5.5rem;
+  min-height: 100%;
+  flex-shrink: 0;
+  background-color: var(--color-surface-muted, #F6F6F3);
+  display: flex;
+  align-items: stretch;
+}
+
+.tara-compact-media-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-forest, #18382E);
+  border-right: 1px solid var(--color-border, #E6E6E2);
+  color: var(--color-surface, #FFFFFF);
+  padding: 0.5rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.tara-compact-media-monogram {
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.tara-compact-media-tag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-brass, #A99168);
+  max-width: 4.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tara-compact-project-body {
+  flex: 1;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.tara-compact-project-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tara-compact-title-group {
+  min-width: 0;
+}
+
+.tara-compact-project-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text, #202622);
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.tara-compact-location-dev {
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #68706A);
+  margin: 0.1rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tara-compact-bullet {
+  color: var(--color-border-strong, #D9D9D4);
+}
+
+.tara-compact-status-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+  background-color: var(--color-surface-muted, #F6F6F3);
+  border: 1px solid var(--color-border, #E6E6E2);
+  color: var(--color-forest, #18382E);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tara-compact-project-specs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+}
+
+.tara-compact-spec-pill {
+  font-weight: 600;
+  color: var(--color-text, #202622);
+  background-color: var(--color-surface-muted, #F6F6F3);
+  border: 1px solid var(--color-border, #E6E6E2);
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.3rem;
+}
+
+.tara-compact-price-tag {
+  font-weight: 700;
+  color: var(--color-text, #202622);
+}
+
+.tara-compact-project-footer {
+  margin-top: 0.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.tara-compact-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-forest, #18382E);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.tara-compact-view-link:hover {
+  color: var(--color-brass, #A99168);
+}
+
+.tara-compact-link-arrow {
+  transition: transform 0.15s ease;
+}
+
+.tara-compact-project-card:hover .tara-compact-link-arrow {
+  transform: translateX(3px);
+}
+
+/* Persistent "View All Results" action */
+.tara-view-all-action {
+  width: 100%;
+}
+
+.tara-view-all-btn {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: var(--color-forest, #18382E);
+  color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-forest, #18382E);
+  border-radius: 0.55rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(17, 40, 33, 0.08);
+}
+
+.tara-view-all-btn:hover {
+  background-color: var(--color-forest-surface, #1E463A);
+  border-color: var(--color-forest-surface, #1E463A);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 40, 33, 0.12);
+}
+
+.tara-view-all-arrow {
+  font-weight: 700;
+  color: var(--color-brass, #A99168);
+  transition: transform 0.15s ease;
+}
+
+.tara-view-all-btn:hover .tara-view-all-arrow {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   9. Application-Wide Assistant Overlay & Mobile Bottom Sheet
+   ========================================================================== */
+.assistant-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(17, 40, 33, 0.45);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  animation: fadeInOverlay 0.2s ease-out;
+}
+
+.assistant-overlay-card {
+  width: 100%;
+  max-width: 32rem;
+  max-height: min(44rem, calc(100vh - 3rem));
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E6E6E2);
+  border-radius: 1rem;
+  box-shadow: 0 16px 40px rgba(17, 40, 33, 0.24);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.assistant-overlay-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.15rem;
+  background-color: var(--color-surface, #FFFFFF);
+  border-bottom: 1px solid var(--color-border, #E6E6E2);
+}
+
+.assistant-overlay-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.assistant-overlay-identity-text {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.assistant-overlay-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text, #202622);
+}
+
+.assistant-overlay-role {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #68706A);
+  border-left: 1px solid var(--color-border, #E6E6E2);
+  padding-left: 0.4rem;
+}
+
+.assistant-overlay-close-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted, #68706A);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+  line-height: 1;
+  border-radius: 0.35rem;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.assistant-overlay-close-btn:hover {
+  background-color: var(--color-surface-muted, #F6F6F3);
+  color: var(--color-text, #202622);
+}
+
+.assistant-overlay-content {
+  padding: 1.15rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.assistant-overlay-content .search-assistant-card {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 0.75rem;
+}
+
+.assistant-overlay-footer-action {
+  margin-top: 0.85rem;
+}
+
+.view-results-overlay-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: var(--color-forest, #18382E);
+  color: var(--color-surface, #FFFFFF);
+  border: none;
+  border-radius: 0.55rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 2px 6px rgba(17, 40, 33, 0.08);
+}
+
+.view-results-overlay-btn:hover {
+  background-color: var(--color-forest-surface, #1E463A);
+  transform: translateY(-1px);
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   10. Responsive Breakpoints & Mobile Optimization
+   ========================================================================== */
+@media (max-width: 768px) {
+  .search-page-main {
+    padding: 1.25rem 0.85rem 3rem;
+  }
+
+  .search-assistant-card {
+    padding: 1.15rem 0.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 2px 10px rgba(17, 40, 33, 0.03);
+    margin-bottom: 1.75rem;
+  }
+
+  .conversation-bubble-wrapper {
+    max-width: 92%;
+  }
+
+  .rule-options-grid--compact {
+    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+    gap: 0.45rem;
+  }
+
+  .rule-options-grid--list {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .rule-option-btn {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .property-result-list {
+    grid-template-columns: 1fr;
+  }
+
+  .property-result-card {
+    padding: 1.15rem 0.9rem;
+  }
+
+  .tara-compact-project-card {
+    border-radius: 0.65rem;
+  }
+
+  .tara-compact-project-media {
+    width: 4.75rem;
+  }
+
+  .tara-compact-media-fallback {
+    min-height: 5rem;
+    padding: 0.35rem;
+  }
+
+  .tara-compact-media-monogram {
+    font-size: 1.25rem;
+  }
+
+  .tara-compact-media-tag {
+    font-size: 0.58rem;
+    max-width: 4rem;
+  }
+
+  .tara-compact-project-body {
+    padding: 0.65rem 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .tara-compact-project-name {
+    font-size: 0.9rem;
+  }
+
+  .tara-compact-status-badge {
+    font-size: 0.62rem;
+    padding: 0.12rem 0.35rem;
+  }
+
+  .tara-view-all-btn {
+    padding: 0.7rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .assistant-overlay-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .assistant-overlay-card {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 1rem 1rem 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+/* Small mobile devices (320px - 380px) */
+@media (max-width: 380px) {
+  .search-assistant-card {
+    padding: 0.95rem 0.7rem;
+  }
+
+  .tara-compact-project-media {
+    width: 4rem;
+  }
+
+  .tara-compact-project-name {
+    font-size: 0.85rem;
+  }
+
+  .tara-compact-project-body {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .tara-compact-spec-pill {
+    font-size: 0.72rem;
+    padding: 0.1rem 0.3rem;
+  }
+
+  .tara-compact-price-tag {
+    font-size: 0.75rem;
+  }
+
+  .conversation-bubble {
+    font-size: 0.85rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .rule-option-btn {
+    font-size: 0.82rem;
+  }
+}

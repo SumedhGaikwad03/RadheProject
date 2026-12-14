@@ -1,0 +1,81 @@
+/*
+ * PURPOSE:
+ * Owns Configuration administration visual styles.
+ *
+ * FLOW:
+ * ProjectConfigurationsPage / ConfigurationFormPage -> Configuration admin components -> Configuration admin selectors.
+ *
+ * RESPONSIBILITY:
+ * Isolate Configuration admin list, row grid, form, and import configuration preview styles.
+ */
+
+.admin-configuration-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-configuration-row {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #dbe2ef;
+}
+
+.admin-configuration-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.admin-configuration-row h2,
+.admin-configuration-row p {
+  margin: 0;
+}
+
+.admin-configuration-form {
+  max-width: 36rem;
+}
+
+.admin-configuration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.admin-import-configuration {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dbe2ef;
+}
+
+@media (max-width: 768px) {
+  .admin-configuration-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .admin-configuration-actions .admin-action,
+  .admin-configuration-actions .admin-action--secondary,
+  .admin-configuration-actions .admin-action-secondary {
+    width: 100%;
+    min-height: 2.75rem;
+    justify-content: center;
+  }
+
+  .admin-configuration-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    padding: 1rem 0;
+  }
+
+  .admin-configuration-row .admin-action {
+    width: 100%;
+    min-height: 2.75rem;
+    justify-content: center;
+  }
+}
