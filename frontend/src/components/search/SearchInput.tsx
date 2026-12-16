@@ -33,7 +33,7 @@ export function SearchInput({
         id="property-search-query"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="3 bhk under 2 crore in pimpri"
+        placeholder="3 bhk under 2 crore"
       />
       <button type="submit" disabled={isSearching}>
         {isSearching ? "Searching..." : "Search"}

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import http from "node:http";
-import test, { after, before, describe } from "node:test";
+import test, { after, before, beforeEach, describe } from "node:test";
 import jwt from "jsonwebtoken";
 import app from "../app.js";
+import { clearPublicCache } from "../lib/public-cache.js";
 import {
   CACHE_POLICY_CATALOG,
   CACHE_POLICY_SEARCH,
@@ -57,6 +58,10 @@ describe("Public & Admin API Cache-Control Integration Tests", () => {
       throw new Error("Failed to bind ephemeral test server address");
     }
     baseUrl = `http://127.0.0.1:${address.port}`;
+  });
+
+  beforeEach(() => {
+    clearPublicCache();
   });
 
   after(async () => {

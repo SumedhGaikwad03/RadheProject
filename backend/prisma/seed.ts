@@ -73,12 +73,12 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      contactPersonName: "Dipankar Jagtap",
-      phone: "+91 89996 43665",
-      email: "dipankarjagtap@virtual2reality.in",
-      address: "Office No. 202, 2nd Floor\nMspace Mall, Near Mahindra Antheia\nPimpri, Pune 411018",
+      contactPersonName: "Sample Representative",
+      phone: "+91 90000 00000",
+      email: "contact@example.com",
+      address: "123 Sample Street, Suite 100\nSample City, 000000",
       googleMapsUrl: null,
-      whatsappUrl: "https://api.whatsapp.com/send/?phone=918999643665&text&type=phone_number&app_absent=0",
+      whatsappUrl: "https://wa.me/919000000000",
     },
   });
 
@@ -91,12 +91,12 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      founderName: "Dipankar Jagtap",
+      founderName: "Sample Founder",
       founderTitle: "Founder of Radhe",
-      founderExperience: "20+ years of experience in the real estate industry",
-      founderBio: "Dipankar Jagtap has shaped the real estate landscape across Pune, delivering distinguished residential and commercial landmarks with exceptional architectural integrity.",
+      founderExperience: "Real Estate Advisory",
+      founderBio: "Sample biography highlighting property advisory experience and transparent, client-focused guidance.",
       founderImageMediaId: null,
-      companyDescription: "Radhe is a real-estate discovery platform showcasing prime residential developments and architectural landmarks.",
+      companyDescription: "Radhe is a real-estate discovery and advisory platform showcasing residential developments.",
     },
   });
 

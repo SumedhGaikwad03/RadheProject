@@ -16,6 +16,7 @@
 import type { AvailabilityStatus } from "../../generated/prisma/enums.js";
 import { projectRepository } from "../repositories/project.repository.js";
 import { configurationRepository } from "../repositories/configuration.repository.js";
+import { clearPublicCache } from "../lib/public-cache.js";
 
 export type ConfigurationInput = {
   name?: string;
@@ -121,6 +122,7 @@ export async function createConfiguration(
     priceFrom: toBigInt(input.priceFrom),
     availabilityStatus: input.availabilityStatus,
   });
+  clearPublicCache();
 
   return { data: toConfigurationResponse(configuration) };
 }
@@ -169,6 +171,7 @@ export async function updateConfiguration(
       input.priceFrom === undefined ? undefined : toBigInt(input.priceFrom),
     availabilityStatus: input.availabilityStatus,
   });
+  clearPublicCache();
 
   return { data: toConfigurationResponse(configuration) };
 }

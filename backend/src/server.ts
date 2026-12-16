@@ -10,7 +10,13 @@ const port = Number(process.env.PORT ?? 10000);
 
 const server = app.listen(port, () => {
   console.log(`Server running on port ${port}`);
+  // Warm up PostgreSQL connection pool immediately in the background
+  void prisma.$queryRaw`SELECT 1`.catch(() => undefined);
 });
+
+// Align HTTP keep-alive above typical reverse-proxy idle timeouts to avoid reconnect overhead
+server.keepAliveTimeout = 65_000;
+server.headersTimeout = 66_000;
 
 let isShuttingDown = false;
 

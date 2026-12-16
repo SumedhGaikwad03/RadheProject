@@ -76,16 +76,11 @@ app.use(
  * Cross-Origin Resource Sharing (CORS):
  * Restricts browser-initiated requests to authorized frontend origins.
  * - Checks environment-defined ALLOWED_ORIGINS / CORS_ORIGIN / FRONTEND_URL / CLIENT_URL.
- * - Always trusts official production custom domains (https://www.virtual2reality.in, https://virtual2reality.in).
- * - Always trusts the project Vercel domains (https://virtual-reality-iiew.vercel.app and preview deployment subdomains).
  * - In development: permits standard Vite local development origins (localhost / 127.0.0.1 on any port).
  * - Supports preflight caching (24h) and standard methods/headers used by public and admin API clients.
  */
 function getStaticAllowedOrigins(): Set<string> {
   const defaultOrigins = [
-    "https://www.virtual2reality.in",
-    "https://virtual2reality.in",
-    "https://virtual-reality-iiew.vercel.app",
     "http://localhost:5173",
     "http://localhost:4173",
     "http://localhost:3000",
@@ -103,7 +98,7 @@ function getStaticAllowedOrigins(): Set<string> {
   const parsedEnv = envOrigins
     ? envOrigins
         .split(",")
-        .map((origin) => origin.trim())
+        .map((origin) => origin.trim().replace(/\/+$/, ""))
         .filter(Boolean)
     : [];
 
@@ -111,21 +106,15 @@ function getStaticAllowedOrigins(): Set<string> {
 }
 
 function isOriginAllowed(origin: string): boolean {
+  const normalizedOrigin = origin.replace(/\/+$/, "");
   const staticOrigins = getStaticAllowedOrigins();
-  if (staticOrigins.has(origin)) {
+  if (staticOrigins.has(normalizedOrigin)) {
     return true;
   }
 
   const isDev = process.env.NODE_ENV !== "production";
-  const isLocalhost = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  const isLocalhost = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalizedOrigin);
   if (isDev && isLocalhost) {
-    return true;
-  }
-
-  // Allow project-specific Vercel preview & production deployments
-  const isVercelProjectDeployment =
-    /^https:\/\/virtual-reality-iiew(-[a-z0-9-]+)*\.vercel\.app$/i.test(origin);
-  if (isVercelProjectDeployment) {
     return true;
   }
 

@@ -11,32 +11,35 @@
  */
 
 import { searchCatalogRepository } from "../../repositories/search-catalog.repository.js";
+import { getOrSetPublicCache } from "../../lib/public-cache.js";
 
 export async function getSearchCatalog() {
-  const projects = await searchCatalogRepository.findCatalog();
+  return getOrSetPublicCache("search:catalog", async () => {
+    const projects = await searchCatalogRepository.findCatalog();
 
-  return {
-    data: projects.map((project) => ({
-      id: project.id,
-      name: project.name,
-      slug: project.slug,
+    return {
+      data: projects.map((project) => ({
+        id: project.id,
+        name: project.name,
+        slug: project.slug,
 
-      area: project.area,
+        area: project.area,
 
-      location: {
-        name: project.locationName,
-        slug: project.locationSlug,
-      },
+        location: {
+          name: project.locationName,
+          slug: project.locationSlug,
+        },
 
-      status: project.status,
+        status: project.status,
 
-      configurations: project.configurations.map((configuration) => ({
-        id: configuration.id,
-        bhk: configuration.bhk,
-        carpetArea: configuration.carpetArea,
-        priceFrom: configuration.priceFrom.toString(),
-        availabilityStatus: configuration.availabilityStatus,
+        configurations: project.configurations.map((configuration) => ({
+          id: configuration.id,
+          bhk: configuration.bhk,
+          carpetArea: configuration.carpetArea,
+          priceFrom: configuration.priceFrom.toString(),
+          availabilityStatus: configuration.availabilityStatus,
+        })),
       })),
-    })),
-  };
+    };
+  });
 }

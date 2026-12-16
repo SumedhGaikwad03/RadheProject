@@ -216,7 +216,7 @@ export function AdvisoryPopupModal({
                 A more personal way to find the right home.
               </h2>
               <p className="advisory-popup-subtitle">
-                Tell us what you're looking for, and our advisory team will guide you to the right next step across Pune's finest residences.
+                Tell us what you're looking for, and our advisory team will guide you to the right next step in your home search.
               </p>
             </div>
 
@@ -307,7 +307,7 @@ export function AdvisoryPopupModal({
                 ref={firstInputRef}
                 type="text"
                 className="advisory-form-input"
-                placeholder="e.g. Rahul Sharma"
+                placeholder="e.g. Sample Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -322,7 +322,7 @@ export function AdvisoryPopupModal({
                 id="advisory-popup-phone"
                 type="tel"
                 className="advisory-form-input"
-                placeholder="e.g. +91 98765 43210"
+                placeholder="e.g. +91 90000 00000"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
@@ -337,7 +337,7 @@ export function AdvisoryPopupModal({
                 id="advisory-popup-email"
                 type="email"
                 className="advisory-form-input"
-                placeholder="e.g. rahul@example.com"
+                placeholder="e.g. name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -351,7 +351,7 @@ export function AdvisoryPopupModal({
                 id="advisory-popup-message"
                 className="advisory-form-textarea"
                 rows={2}
-                placeholder="e.g. Looking for a 3 BHK in Baner or Koregaon Park..."
+                placeholder="e.g. Looking for a 3 BHK in Sample Locality..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />

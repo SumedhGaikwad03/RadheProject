@@ -61,12 +61,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     const handleUnauthorized = () => logout();
     window.addEventListener(
-      "virtual-reality.admin-unauthorized",
+      "radhe.admin-unauthorized",
       handleUnauthorized,
     );
     return () =>
       window.removeEventListener(
-        "virtual-reality.admin-unauthorized",
+        "radhe.admin-unauthorized",
         handleUnauthorized,
       );
   }, [logout]);

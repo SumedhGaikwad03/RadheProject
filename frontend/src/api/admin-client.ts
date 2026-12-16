@@ -44,7 +44,7 @@ export async function adminRequest<T>(
 
   if (response.status === 401) {
     clearAccessToken();
-    window.dispatchEvent(new Event("virtual-reality.admin-unauthorized"));
+    window.dispatchEvent(new Event("radhe.admin-unauthorized"));
     throw new AdminApiError("Admin authentication required", 401);
   }
 

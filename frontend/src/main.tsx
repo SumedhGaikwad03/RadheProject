@@ -5,7 +5,7 @@ import "./styles.css";
 import { registerServiceWorker } from "./pwa/registerServiceWorker";
 
 // Automatic recovery for Vite dynamic-import chunk version skew
-const CHUNK_RELOAD_KEY = "vr_chunk_reload_guard";
+const CHUNK_RELOAD_KEY = "radhe_chunk_reload_guard";
 
 window.addEventListener("vite:preloadError", (event) => {
   event.preventDefault();

@@ -13,6 +13,7 @@
 import { siteRepository } from "../repositories/site.repository.js";
 import { contactRepository } from "../repositories/contact.repository.js";
 import { firmProfileRepository } from "../repositories/firm-profile.repository.js";
+import { getOrSetPublicCache } from "../lib/public-cache.js";
 
 function siteConfiguration() {
   return {
@@ -43,79 +44,81 @@ function selectHeroImage(
 }
 
 export async function getSite() {
-  const [homeMedia, projects, areas, contact, profile] = await Promise.all([
-    siteRepository.findHomeMedia(),
-    siteRepository.findFeaturedProjects(),
-    siteRepository.findPublishedAreas(),
-    contactRepository.findContact(),
-    firmProfileRepository.findProfile(),
-  ]);
+  return getOrSetPublicCache("site:public", async () => {
+    const [homeMedia, projects, areas, contact, profile] = await Promise.all([
+      siteRepository.findHomeMedia(),
+      siteRepository.findFeaturedProjects(),
+      siteRepository.findPublishedAreas(),
+      contactRepository.findContact(),
+      firmProfileRepository.findProfile(),
+    ]);
 
-  return {
-    data: {
-      ...siteConfiguration(),
+    return {
+      data: {
+        ...siteConfiguration(),
 
-      contact: {
-        contactPersonName: contact.contactPersonName,
-        phone: contact.phone,
-        email: contact.email,
-        address: contact.address,
-        googleMapsUrl: contact.googleMapsUrl,
-        whatsappUrl: contact.whatsappUrl,
-      },
-
-      firmProfile: {
-        founderName: profile.founderName,
-        founderTitle: profile.founderTitle,
-        founderExperience: profile.founderExperience,
-        founderBio: profile.founderBio,
-        companyDescription: profile.companyDescription,
-        founderImageMediaId: profile.founderImageMediaId,
-        founderImage: profile.founderImageMedia
-          ? {
-              id: profile.founderImageMedia.id,
-              url: profile.founderImageMedia.url,
-              thumbnailUrl: profile.founderImageMedia.thumbnailUrl,
-              altText: profile.founderImageMedia.altText,
-              title: profile.founderImageMedia.title,
-            }
-          : null,
-      },
-
-      homeMedia: homeMedia.map((media) => ({
-        id: media.id,
-        context: media.context,
-        slot: media.slot,
-        type: media.type,
-        category: media.category,
-        title: media.title,
-        url: media.url,
-        thumbnailUrl: media.thumbnailUrl,
-        altText: media.altText,
-        sortOrder: media.sortOrder,
-        isPrimary: media.isPrimary,
-      })),
-
-      featuredProjects: projects.map((project) => ({
-        id: project.id,
-        name: project.name,
-        slug: project.slug,
-        location: {
-          name: project.locationName,
-          slug: project.locationSlug,
+        contact: {
+          contactPersonName: contact.contactPersonName,
+          phone: contact.phone,
+          email: contact.email,
+          address: contact.address,
+          googleMapsUrl: contact.googleMapsUrl,
+          whatsappUrl: contact.whatsappUrl,
         },
-        status: project.status,
-        area: project.area,
-        heroImage: selectHeroImage(project.media),
-      })),
 
-      areas: areas.map((area) => ({
-        id: area.id,
-        name: area.name,
-        slug: area.slug,
-        logoUrl: area.logoUrl,
-        bannerMedia: area.media[0] ?? null,
-      })),
-    },
-  };
+        firmProfile: {
+          founderName: profile.founderName,
+          founderTitle: profile.founderTitle,
+          founderExperience: profile.founderExperience,
+          founderBio: profile.founderBio,
+          companyDescription: profile.companyDescription,
+          founderImageMediaId: profile.founderImageMediaId,
+          founderImage: profile.founderImageMedia
+            ? {
+                id: profile.founderImageMedia.id,
+                url: profile.founderImageMedia.url,
+                thumbnailUrl: profile.founderImageMedia.thumbnailUrl,
+                altText: profile.founderImageMedia.altText,
+                title: profile.founderImageMedia.title,
+              }
+            : null,
+        },
+
+        homeMedia: homeMedia.map((media) => ({
+          id: media.id,
+          context: media.context,
+          slot: media.slot,
+          type: media.type,
+          category: media.category,
+          title: media.title,
+          url: media.url,
+          thumbnailUrl: media.thumbnailUrl,
+          altText: media.altText,
+          sortOrder: media.sortOrder,
+          isPrimary: media.isPrimary,
+        })),
+
+        featuredProjects: projects.map((project) => ({
+          id: project.id,
+          name: project.name,
+          slug: project.slug,
+          location: {
+            name: project.locationName,
+            slug: project.locationSlug,
+          },
+          status: project.status,
+          area: project.area,
+          heroImage: selectHeroImage(project.media),
+        })),
+
+        areas: areas.map((area) => ({
+          id: area.id,
+          name: area.name,
+          slug: area.slug,
+          logoUrl: area.logoUrl,
+          bannerMedia: area.media[0] ?? null,
+        })),
+      },
+    };
+  });
 }

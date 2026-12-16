@@ -113,7 +113,7 @@ export async function createAdminAccount(
   }
 
   if (response.status === 401) {
-    window.dispatchEvent(new Event("virtual-reality.admin-unauthorized"));
+    window.dispatchEvent(new Event("radhe.admin-unauthorized"));
     throw new AdminAuthApiError("Admin authentication required", 401);
   }
 

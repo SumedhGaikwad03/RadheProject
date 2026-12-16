@@ -249,7 +249,7 @@ export function createSeoRouter(
   );
 
   /**
-   * 5. GET /seo/city-hub - Pune City Hub SEO Document
+   * 5. GET /seo/city-hub - Developments Hub SEO Document
    */
   router.get("/seo/city-hub", async (_req: Request, res: Response, _next: NextFunction) => {
     try {

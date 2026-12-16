@@ -25,6 +25,7 @@ import {
   deleteUploadedAsset,
   uploadMediaBuffer,
 } from "../lib/cloudinary.js";
+import { clearPublicCache } from "../lib/public-cache.js";
 
 import { configurationRepository } from "../repositories/configuration.repository.js";
 import { areaRepository } from "../repositories/area.repository.js";
@@ -369,22 +370,22 @@ function getCloudinaryFolder(
   input: MediaUploadInput,
 ) {
   if (input.context === "HOME") {
-    return "virtual-reality/home";
+    return "radhe/home";
   }
 
   if (input.context === "AREA") {
-    return `virtual-reality/areas/${input.areaId}`;
+    return `radhe/areas/${input.areaId}`;
   }
 
   if (input.context === "PROJECT") {
-    return `virtual-reality/projects/${input.projectId}`;
+    return `radhe/projects/${input.projectId}`;
   }
 
   if (input.context === "CONFIGURATION") {
-    return `virtual-reality/configurations/${input.configurationId}`;
+    return `radhe/configurations/${input.configurationId}`;
   }
 
-  return "virtual-reality/home";
+  return "radhe/home";
 }
 
 export async function uploadMedia(
@@ -429,6 +430,7 @@ export async function uploadMedia(
 
         source: "MANUAL",
       });
+    clearPublicCache();
 
     return {
       data: toMediaResponse(media),
@@ -509,6 +511,7 @@ export async function createMediaFromUrl(input: CreateMediaFromUrlInput) {
     source: "MANUAL",
     sourceUrl: input.url.trim(),
   });
+  clearPublicCache();
 
   return {
     data: toMediaResponse(media),
@@ -661,6 +664,7 @@ export async function updateMedia(
       id,
       input,
     );
+  clearPublicCache();
 
   return {
     data: toMediaResponse(media),
@@ -696,6 +700,7 @@ export async function deleteMedia(id: string) {
   }
 
   const deleted = await mediaRepository.delete(id);
+  clearPublicCache();
 
   if (deleted.url) {
     const publicId = extractCloudinaryPublicId(deleted.url);

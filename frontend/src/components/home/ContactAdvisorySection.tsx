@@ -138,7 +138,7 @@ export function ContactAdvisorySection({ site }: ContactAdvisorySectionProps) {
             <span className="card-badge-eyebrow">PROPERTY ADVISORY</span>
             <h3 className="card-heading">Property Advisory</h3>
             <p className="card-description">
-              Request a personalized property consultation to explore suitable residential developments across Pune.
+              Request a personalized property consultation to explore suitable residential developments.
             </p>
           </div>
 
@@ -208,7 +208,7 @@ export function ContactAdvisorySection({ site }: ContactAdvisorySectionProps) {
                 rows={3}
                 value={form.message}
                 onChange={(e) => updateField("message", e.target.value)}
-                placeholder="Please share your preferred configurations, locations, or questions (e.g. 3 BHK in Baner, budget preferences)..."
+                placeholder="Please share your preferred configurations, locations, or questions (e.g. 3 BHK, Sample City, budget preferences)..."
                 className="form-textarea"
               />
             </label>

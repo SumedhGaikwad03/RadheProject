@@ -49,15 +49,15 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://virtual-reality-backend.onrender.com/api/:path*"
+      "destination": "https://your-backend.onrender.com/api/:path*"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "https://virtual-reality-backend.onrender.com/sitemap.xml"
+      "destination": "https://your-backend.onrender.com/sitemap.xml"
     },
     {
       "source": "/robots.txt",
-      "destination": "https://virtual-reality-backend.onrender.com/robots.txt"
+      "destination": "https://your-backend.onrender.com/robots.txt"
     },
     {
       "source": "/admin",
@@ -85,23 +85,23 @@
     },
     {
       "source": "/projects-in-pune",
-      "destination": "https://virtual-reality-backend.onrender.com/seo/city-hub"
+      "destination": "https://your-backend.onrender.com/seo/city-hub"
     },
     {
       "source": "/location/:locationSlug",
-      "destination": "https://virtual-reality-backend.onrender.com/seo/location/:locationSlug"
+      "destination": "https://your-backend.onrender.com/seo/location/:locationSlug"
     },
     {
       "source": "/:areaSlug/:locationSlug/:projectSlug",
-      "destination": "https://virtual-reality-backend.onrender.com/seo/project/:areaSlug/:locationSlug/:projectSlug"
+      "destination": "https://your-backend.onrender.com/seo/project/:areaSlug/:locationSlug/:projectSlug"
     },
     {
       "source": "/:areaSlug",
-      "destination": "https://virtual-reality-backend.onrender.com/seo/area/:areaSlug"
+      "destination": "https://your-backend.onrender.com/seo/area/:areaSlug"
     },
     {
       "source": "/",
-      "destination": "https://virtual-reality-backend.onrender.com/seo/home"
+      "destination": "https://your-backend.onrender.com/seo/home"
     },
     {
       "source": "/((?!assets/).*)",

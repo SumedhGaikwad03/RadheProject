@@ -21,18 +21,17 @@ type FirmOverviewProps = {
 export function FirmOverview({ site }: FirmOverviewProps) {
   const profile = site.firmProfile;
 
-  const founderName = profile?.founderName || "Dipankar Jagtap";
+  const founderName = profile?.founderName || "Sample Founder";
   const founderTitle = profile?.founderTitle || "Founder of Radhe";
   const founderExperience =
-    profile?.founderExperience ||
-    "20+ years of experience in the real estate industry";
+    profile?.founderExperience || "Real Estate Advisory";
   const founderBio =
     profile?.founderBio ||
-    "Dipankar Jagtap brings extensive real estate advisory experience across Pune, helping homebuyers navigate property selections with transparent, consultative guidance.";
+    "Sample biography highlighting property advisory experience and transparent, client-focused guidance.";
   const companyDescription =
     profile?.companyDescription ||
     site.description ||
-    "Radhe is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers.";
+    "Radhe is a real-estate discovery and advisory platform showcasing residential developments.";
 
   const founderImage = profile?.founderImage;
 
@@ -109,7 +108,7 @@ export function FirmOverview({ site }: FirmOverviewProps) {
               <span className="pillar-index">01</span>
               <div className="pillar-content">
                 <strong>Residential Developments</strong>
-                <span>Curated projects and configurations from established developers across Pune</span>
+                <span>Curated projects and configurations across featured residential areas</span>
               </div>
             </div>
 
@@ -125,7 +124,7 @@ export function FirmOverview({ site }: FirmOverviewProps) {
               <span className="pillar-index">03</span>
               <div className="pillar-content">
                 <strong>Guided Search</strong>
-                <span>Clear requirement matching assisted by Tara, our property search advisor</span>
+                <span>Clear requirement matching assisted by our property discovery guide</span>
               </div>
             </div>
           </div>

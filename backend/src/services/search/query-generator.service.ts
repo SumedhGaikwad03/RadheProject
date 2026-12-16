@@ -29,10 +29,7 @@ export type PropertySearchQuery = {
 };
 
 // Aliases mapping colloquial location variations to canonical database slugs
-const locationAliases: Record<string, string> = {
-  pimpri: "pimpri",
-  "pimpri pune": "pimpri",
-};
+const locationAliases: Record<string, string> = {};
 
 function toSlug(value: string) {
   return value

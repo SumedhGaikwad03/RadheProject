@@ -23,11 +23,13 @@ import { areaRepository } from "../../repositories/area.repository.js";
 import { getSite } from "../site.service.js";
 import { formatPublicProject } from "../project.service.js";
 
-const CANONICAL_ORIGIN = "https://www.virtual2reality.in";
+const CANONICAL_ORIGIN = (process.env.FRONTEND_URL || "https://example.com")
+  .trim()
+  .replace(/\/+$/, "");
 const DEFAULT_SITE_NAME = "Radhe";
-const DEFAULT_TAGLINE = "Residential Property & Real Estate in Pune";
+const DEFAULT_TAGLINE = "Residential Property & Real Estate";
 const DEFAULT_DESCRIPTION =
-  "Discover residential developments in Pune, explore projects, configurations and locations, and get guidance through your property search.";
+  "Discover residential developments, explore projects, configurations and locations, and get guidance through your property search.";
 const DEFAULT_OG_IMAGE = `${CANONICAL_ORIGIN}/icons/icon-512x512.png`;
 
 import fs from "node:fs";
@@ -159,7 +161,7 @@ export function scanFilesystemAssets(): ProductionAssets | null {
  * inspect the currently deployed entry HTML and extract live bundle hashes.
  */
 export async function fetchUpstreamAssets(): Promise<ProductionAssets | null> {
-  const origin = (process.env.FRONTEND_URL || CANONICAL_ORIGIN || "https://www.virtual2reality.in")
+  const origin = (process.env.FRONTEND_URL || CANONICAL_ORIGIN)
     .trim()
     .replace(/\/+$/, "");
   const targetUrl = `${origin}/index.html`;
@@ -171,7 +173,7 @@ export async function fetchUpstreamAssets(): Promise<ProductionAssets | null> {
     const res = await fetch(targetUrl, {
       signal: controller.signal,
       headers: {
-        "User-Agent": "VR-SEO-Asset-Discovery/1.0",
+        "User-Agent": "Radhe-SEO-Asset-Discovery/1.0",
         Accept: "text/html",
       },
     });
@@ -926,8 +928,8 @@ export async function generateLocationHtml(
   const sortedBhks = Array.from(bhkSet).sort((a, b) => a - b);
   const bhkSummary = sortedBhks.length > 0 ? `${sortedBhks.join(", ")} BHK` : "";
 
-  const title = `Residential Projects in ${locationName}, Pune | ${DEFAULT_SITE_NAME}`;
-  const description = `Explore ${projectCount} residential ${projectCount === 1 ? "project" : "projects"} in ${locationName}, Pune across ${areaCount} ${areaCount === 1 ? "area" : "areas"}${bhkSummary ? ` offering ${bhkSummary} options` : ""}${minPricePaise ? ` starting from ${formatPriceFromPaise(minPricePaise)}` : ""}. View floor plans, pricing, and project details on Radhe.`;
+  const title = `Residential Projects in ${locationName} | ${DEFAULT_SITE_NAME}`;
+  const description = `Explore ${projectCount} residential ${projectCount === 1 ? "project" : "projects"} in ${locationName} across ${areaCount} ${areaCount === 1 ? "area" : "areas"}${bhkSummary ? ` offering ${bhkSummary} options` : ""}${minPricePaise ? ` starting from ${formatPriceFromPaise(minPricePaise)}` : ""}. View floor plans, pricing, and project details on Radhe.`;
 
   // Select hero image from first project
   const firstProj = projects[0];
@@ -944,14 +946,14 @@ export async function generateLocationHtml(
       {
         "@type": "Place",
         "@id": `${canonicalUrl}#place`,
-        name: `${locationName}, Pune`,
-        description: `Residential neighborhood in Pune featuring luxury real estate developments.`,
+        name: locationName,
+        description: `Residential neighborhood featuring residential real estate developments.`,
         url: canonicalUrl,
       },
       {
         "@type": "ItemList",
         "@id": `${canonicalUrl}#itemlist`,
-        name: `Residential Projects in ${locationName}, Pune`,
+        name: `Residential Projects in ${locationName}`,
         numberOfItems: projectCount,
         itemListElement: projects.map((proj, idx) => ({
           "@type": "ListItem",
@@ -972,7 +974,7 @@ export async function generateLocationHtml(
           {
             "@type": "ListItem",
             position: 2,
-            name: "Projects in Pune",
+            name: "All Developments",
             item: `${CANONICAL_ORIGIN}/projects-in-pune`,
           },
           {
@@ -1044,12 +1046,12 @@ export async function generateLocationHtml(
     <main class="location-page-main" style="max-width: 1200px; margin: 0 auto; padding: 24px;">
       <nav aria-label="Breadcrumb" style="font-size: 14px; margin-bottom: 16px;">
         <a href="/">Home</a> &gt;
-        <a href="/projects-in-pune">Projects in Pune</a> &gt;
+        <a href="/projects-in-pune">All Developments</a> &gt;
         <span>${escapeHtml(locationName)}</span>
       </nav>
 
       <header style="margin-bottom: 32px;">
-        <h1 style="font-size: 32px; font-weight: bold; margin-bottom: 8px;">Residential Projects in ${escapeHtml(locationName)}, Pune</h1>
+        <h1 style="font-size: 32px; font-weight: bold; margin-bottom: 8px;">Residential Projects in ${escapeHtml(locationName)}</h1>
         <p style="font-size: 18px; color: #4b5563;">
           Explore ${projectCount} residential ${projectCount === 1 ? "development" : "developments"} in ${escapeHtml(locationName)} across ${areaCount} curated ${areaCount === 1 ? "area" : "areas"}.
           ${minPricePaise ? `Pricing starts from ${escapeHtml(formatPriceFromPaise(minPricePaise))}.` : ""}
@@ -1069,7 +1071,7 @@ export async function generateLocationHtml(
       </section>
 
       <section style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
-        <p><a href="/search" style="font-weight: 600; color: #1d4ed8;">Search all properties in Pune &amp; talk to Tara &rarr;</a></p>
+        <p><a href="/search" style="font-weight: 600; color: #1d4ed8;">Search all residential properties &rarr;</a></p>
       </section>
     </main>
   `.trim();
@@ -1086,7 +1088,7 @@ export async function generateLocationHtml(
 }
 
 /**
- * 5. Generates SEO-optimized HTML for the Pune City Hub page (/projects-in-pune).
+ * 5. Generates SEO-optimized HTML for the Developments Hub page (/projects-in-pune).
  */
 export async function generateCityHubHtml(): Promise<string> {
   const projects = await prisma.project.findMany({
@@ -1147,8 +1149,8 @@ export async function generateCityHubHtml(): Promise<string> {
   const areas = Array.from(areaMap.values()).sort((a, b) => a.name.localeCompare(b.name));
   const localityNames = localities.map((l) => l.name).join(", ");
 
-  const title = `Residential Projects in Pune — Luxury Apartments & Developments | ${DEFAULT_SITE_NAME}`;
-  const description = `Explore ${projectCount} premier residential projects across ${localities.length} key localities in Pune (${localityNames}) across ${areas.length} curated areas. Discover floor plans, pricing, and verified property insights on Radhe.`;
+  const title = `Residential Projects & Developments | ${DEFAULT_SITE_NAME}`;
+  const description = `Explore ${projectCount} residential projects across ${localities.length} key localities (${localityNames}) across ${areas.length} curated areas. Discover floor plans, pricing, and project insights on Radhe.`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -1156,14 +1158,14 @@ export async function generateCityHubHtml(): Promise<string> {
       {
         "@type": "Place",
         "@id": `${canonicalUrl}#city`,
-        name: "Pune, Maharashtra, India",
-        description: "Premier real estate market with luxury residential developments.",
+        name: "Featured Residential Locations",
+        description: "Residential real estate developments across featured locations.",
         url: canonicalUrl,
       },
       {
         "@type": "ItemList",
         "@id": `${canonicalUrl}#itemlist`,
-        name: "Residential Projects in Pune",
+        name: "Residential Developments",
         numberOfItems: projectCount,
         itemListElement: projects.map((p, idx) => ({
           "@type": "ListItem",
@@ -1184,7 +1186,7 @@ export async function generateCityHubHtml(): Promise<string> {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Projects in Pune",
+            name: "All Developments",
             item: canonicalUrl,
           },
         ],
@@ -1245,13 +1247,13 @@ export async function generateCityHubHtml(): Promise<string> {
     <main class="city-hub-main" style="max-width: 1200px; margin: 0 auto; padding: 24px;">
       <nav aria-label="Breadcrumb" style="font-size: 14px; margin-bottom: 16px;">
         <a href="/">Home</a> &gt;
-        <span>Projects in Pune</span>
+        <span>All Developments</span>
       </nav>
 
       <header style="margin-bottom: 32px;">
-        <h1 style="font-size: 36px; font-weight: bold; margin-bottom: 12px;">Residential Projects in Pune</h1>
+        <h1 style="font-size: 36px; font-weight: bold; margin-bottom: 12px;">Residential Developments</h1>
         <p style="font-size: 18px; color: #374151;">
-          Explore ${projectCount} premier residential developments across ${localities.length} key micro-markets in Pune.
+          Explore ${projectCount} residential developments across ${localities.length} key localities.
         </p>
       </header>
 
@@ -1264,7 +1266,7 @@ export async function generateCityHubHtml(): Promise<string> {
         </section>
 
         <section class="city-seo-areas" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; background-color: #fafafa;">
-          <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 12px;">Curated Areas in Pune</h2>
+          <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 12px;">Curated Areas</h2>
           <ul style="list-style: none; padding: 0; margin: 0;">
             ${areasListHtml}
           </ul>
@@ -1272,7 +1274,7 @@ export async function generateCityHubHtml(): Promise<string> {
       </div>
 
       <section class="city-seo-projects">
-        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 16px;">All Developments in Pune</h2>
+        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 16px;">All Developments</h2>
         ${projectsListHtml}
       </section>
 
@@ -1370,7 +1372,7 @@ export async function generateSitemapXml(): Promise<string> {
     },
   ];
 
-  // 1. Pune City Hub (if published projects exist)
+  // 1. Developments Hub (if published projects exist)
   if (projects.length > 0) {
     const latestProjectUpdate = projects.reduce((latest, p) => {
       return p.updatedAt > latest ? p.updatedAt : latest;

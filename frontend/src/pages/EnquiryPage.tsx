@@ -352,7 +352,7 @@ export function EnquiryPage() {
                             id="enquiry-location"
                             type="text"
                             className="enquiry-input"
-                            placeholder="e.g. Kharadi, Baner"
+                            placeholder="e.g. Sample Locality"
                             value={locationPref}
                             onChange={(e) => setLocationPref(e.target.value)}
                           />

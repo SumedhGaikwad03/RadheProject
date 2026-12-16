@@ -53,7 +53,7 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
             Featured Residential Developments
           </h2>
           <p className="section-subtitle">
-            Explore selected residential developments across Pune and discover the projects, locations, and configurations available.
+            Explore selected residential developments and discover the projects, locations, and configurations available.
           </p>
         </div>
         <div className="featured-carousel-controls" aria-label="Carousel navigation">

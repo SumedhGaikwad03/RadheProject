@@ -12,13 +12,14 @@
  */
 
 import { prisma } from "../lib/prisma.js";
+import { clearPublicCache } from "../lib/public-cache.js";
 
 export const DEFAULT_FIRM_PROFILE = {
-  founderName: "Dipankar Jagtap",
+  founderName: "Sample Founder",
   founderTitle: "Founder of Radhe",
-  founderExperience: "20+ years of experience in the real estate industry",
+  founderExperience: "Real Estate Advisory",
   founderBio:
-    "Dipankar Jagtap brings extensive real estate advisory experience across Pune, helping homebuyers navigate property selections with transparent, consultative guidance.",
+    "Sample biography highlighting property advisory experience and transparent, client-focused guidance.",
   founderImageMediaId: null as string | null,
   founderImageMedia: null as {
     id: string;
@@ -28,7 +29,7 @@ export const DEFAULT_FIRM_PROFILE = {
     title: string | null;
   } | null,
   companyDescription:
-    "Radhe is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers.",
+    "Radhe is a real-estate discovery and advisory platform showcasing residential developments.",
 };
 
 export type UpdateFirmProfileInput = {
@@ -105,7 +106,7 @@ export class FirmProfileRepository {
       }
     }
 
-    return prisma.firmProfile.upsert({
+    const updated = await prisma.firmProfile.upsert({
       where: { id: "default" },
       update: updatePayload,
       create: {
@@ -129,6 +130,8 @@ export class FirmProfileRepository {
         },
       },
     });
+    clearPublicCache("site:");
+    return updated;
   }
 }
 

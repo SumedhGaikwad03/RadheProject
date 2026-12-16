@@ -110,7 +110,7 @@ export function EditAdminModal({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Dipankar Jagtap"
+              placeholder="e.g. Sample Name"
               disabled={isSubmitting}
               maxLength={255}
             />

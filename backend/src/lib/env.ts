@@ -53,7 +53,7 @@ export function validateEnvironment(): void {
       errors.push("VAPID_PRIVATE_KEY is required when Web Push is configured.");
     }
     if (!vapidSubject || vapidSubject.trim() === "") {
-      errors.push("VAPID_SUBJECT is required when Web Push is configured (e.g. mailto:admin@virtual2reality.in).");
+      errors.push("VAPID_SUBJECT is required when Web Push is configured (e.g. mailto:admin@example.com).");
     }
   }
 

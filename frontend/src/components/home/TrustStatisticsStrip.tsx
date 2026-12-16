@@ -40,7 +40,7 @@ export function TrustStatisticsStrip({
           <span className="trust-stat-number">{projDisplay}</span>
           <div className="trust-stat-meta">
             <strong className="trust-stat-label">Residential Developments</strong>
-            <span className="trust-stat-desc">Selected projects & configurations across Pune</span>
+            <span className="trust-stat-desc">Selected projects &amp; configurations across key areas</span>
           </div>
         </div>
 

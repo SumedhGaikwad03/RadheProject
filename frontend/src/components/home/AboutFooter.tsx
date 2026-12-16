@@ -63,7 +63,7 @@ export function AboutFooter({ site }: AboutFooterProps) {
           <p className="footer-about-description">
             {site.firmProfile?.companyDescription ||
               site.description ||
-              "Radhe is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers."}
+              "Radhe is a real-estate discovery and advisory platform showcasing residential developments."}
           </p>
         </div>
 
@@ -75,10 +75,10 @@ export function AboutFooter({ site }: AboutFooterProps) {
               <Link to="/">Home</Link>
             </li>
             <li>
-              <Link to="/projects-in-pune">Pune Developments</Link>
+              <Link to="/projects-in-pune">All Developments</Link>
             </li>
             <li>
-              <Link to="/search">Discover with Tara</Link>
+              <Link to="/search">Search Properties</Link>
             </li>
             <li>
               <Link to="/privacy-policy">Privacy Policy</Link>

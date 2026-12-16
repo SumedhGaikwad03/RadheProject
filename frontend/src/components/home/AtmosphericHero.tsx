@@ -30,7 +30,9 @@ export function AtmosphericHero({
   const heroItems = heroMedia.filter((item) => item.category === "HERO");
   const primaryHero = heroItems.find((item) => item.isPrimary) || heroItems[0];
 
-  const desktopImageUrl = primaryHero?.url ? getOptimizedImageUrl(primaryHero.url) : null;
+  const desktopImageUrl = primaryHero?.url
+    ? getOptimizedImageUrl(primaryHero.url, { width: 1920 })
+    : null;
   // If a slot or dedicated mobile asset is configured, use it; otherwise fallback to primary URL with responsive width
   const mobileHero = heroItems.find((item) => item.slot === "mobile") || primaryHero;
   const mobileImageUrl = mobileHero?.url

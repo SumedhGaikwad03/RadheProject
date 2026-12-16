@@ -294,12 +294,12 @@ model PasswordResetToken {
 
 model FirmContact {
   id                String   @id @default("default")
-  contactPersonName String   @default("Dipankar Jagtap")
-  phone             String   @default("+91 89996 43665")
-  email             String   @default("dipankarjagtap@virtual2reality.in")
-  address           String   @default("Office No. 202, 2nd Floor\nMspace Mall, Near Mahindra Antheia\nPimpri, Pune 411018")
+  contactPersonName String   @default("Sample Representative")
+  phone             String   @default("+91 90000 00000")
+  email             String   @default("contact@example.com")
+  address           String   @default("123 Sample Street, Suite 100\nSample City, 000000")
   googleMapsUrl     String?
-  whatsappUrl       String   @default("https://api.whatsapp.com/send/?phone=918999643665&text&type=phone_number&app_absent=0")
+  whatsappUrl       String   @default("https://wa.me/919000000000")
 
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
@@ -307,13 +307,13 @@ model FirmContact {
 
 model FirmProfile {
   id                  String   @id @default("default")
-  founderName         String   @default("Dipankar Jagtap")
-  founderTitle        String   @default("Founder of Virtual Reality")
-  founderExperience   String   @default("20+ years of experience in the real estate industry")
+  founderName         String   @default("Sample Founder")
+  founderTitle        String   @default("Founder of Radhe")
+  founderExperience   String   @default("Real Estate Advisory")
   founderBio          String?
   founderImageMediaId String?
   founderImageMedia   Media?   @relation(fields: [founderImageMediaId], references: [id], onDelete: SetNull)
-  companyDescription  String?  @default("Virtual Reality is a real-estate discovery platform showcasing prime residential developments and architectural landmarks.")
+  companyDescription  String?  @default("Radhe is a real-estate discovery and advisory platform showcasing residential developments.")
 
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt

@@ -1,7 +1,7 @@
 import type { AdminUser } from "./types";
 
-const AUTH_TOKEN_KEY = "virtual-reality.admin.access-token";
-const AUTH_ADMIN_KEY = "virtual-reality.admin.user";
+const AUTH_TOKEN_KEY = "radhe.admin.access-token";
+const AUTH_ADMIN_KEY = "radhe.admin.user";
 
 export function getAccessToken() {
   const accessToken = window.localStorage.getItem(AUTH_TOKEN_KEY);

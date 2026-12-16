@@ -12,6 +12,7 @@
 
 import { projectRepository } from "../repositories/project.repository.js";
 import { areaRepository } from "../repositories/area.repository.js";
+import { clearPublicCache, getOrSetPublicCache } from "../lib/public-cache.js";
 import type {
   ProjectStatus,
   PublishStatus,
@@ -135,6 +136,7 @@ export async function createProject(input: CreateProjectInput) {
 
   try {
     const project = await projectRepository.create(input);
+    clearPublicCache();
     return { data: toAdminProject(project) };
   } catch (error) {
     if (isUniqueConstraintError(error)) {
@@ -196,6 +198,7 @@ export async function updateProject(
 
   try {
     const project = await projectRepository.update(id, input);
+    clearPublicCache();
 
     return {
       data: toAdminProject(project),
@@ -329,19 +332,24 @@ export async function getPublicProject(
   locationSlug: string,
   projectSlug: string,
 ) {
-  const project = await projectRepository.findPublicProject(
-    areaSlug,
-    locationSlug,
-    projectSlug,
+  return getOrSetPublicCache(
+    `project:public:${areaSlug}:${locationSlug}:${projectSlug}`,
+    async () => {
+      const project = await projectRepository.findPublicProject(
+        areaSlug,
+        locationSlug,
+        projectSlug,
+      );
+
+      if (!project) {
+        throw new ProjectNotFoundError();
+      }
+
+      return {
+        data: formatPublicProject(project),
+      };
+    },
   );
-
-  if (!project) {
-    throw new ProjectNotFoundError();
-  }
-
-  return {
-    data: formatPublicProject(project),
-  };
 }
 
 export type CreateAmenityInput = {
@@ -389,12 +397,14 @@ export async function createProjectHighlight(
     throw new AdminProjectError("INVALID_HIGHLIGHT_REQUEST", 400, "A project may have at most 12 highlights");
   }
 
+  const created = await projectRepository.createHighlight({
+    projectId,
+    text,
+    sortOrder: input.sortOrder ?? existingHighlights.length,
+  });
+  clearPublicCache();
   return {
-    data: await projectRepository.createHighlight({
-      projectId,
-      text,
-      sortOrder: input.sortOrder ?? existingHighlights.length,
-    }),
+    data: created,
   };
 }
 
@@ -418,7 +428,9 @@ export async function updateProjectHighlight(
   }
   if (input.sortOrder !== undefined) data.sortOrder = input.sortOrder;
 
-  return { data: await projectRepository.updateHighlight(highlightId, data) };
+  const updated = await projectRepository.updateHighlight(highlightId, data);
+  clearPublicCache();
+  return { data: updated };
 }
 
 export async function deleteProjectHighlight(projectId: string, highlightId: string) {
@@ -427,6 +439,7 @@ export async function deleteProjectHighlight(projectId: string, highlightId: str
     throw new AdminProjectError("HIGHLIGHT_NOT_FOUND", 404, "Highlight not found for this project");
   }
   await projectRepository.deleteHighlight(highlightId);
+  clearPublicCache();
   return { success: true };
 }
 
@@ -454,6 +467,7 @@ export async function createProjectAmenity(
     name,
     sortOrder: input.sortOrder ?? existingAmenities.length,
   });
+  clearPublicCache();
 
   return { data: amenity };
 }
@@ -493,6 +507,7 @@ export async function updateProjectAmenity(
   }
 
   const updated = await projectRepository.updateAmenity(amenityId, dataToUpdate);
+  clearPublicCache();
   return { data: updated };
 }
 
@@ -506,5 +521,6 @@ export async function deleteProjectAmenity(
   }
 
   await projectRepository.deleteAmenity(amenityId);
+  clearPublicCache();
   return { success: true };
 }

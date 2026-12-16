@@ -23,7 +23,7 @@ import { AdvisoryProvider, useAdvisory } from "../../context/AdvisoryContext";
 import { useSite } from "../home/hooks/useSite";
 import "../../styles/advisory-modal.css";
 
-const ADVISORY_SESSION_KEY = "vr_advisory_popup_shown";
+const ADVISORY_SESSION_KEY = "radhe_advisory_popup_shown";
 
 function PublicShellInner() {
   const { isAdvisoryOpen, openAdvisory, closeAdvisory } = useAdvisory();

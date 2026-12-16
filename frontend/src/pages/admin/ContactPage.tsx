@@ -147,7 +147,7 @@ export function ContactPage() {
                       contactPersonName: e.target.value,
                     }))
                   }
-                  placeholder="e.g. Dipankar Jagtap"
+                  placeholder="e.g. Sample Representative"
                 />
               </label>
 
@@ -163,7 +163,7 @@ export function ContactPage() {
                       phone: e.target.value,
                     }))
                   }
-                  placeholder="e.g. +91 89996 43665"
+                  placeholder="e.g. +91 90000 00000"
                 />
               </label>
 
@@ -179,7 +179,7 @@ export function ContactPage() {
                       email: e.target.value,
                     }))
                   }
-                  placeholder="e.g. dipankarjagtap@virtual2reality.in"
+                  placeholder="e.g. contact@example.com"
                 />
               </label>
 
@@ -195,7 +195,7 @@ export function ContactPage() {
                       address: e.target.value,
                     }))
                   }
-                  placeholder="Office No. 202, 2nd Floor&#10;Mspace Mall, Near Mahindra Antheia&#10;Pimpri, Pune 411018"
+                  placeholder="123 Sample Street, Suite 100&#10;Sample City, 000000"
                 />
               </label>
 
@@ -211,7 +211,7 @@ export function ContactPage() {
                       whatsappUrl: e.target.value,
                     }))
                   }
-                  placeholder="https://api.whatsapp.com/send/?phone=918999643665..."
+                  placeholder="https://wa.me/919000000000"
                 />
               </label>
 
@@ -255,7 +255,7 @@ export function ContactPage() {
             <div className="admin-contact-preview-box">
               <div className="admin-contact-preview-identity">
                 <span className="admin-preview-person">
-                  {formData.contactPersonName || "Dipankar Jagtap"}
+                  {formData.contactPersonName || "Sample Representative"}
                 </span>
                 <span className="admin-preview-role">Radhe Firm Representative</span>
               </div>
@@ -267,7 +267,7 @@ export function ContactPage() {
                     href={`tel:${formData.phone.replace(/\s+/g, "")}`}
                     className="admin-preview-link"
                   >
-                    {formData.phone || "+91 89996 43665"}
+                    {formData.phone || "+91 90000 00000"}
                   </a>
                 </div>
 
@@ -277,14 +277,14 @@ export function ContactPage() {
                     href={`mailto:${formData.email}`}
                     className="admin-preview-link"
                   >
-                    {formData.email || "dipankarjagtap@virtual2reality.in"}
+                    {formData.email || "contact@example.com"}
                   </a>
                 </div>
 
                 <div className="admin-preview-item">
                   <span className="admin-preview-label">Address:</span>
                   <p className="admin-preview-address">
-                    {formData.address || "Office No. 202, 2nd Floor, Mspace Mall..."}
+                    {formData.address || "123 Sample Street, Suite 100, Sample City, 000000"}
                   </p>
                 </div>
               </div>

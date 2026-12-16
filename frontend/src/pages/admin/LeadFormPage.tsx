@@ -227,7 +227,7 @@ export function LeadFormPage() {
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="e.g. Rahul Sharma"
+            placeholder="e.g. Sample Name"
           />
         </label>
 
@@ -238,7 +238,7 @@ export function LeadFormPage() {
             required
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder="e.g. +91 98765 43210"
+            placeholder="e.g. +91 90000 00000"
           />
         </label>
 
@@ -248,7 +248,7 @@ export function LeadFormPage() {
             type="email"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            placeholder="e.g. rahul@example.com"
+            placeholder="e.g. name@example.com"
           />
         </label>
 

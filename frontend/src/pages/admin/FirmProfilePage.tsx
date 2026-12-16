@@ -151,7 +151,7 @@ export function FirmProfilePage() {
                       founderName: e.target.value,
                     }))
                   }
-                  placeholder="e.g. Dipankar Jagtap"
+                  placeholder="e.g. Sample Founder"
                 />
               </label>
 
@@ -183,7 +183,7 @@ export function FirmProfilePage() {
                       founderExperience: e.target.value,
                     }))
                   }
-                  placeholder="e.g. 20+ years of experience in the real estate industry"
+                  placeholder="e.g. Real Estate Advisory"
                 />
               </label>
 
@@ -313,7 +313,7 @@ export function FirmProfilePage() {
                   />
                 ) : (
                   <div className="admin-profile-preview-monogram" aria-label="Founder initials">
-                    {(formData.founderName || "D")
+                    {(formData.founderName || "S")
                       .split(" ")
                       .map((n) => n[0])
                       .join("")
@@ -324,11 +324,11 @@ export function FirmProfilePage() {
 
               <div className="admin-profile-preview-content">
                 <span className="admin-profile-preview-exp-badge">
-                  {formData.founderExperience || "20+ years of experience in the real estate industry"}
+                  {formData.founderExperience || "Real Estate Advisory"}
                 </span>
 
                 <h3 className="admin-profile-preview-name">
-                  {formData.founderName || "Dipankar Jagtap"}
+                  {formData.founderName || "Sample Founder"}
                 </h3>
 
                 <p className="admin-profile-preview-title">

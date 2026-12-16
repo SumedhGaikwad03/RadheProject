@@ -1,4 +1,4 @@
-const STATIC_CACHE = "virtual-reality-admin-shell-v7";
+const STATIC_CACHE = "radhe-admin-shell-v1";
 
 
 const PRECACHE_ASSETS = [
@@ -118,7 +118,11 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key.startsWith("virtual-reality-") && key !== STATIC_CACHE)
+          .filter(
+            (key) =>
+              (key.startsWith("radhe-") || key.startsWith("virtual-reality-")) &&
+              key !== STATIC_CACHE,
+          )
           .map((key) => caches.delete(key)),
       ),
     ),

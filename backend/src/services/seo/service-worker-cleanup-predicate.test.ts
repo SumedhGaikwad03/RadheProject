@@ -31,14 +31,14 @@ function isLegacyRootWorkerRegistration(
 }
 
 test("isLegacyRootWorkerRegistration accurately targets only root-scoped /sw.js on current origin", () => {
-  const origin = "https://www.virtual2reality.in";
+  const origin = "https://example.com";
 
   // 1. Targets legacy root-scoped registration on same origin
   assert.equal(
     isLegacyRootWorkerRegistration(
       {
-        scope: "https://www.virtual2reality.in/",
-        active: { scriptURL: "https://www.virtual2reality.in/sw.js" },
+        scope: "https://example.com/",
+        active: { scriptURL: "https://example.com/sw.js" },
       },
       origin,
     ),
@@ -49,8 +49,8 @@ test("isLegacyRootWorkerRegistration accurately targets only root-scoped /sw.js 
   assert.equal(
     isLegacyRootWorkerRegistration(
       {
-        scope: "https://www.virtual2reality.in/admin",
-        active: { scriptURL: "https://www.virtual2reality.in/sw.js" },
+        scope: "https://example.com/admin",
+        active: { scriptURL: "https://example.com/sw.js" },
       },
       origin,
     ),
@@ -60,8 +60,8 @@ test("isLegacyRootWorkerRegistration accurately targets only root-scoped /sw.js 
   assert.equal(
     isLegacyRootWorkerRegistration(
       {
-        scope: "https://www.virtual2reality.in/admin/",
-        active: { scriptURL: "https://www.virtual2reality.in/sw.js" },
+        scope: "https://example.com/admin/",
+        active: { scriptURL: "https://example.com/sw.js" },
       },
       origin,
     ),
@@ -84,8 +84,8 @@ test("isLegacyRootWorkerRegistration accurately targets only root-scoped /sw.js 
   assert.equal(
     isLegacyRootWorkerRegistration(
       {
-        scope: "https://www.virtual2reality.in/",
-        active: { scriptURL: "https://www.virtual2reality.in/firebase-messaging-sw.js" },
+        scope: "https://example.com/",
+        active: { scriptURL: "https://example.com/firebase-messaging-sw.js" },
       },
       origin,
     ),
@@ -96,7 +96,7 @@ test("isLegacyRootWorkerRegistration accurately targets only root-scoped /sw.js 
   assert.equal(
     isLegacyRootWorkerRegistration(
       {
-        scope: "https://www.virtual2reality.in/",
+        scope: "https://example.com/",
         active: null,
         installing: null,
         waiting: null,

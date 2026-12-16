@@ -11,6 +11,7 @@
  */
 
 import { areaRepository } from "../repositories/area.repository.js";
+import { clearPublicCache, getOrSetPublicCache } from "../lib/public-cache.js";
 import type { PublishStatus } from "../../generated/prisma/enums.js";
 
 type AreaRecord = {
@@ -73,6 +74,7 @@ function toAdminArea(area: AreaRecord) {
 export async function createArea(input: CreateAreaInput) {
   try {
     const area = await areaRepository.create(input);
+    clearPublicCache();
     return { data: toAdminArea(area) };
   } catch (error) {
     if (isUniqueConstraintError(error)) {
@@ -121,6 +123,7 @@ export async function updateArea(
 
   try {
     const area = await areaRepository.update(id, input);
+    clearPublicCache();
     return { data: toAdminArea(area) };
   } catch (error) {
     if (isUniqueConstraintError(error)) {
@@ -226,52 +229,54 @@ export class AreaNotFoundError extends Error {
 }
 
 export async function getPublicArea(areaSlug: string) {
-  const area = await areaRepository.findPublicArea(areaSlug);
+  return getOrSetPublicCache(`area:public:${areaSlug}`, async () => {
+    const area = await areaRepository.findPublicArea(areaSlug);
 
-  if (!area) {
-    throw new AreaNotFoundError();
-  }
+    if (!area) {
+      throw new AreaNotFoundError();
+    }
 
-  const areaMedia = area.media.map(toPublicMedia);
-  const bannerMedia = selectBannerMedia(area.media);
-  const heroMedia = selectHeroMedia(area.media);
+    const areaMedia = area.media.map(toPublicMedia);
+    const bannerMedia = selectBannerMedia(area.media);
+    const heroMedia = selectHeroMedia(area.media);
 
-  return {
-    data: {
-      id: area.id,
-      name: area.name,
-      slug: area.slug,
-      description: area.description,
-      logoUrl: area.logoUrl,
-      websiteUrl: area.websiteUrl,
+    return {
+      data: {
+        id: area.id,
+        name: area.name,
+        slug: area.slug,
+        description: area.description,
+        logoUrl: area.logoUrl,
+        websiteUrl: area.websiteUrl,
 
-      bannerMedia,
-      heroMedia,
-      media: areaMedia,
+        bannerMedia,
+        heroMedia,
+        media: areaMedia,
 
-      projects: area.projects.map((project) => {
-        const cardMedia = selectProjectCardMedia(project.media);
-        const formattedMedia = cardMedia ? toPublicMedia(cardMedia) : null;
+        projects: area.projects.map((project) => {
+          const cardMedia = selectProjectCardMedia(project.media);
+          const formattedMedia = cardMedia ? toPublicMedia(cardMedia) : null;
 
-        return {
-          id: project.id,
-          name: project.name,
-          slug: project.slug,
-          location: {
-            name: project.locationName,
-            slug: project.locationSlug,
-          },
-          status: project.status,
-          featured: project.featured,
-          area: {
-            id: area.id,
-            name: area.name,
-            slug: area.slug,
-          },
-          heroImage: formattedMedia,
-          media: formattedMedia,
-        };
-      }),
-    },
-  };
+          return {
+            id: project.id,
+            name: project.name,
+            slug: project.slug,
+            location: {
+              name: project.locationName,
+              slug: project.locationSlug,
+            },
+            status: project.status,
+            featured: project.featured,
+            area: {
+              id: area.id,
+              name: area.name,
+              slug: area.slug,
+            },
+            heroImage: formattedMedia,
+            media: formattedMedia,
+          };
+        }),
+      },
+    };
+  });
 }

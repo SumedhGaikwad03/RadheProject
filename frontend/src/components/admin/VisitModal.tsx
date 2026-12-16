@@ -326,7 +326,7 @@ export function VisitModal({
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="e.g. Anand Kulkarni"
+                    placeholder="e.g. Sample Name"
                   />
                 </label>
 
@@ -337,7 +337,7 @@ export function VisitModal({
                     required
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="e.g. +91 98765 43210"
+                    placeholder="e.g. +91 90000 00000"
                   />
                 </label>
               </div>
@@ -348,7 +348,7 @@ export function VisitModal({
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="e.g. anand@example.com"
+                  placeholder="e.g. name@example.com"
                 />
               </label>
             </fieldset>

@@ -11,16 +11,15 @@
  */
 
 import { prisma } from "../lib/prisma.js";
+import { clearPublicCache } from "../lib/public-cache.js";
 
 export const DEFAULT_FIRM_CONTACT = {
-  contactPersonName: "Dipankar Jagtap",
-  phone: "+91 89996 43665",
-  email: "dipankarjagtap@virtual2reality.in",
-  address:
-    "Office No. 202, 2nd Floor\nMspace Mall, Near Mahindra Antheia\nPimpri, Pune 411018",
+  contactPersonName: "Sample Representative",
+  phone: "+91 90000 00000",
+  email: "contact@example.com",
+  address: "123 Sample Street, Suite 100\nSample City, 000000",
   googleMapsUrl: null as string | null,
-  whatsappUrl:
-    "https://api.whatsapp.com/send/?phone=918999643665&text&type=phone_number&app_absent=0",
+  whatsappUrl: "https://wa.me/919000000000",
 };
 
 export type UpdateFirmContactInput = {
@@ -72,7 +71,7 @@ export class ContactRepository {
       updatePayload.whatsappUrl = data.whatsappUrl.trim();
     }
 
-    return prisma.firmContact.upsert({
+    const updated = await prisma.firmContact.upsert({
       where: { id: "default" },
       update: updatePayload,
       create: {
@@ -85,6 +84,8 @@ export class ContactRepository {
         whatsappUrl: data.whatsappUrl?.trim() || DEFAULT_FIRM_CONTACT.whatsappUrl,
       },
     });
+    clearPublicCache("site:");
+    return updated;
   }
 }
 

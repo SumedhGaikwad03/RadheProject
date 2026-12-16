@@ -401,7 +401,7 @@ export function ContextualEnquiryModal({
                     id="enquiry-phone"
                     type="tel"
                     className="enquiry-form-input"
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 90000 00000"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required
@@ -540,7 +540,7 @@ export function ContextualEnquiryModal({
                     id="enquiry-callback-phone"
                     type="tel"
                     className="enquiry-form-input"
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 90000 00000"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required

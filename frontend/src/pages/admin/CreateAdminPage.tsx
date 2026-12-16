@@ -234,7 +234,7 @@ export function CreateAdminPage() {
                   required
                   value={formData.email}
                   onChange={(e) => handleChange("email", e.target.value)}
-                  placeholder="e.g. rahul.sharma@virtual2reality.in"
+                  placeholder="e.g. member@example.com"
                   disabled={isSubmitting}
                   autoComplete="email"
                 />
