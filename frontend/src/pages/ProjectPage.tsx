@@ -52,9 +52,9 @@ import { useHeader } from "../context/HeaderContext";
 import { useAssistant } from "../context/AssistantContext";
 
 const defaultSiteFallback = {
-  name: "Virtual Reality",
+  name: "Radhe",
   tagline: "Architectural Real Estate Platform",
-  description: "Virtual Reality is a real-estate discovery platform showcasing prime residential developments and architectural landmarks.",
+  description: "Radhe is a real-estate discovery platform showcasing prime residential developments and architectural landmarks.",
   logoUrl: null,
   contact: {
     phone: null,

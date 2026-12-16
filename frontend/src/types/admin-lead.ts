@@ -1,9 +1,7 @@
 export type LeadStatus = "NEW" | "IN_PROGRESS" | "DONE";
-export type UnifiedLeadType = "PROPERTY" | "RENTAL";
 
 export type AdminLead = {
   id: string;
-  type?: UnifiedLeadType;
   name: string;
   phone: string;
   email: string | null;
@@ -17,20 +15,10 @@ export type AdminLead = {
   message: string | null;
   visitDate: string | null;
   visitTime: string | null;
-  status: string;
+  status: LeadStatus;
   notes: string | null;
   createdAt: string;
   updatedAt: string;
-
-  // Rental-specific fields (when type === "RENTAL")
-  rentalConfiguration?: string | null;
-  location?: string | null;
-  areaLocality?: string | null;
-  budget?: string | null;
-  furnishing?: string | null;
-  moveInTimeframe?: string | null;
-  whoIsFor?: string | null;
-  internalNotes?: string | null;
 };
 
 export type AdminLeadCreateInput = {
@@ -73,7 +61,6 @@ export type AdminLeadQuery = {
   limit?: number;
   search?: string;
   status?: string;
-  type?: "ALL" | "PROPERTY" | "RENTAL";
   areaId?: string;
   projectId?: string;
   configurationId?: string;

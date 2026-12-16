@@ -32,7 +32,7 @@ function getMaskedDbHost(urlStr?: string): string {
 export async function runDatabaseAudit() {
   const dbUrl = process.env.DATABASE_URL;
   console.log("================================================================================");
-  console.log("             VIRTUAL REALITY PLATFORM: DATABASE CATALOG AUDIT (READ-ONLY)       ");
+  console.log("             RADHE PLATFORM: DATABASE CATALOG AUDIT (READ-ONLY)              ");
   console.log("================================================================================");
   console.log(`Target Database: ${getMaskedDbHost(dbUrl)}`);
   console.log(`Environment:     ${process.env.NODE_ENV || "development"}`);

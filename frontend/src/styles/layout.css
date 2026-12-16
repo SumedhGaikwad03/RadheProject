@@ -95,7 +95,7 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
-/* 3. Light Header Variant (For dedicated pages without full-bleed hero imagery like /rentals/list-property) */
+/* 3. Light Header Variant (For dedicated pages without full-bleed hero imagery like /enquiry) */
 .global-header--light {
   background-color: var(--color-bg, #FAFAF8);
   border-bottom: 1px solid var(--color-border, #E6E6E2);

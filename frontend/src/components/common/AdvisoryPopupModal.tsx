@@ -127,7 +127,7 @@ export function AdvisoryPopupModal({
     contact?.whatsappUrl ||
     (rawPhone
       ? `https://api.whatsapp.com/send/?phone=${rawPhone.replace(/^\+/, "")}&text=${encodeURIComponent(
-          "Hello, I would like to connect with the Virtual Reality advisory team.",
+          "Hello, I would like to connect with the Radhe advisory team.",
         )}&type=phone_number&app_absent=0`
       : null);
 

@@ -24,7 +24,7 @@ import { getSite } from "../site.service.js";
 import { formatPublicProject } from "../project.service.js";
 
 const CANONICAL_ORIGIN = "https://www.virtual2reality.in";
-const DEFAULT_SITE_NAME = "Virtual Reality";
+const DEFAULT_SITE_NAME = "Radhe";
 const DEFAULT_TAGLINE = "Residential Property & Real Estate in Pune";
 const DEFAULT_DESCRIPTION =
   "Discover residential developments in Pune, explore projects, configurations and locations, and get guidance through your property search.";
@@ -462,7 +462,7 @@ export async function generateProjectHtml(
   const title = `${projectName} in ${locationName}, ${areaName} | ${DEFAULT_SITE_NAME}`;
   const description =
     project.description?.trim() ||
-    `Explore ${projectName} in ${locationName}, ${areaName}. Discover configurations, floor plans, pricing, and premium amenities on Virtual Reality.`;
+    `Explore ${projectName} in ${locationName}, ${areaName}. Discover configurations, floor plans, pricing, and premium amenities on Radhe.`;
 
   // Select primary hero media
   const heroMedia =
@@ -623,42 +623,10 @@ export async function generateProjectHtml(
     canonicalUrl,
     ogImage,
     ogType: "place",
-    jsonLd,
     semanticBodyHtml,
     initialDataScript,
   });
 }
-
-function isFeaturedArea(slug?: string | null, name?: string | null): boolean {
-  return (
-    (slug?.toLowerCase().includes("mahindra") ?? false) ||
-    (name?.toLowerCase().includes("mahindra") ?? false)
-  );
-}
-
-function buildFeaturedInterviewVideoObject() {
-  return {
-    "@type": "VideoObject",
-    "@id": `${CANONICAL_ORIGIN}/#featured-interview`,
-    name: "Exclusive Interview with Mahindra Lifespaces | A Conversation with the Founder of Virtual Reality",
-    description:
-      "Check out this exclusive interview featuring Mahindra Lifespaces and the Founder of Virtual Reality. Discover insightful perspectives, industry experiences, real estate trends, and a conversation about the evolving landscape of the real estate industry.",
-    thumbnailUrl: ["https://i.ytimg.com/vi/yyrODW8KsT0/maxresdefault.jpg"],
-    embedUrl: "https://www.youtube-nocookie.com/embed/yyrODW8KsT0",
-    contentUrl: "https://youtu.be/yyrODW8KsT0",
-    publisher: {
-      "@id": `${CANONICAL_ORIGIN}/#organization`,
-    },
-  };
-}
-
-const FEATURED_INTERVIEW_SEO_SECTION_HTML = `<section class="home-seo-exclusive-interview" style="margin-top: 32px;">
-        <h2>Exclusive Interview with Mahindra Lifespaces</h2>
-        <p>
-          Exclusive Interview with Mahindra Lifespaces | A Conversation with the Founder of Virtual Reality.
-          Discover insightful perspectives, industry experiences, real estate trends, and a conversation about the evolving landscape of the real estate industry.
-        </p>
-      </section>`;
 
 /**
  * 2. Generates SEO-optimized HTML for a public area page.
@@ -677,7 +645,7 @@ export async function generateAreaHtml(
   const title = `${areaName} - Projects & Real Estate Developments | ${DEFAULT_SITE_NAME}`;
   const description =
     area.description?.trim() ||
-    `Explore residential developments and projects in ${areaName} on Virtual Reality.`;
+    `Explore residential developments and projects in ${areaName} on Radhe.`;
 
   const heroMedia =
     area.media.find((m) => m.category === "AREA_HERO" || m.category === "HERO") ||
@@ -693,8 +661,6 @@ export async function generateAreaHtml(
       url: `${CANONICAL_ORIGIN}/${areaSlug}/${proj.locationSlug}/${proj.slug}`,
     },
   }));
-
-  const includeInterview = isFeaturedArea(areaSlug, areaName);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -726,7 +692,6 @@ export async function generateAreaHtml(
           },
         ],
       },
-      ...(includeInterview ? [buildFeaturedInterviewVideoObject()] : []),
     ],
   };
 
@@ -762,7 +727,6 @@ export async function generateAreaHtml(
       </header>
 
       ${projectsHtml}
-      ${includeInterview ? FEATURED_INTERVIEW_SEO_SECTION_HTML : ""}
     </main>
   `.trim();
 
@@ -824,7 +788,6 @@ export async function generateHomeHtml(): Promise<string> {
           contactType: "customer service",
         },
       },
-      buildFeaturedInterviewVideoObject(),
     ],
   };
 
@@ -872,8 +835,6 @@ export async function generateHomeHtml(): Promise<string> {
 
       ${featuredProjectsHtml}
       ${areasHtml}
-
-      ${FEATURED_INTERVIEW_SEO_SECTION_HTML}
 
       <section style="margin-top: 32px;">
         <p><a href="/search" style="font-weight: 600; color: #1d4ed8;">Explore all properties &amp; search assistant &rarr;</a></p>
@@ -966,7 +927,7 @@ export async function generateLocationHtml(
   const bhkSummary = sortedBhks.length > 0 ? `${sortedBhks.join(", ")} BHK` : "";
 
   const title = `Residential Projects in ${locationName}, Pune | ${DEFAULT_SITE_NAME}`;
-  const description = `Explore ${projectCount} residential ${projectCount === 1 ? "project" : "projects"} in ${locationName}, Pune across ${areaCount} ${areaCount === 1 ? "area" : "areas"}${bhkSummary ? ` offering ${bhkSummary} options` : ""}${minPricePaise ? ` starting from ${formatPriceFromPaise(minPricePaise)}` : ""}. View floor plans, pricing, and project details on Virtual Reality.`;
+  const description = `Explore ${projectCount} residential ${projectCount === 1 ? "project" : "projects"} in ${locationName}, Pune across ${areaCount} ${areaCount === 1 ? "area" : "areas"}${bhkSummary ? ` offering ${bhkSummary} options` : ""}${minPricePaise ? ` starting from ${formatPriceFromPaise(minPricePaise)}` : ""}. View floor plans, pricing, and project details on Radhe.`;
 
   // Select hero image from first project
   const firstProj = projects[0];
@@ -1187,7 +1148,7 @@ export async function generateCityHubHtml(): Promise<string> {
   const localityNames = localities.map((l) => l.name).join(", ");
 
   const title = `Residential Projects in Pune — Luxury Apartments & Developments | ${DEFAULT_SITE_NAME}`;
-  const description = `Explore ${projectCount} premier residential projects across ${localities.length} key localities in Pune (${localityNames}) across ${areas.length} curated areas. Discover floor plans, pricing, and verified property insights on Virtual Reality.`;
+  const description = `Explore ${projectCount} premier residential projects across ${localities.length} key localities in Pune (${localityNames}) across ${areas.length} curated areas. Discover floor plans, pricing, and verified property insights on Radhe.`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -1490,7 +1451,7 @@ ${urlElements}
  * 6. Generates standard robots.txt directives.
  */
 export function generateRobotsTxt(): string {
-  return `# Virtual Reality Search Engine Directives
+  return `# Radhe Search Engine Directives
 User-agent: *
 Allow: /
 Disallow: /admin

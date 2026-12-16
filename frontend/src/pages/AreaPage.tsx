@@ -25,17 +25,15 @@ import { AreaHero } from "../components/area/AreaHero";
 import { AreaIntro } from "../components/area/AreaIntro";
 import { AreaLeadSection } from "../components/area/AreaLeadSection";
 import { AreaProjects } from "../components/area/AreaProjects";
-import { ExclusiveInterviewSection } from "../components/home/ExclusiveInterviewSection";
-import { isFeaturedInterviewArea } from "../config/featured-interview";
 import { ContextualEnquiryModal } from "../components/common/ContextualEnquiryModal";
 import { useArea } from "../components/area/hooks/useArea";
 import { useHeader } from "../context/HeaderContext";
 import { useAssistant } from "../context/AssistantContext";
 
 const defaultSiteFallback = {
-  name: "Virtual Reality",
+  name: "Radhe",
   tagline: "Architectural Real Estate Platform",
-  description: "Virtual Reality is a real-estate discovery platform showcasing prime residential developments and architectural landmarks.",
+  description: "Radhe is a real-estate discovery platform showcasing prime residential developments and architectural landmarks.",
   logoUrl: null,
   contact: {
     phone: null,
@@ -113,14 +111,7 @@ export function AreaPage() {
         {/* 3. Projects by Area Portfolio */}
         <AreaProjects area={area} />
 
-        {/* 4. Exclusive Industry Interview (Mahindra Lifespaces) */}
-        {isFeaturedInterviewArea(area.slug, area.name) && (
-          <div className="area-interview-wrapper">
-            <ExclusiveInterviewSection advisoryHref="#area-enquiry" />
-          </div>
-        )}
-
-        {/* 5. Area Enquiry (In-Page Conversion Section) */}
+        {/* 4. Area Enquiry (In-Page Conversion Section) */}
         <AreaLeadSection area={area} />
       </main>
 

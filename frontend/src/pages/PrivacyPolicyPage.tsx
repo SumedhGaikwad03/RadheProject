@@ -1,6 +1,6 @@
 /*
  * PURPOSE:
- * Public Privacy Policy page for the Virtual Reality real-estate platform.
+ * Public Privacy Policy page for the Radhe real-estate platform.
  *
  * FLOW:
  * AppRouter -> Route /privacy-policy -> PrivacyPolicyPage -> Comprehensive editorial privacy statement.
@@ -8,7 +8,7 @@
  * RESPONSIBILITY:
  * Outlines personal data collection, usage, sharing, security, user privacy rights,
  * push notification distinction, cookie/storage practices, and data retention specifically
- * for Virtual Reality, using verified contact channels and conforming to the
+ * for Radhe, using verified contact channels and conforming to the
  * "Modern. Refined. Human." visual language.
  */
 
@@ -22,14 +22,14 @@ export function PrivacyPolicyPage() {
   // Set document title, meta description, and canonical link
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Privacy Policy | Virtual Reality";
+    document.title = "Privacy Policy | Radhe";
 
     const descMeta = document.querySelector('meta[name="description"]');
     const prevDesc = descMeta?.getAttribute("content");
     if (descMeta) {
       descMeta.setAttribute(
         "content",
-        "Privacy policy for Virtual Reality real-estate platform outlining data collection, processing, user rights, and protection practices.",
+        "Privacy policy for Radhe real-estate platform outlining data collection, processing, user rights, and protection practices.",
       );
     }
 
@@ -48,7 +48,7 @@ export function PrivacyPolicyPage() {
     window.scrollTo(0, 0);
 
     return () => {
-      document.title = prevTitle || "Virtual Reality";
+      document.title = prevTitle || "Radhe";
       if (descMeta && prevDesc) {
         descMeta.setAttribute("content", prevDesc);
       }
@@ -63,7 +63,7 @@ export function PrivacyPolicyPage() {
   }, []);
 
   const contact = site?.contact;
-  const companyName = site?.name || "Virtual Reality";
+  const companyName = site?.name || "Radhe";
   const contactPhone = contact?.phone || "+91 89996 43665";
   const contactEmail = contact?.email || "dipankarjagtap@virtual2reality.in";
   const contactAddress =
@@ -149,7 +149,7 @@ export function PrivacyPolicyPage() {
             </li>
           </ul>
           <div className="privacy-highlight-box">
-            <strong>Explicit Non-Collection Statement:</strong> Virtual Reality does NOT collect sensitive personal information such as financial account credentials,
+            <strong>Explicit Non-Collection Statement:</strong> Radhe does NOT collect sensitive personal information such as financial account credentials,
             bank details, credit/debit card numbers, biometric data, health information, government identification numbers (Aadhaar/PAN), or precise GPS geolocation.
           </div>
         </section>
@@ -170,7 +170,7 @@ export function PrivacyPolicyPage() {
             </li>
             <li>
               <strong>External Communication Links (e.g., WhatsApp):</strong> When you click the WhatsApp link to chat with our advisory desk, you are redirected to WhatsApp's external service.
-              Information submitted directly within WhatsApp is subject to WhatsApp's own privacy terms; Virtual Reality only receives the messages you choose to send to us.
+              Information submitted directly within WhatsApp is subject to WhatsApp's own privacy terms; Radhe only receives the messages you choose to send to us.
             </li>
             <li>
               <strong>Automated Operational Logs:</strong> Standard HTTP server logs recorded during normal browser interactions for security and system stability.
@@ -357,7 +357,7 @@ export function PrivacyPolicyPage() {
         <section className="privacy-policy-section">
           <h2>15. International Data Transfers</h2>
           <p>
-            Virtual Reality operates in Pune, Maharashtra, India. In delivering our digital platform, certain technical services (such as cloud hosting, database management, and media delivery)
+            Radhe operates in Pune, Maharashtra, India. In delivering our digital platform, certain technical services (such as cloud hosting, database management, and media delivery)
             may be hosted on secure servers operated by global infrastructure providers adhering to standard data protection safeguards.
           </p>
         </section>

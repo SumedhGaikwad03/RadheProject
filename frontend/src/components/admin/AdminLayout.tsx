@@ -132,7 +132,7 @@ export function AdminLayout({
         </button>
 
         <div className="admin-mobile-brand">
-          <span className="admin-mobile-brand-title">Virtual Reality</span>
+          <span className="admin-mobile-brand-title">Radhe</span>
           <span className="admin-mobile-brand-badge">Admin</span>
         </div>
 
@@ -168,7 +168,7 @@ export function AdminLayout({
       >
         <div className="admin-mobile-drawer-header">
           <div className="admin-mobile-drawer-brand">
-            <span className="admin-drawer-brand-name">Virtual Reality</span>
+            <span className="admin-drawer-brand-name">Radhe</span>
             {admin && (
               <span className="admin-drawer-user-role">
                 {admin.email} ({admin.role})
@@ -212,18 +212,6 @@ export function AdminLayout({
             </div>
           </div>
 
-          <div className="admin-drawer-nav-section">
-            <span className="admin-drawer-section-title">Rentals</span>
-            <div className="admin-drawer-links">
-              <NavLink to="/admin/rentals/enquiries" onClick={closeDrawer}>
-                Enquiries
-              </NavLink>
-              <NavLink to="/admin/rentals/available" onClick={closeDrawer}>
-                Available Properties
-              </NavLink>
-            </div>
-          </div>
-
           {admin?.role === "FOUNDER" && (
             <div className="admin-drawer-nav-section">
               <span className="admin-drawer-section-title">Management</span>
@@ -245,9 +233,6 @@ export function AdminLayout({
                 </NavLink>
                 <NavLink to="/admin/locations" onClick={closeDrawer}>
                   Locations
-                </NavLink>
-                <NavLink to="/admin/import" onClick={closeDrawer}>
-                  Import
                 </NavLink>
               </div>
             </div>
@@ -291,17 +276,6 @@ export function AdminLayout({
                 </NavLink>
               </div>
             </div>
-            <div className="admin-nav-group">
-              <span className="admin-nav-group-title">Rentals</span>
-              <div className="admin-nav-group-items">
-                <NavLink to="/admin/rentals/enquiries">
-                  Enquiries
-                </NavLink>
-                <NavLink to="/admin/rentals/available">
-                  Available
-                </NavLink>
-              </div>
-            </div>
           </div>
 
           {admin?.role === "FOUNDER" ? (
@@ -340,9 +314,6 @@ export function AdminLayout({
                 </NavLink>
                 <NavLink to="/admin/locations" role="menuitem" onClick={closeMore}>
                   Locations
-                </NavLink>
-                <NavLink to="/admin/import" role="menuitem" onClick={closeMore}>
-                  Import
                 </NavLink>
                 <div className="admin-more-divider" role="separator" />
                 <button

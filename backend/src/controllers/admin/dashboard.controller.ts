@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Extracts authenticated administrator identity from res.locals.admin and returns
- * role-scoped dashboard metrics, pipeline summary, today's visits, recent leads, and rental counts.
+ * role-scoped dashboard metrics, pipeline summary, today's visits, and recent leads.
  */
 
 import type { Request, Response, NextFunction } from "express";

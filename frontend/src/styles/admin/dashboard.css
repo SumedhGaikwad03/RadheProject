@@ -6,8 +6,8 @@
  * AdminDashboardPage -> dashboard selectors -> responsive admin presentation.
  *
  * RESPONSIBILITY:
- * Scannable KPIs, pipeline count breakdown, today's scheduled visits, recent leads,
- * and shared rental operations without introducing decorative marketing UI.
+ * Scannable KPIs, pipeline count breakdown, today's scheduled visits, and recent leads
+ * without introducing decorative marketing UI.
  */
 
 .admin-dashboard-heading {
@@ -312,59 +312,6 @@
 }
 
 /* ==========================================================================
-   Shared Rental Operations
-   ========================================================================== */
-
-.admin-dashboard-rental-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.admin-rental-kpi-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: 1.25rem;
-  background: var(--admin-surface);
-  border: 1px solid var(--admin-border);
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 3px rgba(32, 38, 34, 0.04);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.admin-rental-kpi-card:hover {
-  border-color: #A99B89;
-  box-shadow: 0 4px 12px -2px rgba(32, 38, 34, 0.06);
-}
-
-.admin-rental-kpi-eyebrow {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--admin-text-muted);
-  margin-bottom: 0.35rem;
-}
-
-.admin-rental-kpi-count {
-  display: block;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--admin-text);
-  letter-spacing: -0.02em;
-}
-
-.admin-rental-kpi-desc {
-  margin: 0.35rem 0 0 0;
-  font-size: 0.85rem;
-  color: var(--admin-text-muted);
-}
-
-/* ==========================================================================
    Empty Cards
    ========================================================================== */
 
@@ -413,11 +360,6 @@
   }
 
   .admin-dashboard-visits-grid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .admin-dashboard-rental-grid {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }

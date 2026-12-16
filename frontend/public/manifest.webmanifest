@@ -1,12 +1,12 @@
 {
-  "name": "Virtual Reality Admin",
-  "short_name": "VR Admin",
+  "name": "Radhe Admin",
+  "short_name": "Radhe Admin",
   "start_url": "/admin",
   "scope": "/admin",
   "display": "standalone",
   "theme_color": "#172f68",
   "background_color": "#f4f7fb",
-  "description": "Lead and property operations workspace for Virtual Reality.",
+  "description": "Lead and property operations workspace for Radhe.",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",

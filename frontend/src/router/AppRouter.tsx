@@ -12,17 +12,11 @@ const AreaPage = lazy(() =>
 const EnquiryPage = lazy(() =>
   import("../pages/EnquiryPage").then((m) => ({ default: m.EnquiryPage })),
 );
-const ListPropertyPage = lazy(() =>
-  import("../pages/ListPropertyPage").then((m) => ({ default: m.ListPropertyPage })),
-);
 const PrivacyPolicyPage = lazy(() =>
   import("../pages/PrivacyPolicyPage").then((m) => ({ default: m.PrivacyPolicyPage })),
 );
 const ProjectPage = lazy(() =>
   import("../pages/ProjectPage").then((m) => ({ default: m.ProjectPage })),
-);
-const RentalsPage = lazy(() =>
-  import("../pages/RentalsPage").then((m) => ({ default: m.RentalsPage })),
 );
 const SearchPage = lazy(() =>
   import("../pages/SearchPage").then((m) => ({ default: m.SearchPage })),
@@ -64,21 +58,6 @@ const LeadDetailPage = lazy(() =>
 );
 const LeadFormPage = lazy(() =>
   import("../pages/admin/LeadFormPage").then((m) => ({ default: m.LeadFormPage })),
-);
-const RentalEnquiriesPage = lazy(() =>
-  import("../pages/admin/RentalEnquiriesPage").then((m) => ({ default: m.RentalEnquiriesPage })),
-);
-const RentalEnquiryDetailPage = lazy(() =>
-  import("../pages/admin/RentalEnquiryDetailPage").then((m) => ({ default: m.RentalEnquiryDetailPage })),
-);
-const RentalAvailablePage = lazy(() =>
-  import("../pages/admin/RentalAvailablePage").then((m) => ({ default: m.RentalAvailablePage })),
-);
-const RentalAvailableDetailPage = lazy(() =>
-  import("../pages/admin/RentalAvailableDetailPage").then((m) => ({ default: m.RentalAvailableDetailPage })),
-);
-const ImportPage = lazy(() =>
-  import("../pages/admin/ImportPage").then((m) => ({ default: m.ImportPage })),
 );
 const HomeMediaPage = lazy(() =>
   import("../pages/admin/HomeMediaPage").then((m) => ({ default: m.HomeMediaPage })),
@@ -305,64 +284,6 @@ export function AppRouter() {
         }
       />
 
-      {/* Admin rental enquiries */}
-      <Route
-        path="/admin/rentals/enquiries"
-        element={
-          <ProtectedRoute>
-            <Suspense fallback={<AdminSuspenseFallback />}>
-              <RentalEnquiriesPage />
-            </Suspense>
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/admin/rentals/enquiries/:id"
-        element={
-          <ProtectedRoute>
-            <Suspense fallback={<AdminSuspenseFallback />}>
-              <RentalEnquiryDetailPage />
-            </Suspense>
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Admin available rental properties */}
-      <Route
-        path="/admin/rentals/available"
-        element={
-          <ProtectedRoute>
-            <Suspense fallback={<AdminSuspenseFallback />}>
-              <RentalAvailablePage />
-            </Suspense>
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/admin/rentals/available/:id"
-        element={
-          <ProtectedRoute>
-            <Suspense fallback={<AdminSuspenseFallback />}>
-              <RentalAvailableDetailPage />
-            </Suspense>
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Admin import */}
-      <Route
-        path="/admin/import"
-        element={
-          <FounderRoute>
-            <Suspense fallback={<AdminSuspenseFallback />}>
-              <ImportPage />
-            </Suspense>
-          </FounderRoute>
-        }
-      />
-
       {/* Admin media */}
       <Route
         path="/admin/media"
@@ -460,22 +381,6 @@ export function AppRouter() {
       <Route element={<PublicShell />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/firm" element={<HomePage />} />
-        <Route
-          path="/rentals"
-          element={
-            <Suspense fallback={<PublicSuspenseFallback />}>
-              <RentalsPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/rentals/list-property"
-          element={
-            <Suspense fallback={<PublicSuspenseFallback />}>
-              <ListPropertyPage />
-            </Suspense>
-          }
-        />
         <Route
           path="/privacy-policy"
           element={

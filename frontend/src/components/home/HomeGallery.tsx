@@ -92,7 +92,7 @@ export function HomeGallery({ media }: HomeGalleryProps) {
           <span className="firm-gallery-badge">OUR JOURNEY</span>
           <h2 className="firm-gallery-title">Our Journey & Milestones</h2>
           <p className="firm-gallery-subtitle">
-            A look at the people, milestones, and moments that have shaped Virtual Reality.
+            A look at the people, milestones, and moments that have shaped Radhe.
           </p>
         </div>
 
@@ -137,7 +137,7 @@ export function HomeGallery({ media }: HomeGalleryProps) {
               >
                 <img
                   src={getOptimizedImageUrl(item.url)}
-                  alt={item.altText || item.title || "Virtual Reality Firm Gallery moment"}
+                  alt={item.altText || item.title || "Radhe Firm Gallery moment"}
                   className="firm-gallery-image"
                   loading={index === 0 ? "eager" : "lazy"}
                 />

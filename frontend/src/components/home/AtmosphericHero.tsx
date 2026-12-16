@@ -53,7 +53,7 @@ export function AtmosphericHero({
             )}
             <img
               src={desktopImageUrl}
-              alt={primaryHero?.altText || primaryHero?.title || "Virtual Reality platform hero"}
+              alt={primaryHero?.altText || primaryHero?.title || "Radhe platform hero"}
               className="hero-image"
               loading="eager"
               fetchPriority="high"

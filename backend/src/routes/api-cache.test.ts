@@ -19,7 +19,6 @@ import { searchCatalogRepository } from "../repositories/search-catalog.reposito
 import { searchRepository } from "../repositories/search.repository.js";
 import { adminRepository } from "../repositories/admin.repository.js";
 import { leadRepository } from "../repositories/lead.repository.js";
-import { rentalRepository } from "../repositories/rental.repository.js";
 
 // Ensure environment variables are initialized for testing
 process.env.DATABASE_URL =
@@ -269,60 +268,6 @@ describe("Public & Admin API Cache-Control Integration Tests", () => {
         name: "Rohit Sharma",
         phone: "9876543210",
         message: "Interested in 3BHK",
-      }),
-    });
-
-    assert.equal(res.status, 201);
-    assert.equal(res.headers.get("cache-control"), CACHE_POLICY_PRIVATE);
-  });
-
-  // 14. Rental enquiry response cannot be cached
-  test("14. POST /api/rentals/enquiries returns 201 with CACHE_POLICY_PRIVATE", async (t) => {
-    t.mock.method(rentalRepository, "createEnquiry", async () => ({
-      id: "enq-123",
-      name: "Ananya",
-      phone: "9123456789",
-      configuration: "2 BHK",
-      location: "Baner",
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    }));
-
-    const res = await fetch(`${baseUrl}/api/rentals/enquiries`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: "Ananya",
-        phone: "9123456789",
-        configuration: "2 BHK",
-        location: "Baner",
-      }),
-    });
-
-    assert.equal(res.status, 201);
-    assert.equal(res.headers.get("cache-control"), CACHE_POLICY_PRIVATE);
-  });
-
-  // 15. Rental property submission response cannot be cached
-  test("15. POST /api/rentals/properties returns 201 with CACHE_POLICY_PRIVATE", async (t) => {
-    t.mock.method(rentalRepository, "createProperty", async () => ({
-      id: "prop-123",
-      ownerName: "Deepak",
-      phone: "9988776655",
-      flatType: "3 BHK",
-      location: "Kothrud",
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    }));
-
-    const res = await fetch(`${baseUrl}/api/rentals/properties`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ownerName: "Deepak",
-        phone: "9988776655",
-        flatType: "3 BHK",
-        location: "Kothrud",
       }),
     });
 

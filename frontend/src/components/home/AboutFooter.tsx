@@ -21,7 +21,7 @@ type AboutFooterProps = {
 
 export function AboutFooter({ site }: AboutFooterProps) {
   const currentYear = new Date().getFullYear();
-  const companyName = site.name || "Virtual Reality";
+  const companyName = site.name || "Radhe";
   const [copySuccess, setCopySuccess] = useState(false);
 
   const contact = site.contact;
@@ -63,7 +63,7 @@ export function AboutFooter({ site }: AboutFooterProps) {
           <p className="footer-about-description">
             {site.firmProfile?.companyDescription ||
               site.description ||
-              "Virtual Reality is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers."}
+              "Radhe is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers."}
           </p>
         </div>
 

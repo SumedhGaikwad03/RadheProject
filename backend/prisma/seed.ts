@@ -92,11 +92,11 @@ async function main() {
     create: {
       id: "default",
       founderName: "Dipankar Jagtap",
-      founderTitle: "Founder of Virtual Reality",
+      founderTitle: "Founder of Radhe",
       founderExperience: "20+ years of experience in the real estate industry",
       founderBio: "Dipankar Jagtap has shaped the real estate landscape across Pune, delivering distinguished residential and commercial landmarks with exceptional architectural integrity.",
       founderImageMediaId: null,
-      companyDescription: "Virtual Reality is a real-estate discovery platform showcasing prime residential developments and architectural landmarks.",
+      companyDescription: "Radhe is a real-estate discovery platform showcasing prime residential developments and architectural landmarks.",
     },
   });
 

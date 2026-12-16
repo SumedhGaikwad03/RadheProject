@@ -6,7 +6,7 @@
  * Guided Search API Flow
  *
  * RESPONSIBILITY:
- * Fetches the complete catalog of published projects, developers, and configurations for client-side guided search.
+ * Fetches the complete catalog of published projects, areas, and configurations for client-side guided search.
  */
 
 import { API_BASE_URL } from "./config";

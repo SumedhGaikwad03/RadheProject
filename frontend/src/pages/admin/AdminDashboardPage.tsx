@@ -7,9 +7,9 @@
  *
  * RESPONSIBILITY:
  * - FOUNDER: Workspace-wide KPIs (Total Leads, New Leads, Today's Visits, In Progress, Active Projects),
- *   Lead status pipeline breakdown, all scheduled today visits, all recent leads, and shared rentals.
+ *   Lead status pipeline breakdown, all scheduled today visits, and all recent leads.
  * - EMPLOYEE: Workload-specific KPIs (My Leads, New Leads, My Visits, In Progress),
- *   personal lead pipeline, today's visits for owned leads, recent owned leads, and shared rentals.
+ *   personal lead pipeline, today's visits for owned leads, and recent owned leads.
  * - Displays authentic creator attribution while operational visibility remains strictly owner-scoped.
  */
 
@@ -338,46 +338,6 @@ export function AdminDashboardPage() {
             ))}
           </div>
         )}
-      </section>
-
-      {/* =====================================================================
-          Shared Rental Operations
-          ===================================================================== */}
-      <section className="admin-dashboard-section" aria-label="Shared rental operations">
-        <div className="admin-dashboard-section-heading">
-          <div>
-            <h2>Rental Operations</h2>
-            <p>Shared operational queues for customer demand and landlord supply.</p>
-          </div>
-        </div>
-
-        <div className="admin-dashboard-rental-grid">
-          <article className="admin-card admin-rental-kpi-card">
-            <div>
-              <span className="admin-rental-kpi-eyebrow">Seeker Demand</span>
-              <strong className="admin-rental-kpi-count">
-                {isLoading ? "—" : data?.rental.enquiryCount ?? 0}
-              </strong>
-              <p className="admin-rental-kpi-desc">Rental Enquiries in queue</p>
-            </div>
-            <Link className="admin-action admin-action--secondary" to="/admin/rentals/enquiries">
-              View enquiries →
-            </Link>
-          </article>
-
-          <article className="admin-card admin-rental-kpi-card">
-            <div>
-              <span className="admin-rental-kpi-eyebrow">Landlord Supply</span>
-              <strong className="admin-rental-kpi-count">
-                {isLoading ? "—" : data?.rental.availablePropertyCount ?? 0}
-              </strong>
-              <p className="admin-rental-kpi-desc">Available Properties listed</p>
-            </div>
-            <Link className="admin-action admin-action--secondary" to="/admin/rentals/available">
-              View available properties →
-            </Link>
-          </article>
-        </div>
       </section>
     </AdminLayout>
   );

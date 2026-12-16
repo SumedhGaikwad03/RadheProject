@@ -4,8 +4,8 @@
  *
  * VALIDATES:
  * 1. 401 Unauthorized for unauthenticated requests.
- * 2. Founder dashboard returns organization-wide metrics, pipeline, visits, leads, active projects, and shared rentals.
- * 3. Employee dashboard returns strictly owned metrics, pipeline, visits, leads, and shared rentals.
+ * 2. Founder dashboard returns organization-wide metrics, pipeline, visits, leads, and active projects.
+ * 3. Employee dashboard returns strictly owned metrics, pipeline, visits, and leads.
  * 4. Ownership vs Creator invariant: Lead created by Employee A but owned by Employee B appears in
  *    Employee B's dashboard and NOT in Employee A's dashboard, with creator attribution "Created by Employee A".
  */
@@ -149,16 +149,13 @@ async function runTests() {
     if (typeof founderData.metrics.activeProjects !== "number") {
       throw new Error(`Expected activeProjects metric on Founder dashboard`);
     }
-    if (typeof founderData.rental.enquiryCount !== "number" || typeof founderData.rental.availablePropertyCount !== "number") {
-      throw new Error(`Expected shared rental metrics on Founder dashboard`);
-    }
 
     // Verify Founder todayVisits contains testLead1, testLead2, and testLead3
     const founderVisitIds = founderData.todayVisits.map((v: any) => v.id);
     if (!founderVisitIds.includes(testLead1.id) || !founderVisitIds.includes(testLead2.id) || !founderVisitIds.includes(testLead3.id)) {
       throw new Error(`Founder todayVisits missing expected test visits`);
     }
-    console.log("✓ PASS: Founder dashboard returns organization-wide metrics, active projects, all today's visits, and shared rentals");
+    console.log("✓ PASS: Founder dashboard returns organization-wide metrics, active projects, and all today's visits");
 
     // Test 3: Employee 1 Dashboard
     console.log("\n3. Testing Employee 1 Dashboard...");
@@ -219,18 +216,6 @@ async function runTests() {
       throw new Error(`testLead2 creator attribution must reflect Emp1 as createdBy`);
     }
     console.log(`✓ PASS: Employee 2 sees testLead2 with authentic creator attribution: "${testLead2OnEmp2.createdBy.name || testLead2OnEmp2.createdBy.email}"`);
-
-    // Test 5: Shared Rental Operations
-    console.log("\n5. Testing Shared Rental Operations Equality across Founder and Employees...");
-    if (
-      emp1Data.rental.enquiryCount !== founderData.rental.enquiryCount ||
-      emp1Data.rental.availablePropertyCount !== founderData.rental.availablePropertyCount ||
-      emp2Data.rental.enquiryCount !== founderData.rental.enquiryCount ||
-      emp2Data.rental.availablePropertyCount !== founderData.rental.availablePropertyCount
-    ) {
-      throw new Error("Rental operational metrics must be completely identical and shared across all roles");
-    }
-    console.log(`✓ PASS: Rental operations counts are shared identically across Founder, Employee 1, and Employee 2 (enquiries: ${founderData.rental.enquiryCount}, properties: ${founderData.rental.availablePropertyCount})`);
 
     // Cleanup test data
     await prisma.lead.deleteMany({

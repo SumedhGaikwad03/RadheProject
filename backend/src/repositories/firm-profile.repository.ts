@@ -15,7 +15,7 @@ import { prisma } from "../lib/prisma.js";
 
 export const DEFAULT_FIRM_PROFILE = {
   founderName: "Dipankar Jagtap",
-  founderTitle: "Founder of Virtual Reality",
+  founderTitle: "Founder of Radhe",
   founderExperience: "20+ years of experience in the real estate industry",
   founderBio:
     "Dipankar Jagtap brings extensive real estate advisory experience across Pune, helping homebuyers navigate property selections with transparent, consultative guidance.",
@@ -28,7 +28,7 @@ export const DEFAULT_FIRM_PROFILE = {
     title: string | null;
   } | null,
   companyDescription:
-    "Virtual Reality is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers.",
+    "Radhe is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers.",
 };
 
 export type UpdateFirmProfileInput = {

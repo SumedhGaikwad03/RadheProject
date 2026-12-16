@@ -8,7 +8,7 @@
  * RESPONSIBILITY:
  * Renders consistent, minimal, and premium site-wide header across public routes:
  * - Displays prominent Area Name on Area & Project pages for maximum user trust
- * - Displays Virtual Reality platform brand on Home & Search pages
+ * - Displays Radhe platform brand on Home & Search pages
  * - Renders refined desktop navigation (Home, About) and unified Contact & Advisory CTA
  * - Renders accessible mobile drawer with smooth section scroll
  * - Houses prominent "✦ Tara" discovery trigger
@@ -74,7 +74,7 @@ export function GlobalHeader() {
     openAdvisory();
   };
 
-  const headerTitle = areaName || "Virtual Reality";
+  const headerTitle = areaName || "Radhe";
   const isLightHeader = location.pathname === "/privacy-policy";
 
   const headerVariantClass = isLightHeader

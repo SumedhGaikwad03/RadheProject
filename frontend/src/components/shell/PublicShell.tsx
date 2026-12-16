@@ -51,11 +51,8 @@ function PublicShellInner() {
         // Storage access exception fallback
       }
 
-      // Explicitly exclude standalone forms (/rentals/list-property, /enquiry)
-      if (
-        location.pathname === "/rentals/list-property" ||
-        location.pathname === "/enquiry"
-      ) {
+      // Explicitly exclude standalone forms (/enquiry)
+      if (location.pathname === "/enquiry") {
         return;
       }
 

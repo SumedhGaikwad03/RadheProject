@@ -257,7 +257,7 @@ export function ContactPage() {
                 <span className="admin-preview-person">
                   {formData.contactPersonName || "Dipankar Jagtap"}
                 </span>
-                <span className="admin-preview-role">Virtual Reality Firm Representative</span>
+                <span className="admin-preview-role">Radhe Firm Representative</span>
               </div>
 
               <div className="admin-contact-preview-details">

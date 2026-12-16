@@ -3,7 +3,7 @@
  * Shared YouTube URL parsing, privacy-enhanced embed URL construction, and thumbnail helpers.
  *
  * FLOW:
- * ProjectVideoSection / ExclusiveInterviewSection -> video.ts -> youtube-nocookie.com / i.ytimg.com.
+ * ProjectVideoSection -> video.ts -> youtube-nocookie.com / i.ytimg.com.
  *
  * RESPONSIBILITY:
  * Centralizes YouTube video ID validation and URL normalization so video sections

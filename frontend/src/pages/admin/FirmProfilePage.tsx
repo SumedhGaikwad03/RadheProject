@@ -167,7 +167,7 @@ export function FirmProfilePage() {
                       founderTitle: e.target.value,
                     }))
                   }
-                  placeholder="e.g. Founder of Virtual Reality"
+                  placeholder="e.g. Founder of Radhe"
                 />
               </label>
 
@@ -213,7 +213,7 @@ export function FirmProfilePage() {
                       companyDescription: e.target.value,
                     }))
                   }
-                  placeholder="Virtual Reality is a real-estate discovery platform..."
+                  placeholder="Radhe is a real-estate discovery platform..."
                 />
               </label>
 
@@ -332,7 +332,7 @@ export function FirmProfilePage() {
                 </h3>
 
                 <p className="admin-profile-preview-title">
-                  {formData.founderTitle || "Founder of Virtual Reality"}
+                  {formData.founderTitle || "Founder of Radhe"}
                 </p>
 
                 {formData.founderBio && (

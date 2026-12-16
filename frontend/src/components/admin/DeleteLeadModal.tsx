@@ -74,13 +74,11 @@ export function DeleteLeadModal({
             <strong>{lead.name}</strong>
             <span>{lead.phone}{lead.email ? ` · ${lead.email}` : ""}</span>
             <span className="admin-delete-url-hint">
-              {lead.type === "RENTAL"
-                ? `Rental Enquiry: ${lead.rentalConfiguration || "Home"}${lead.areaLocality || lead.location ? ` (${lead.areaLocality || lead.location})` : ""}`
-                : lead.project?.name
-                  ? `Project: ${lead.project.name}${lead.configuration?.name ? ` (${lead.configuration.name})` : ""}`
-                  : lead.area?.name
-                    ? `Area: ${lead.area.name}`
-                    : "General enquiry"}
+              {lead.project?.name
+                ? `Project: ${lead.project.name}${lead.configuration?.name ? ` (${lead.configuration.name})` : ""}`
+                : lead.area?.name
+                  ? `Area: ${lead.area.name}`
+                  : "General enquiry"}
             </span>
           </div>
         </div>

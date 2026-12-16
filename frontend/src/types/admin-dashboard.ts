@@ -7,7 +7,7 @@
  *
  * RESPONSIBILITY:
  * Strongly-typed contracts for role-scoped operational metrics, pipeline summaries,
- * today's visits, recent leads, and shared rental statistics.
+ * today's visits, and recent leads.
  */
 
 import type { AdminRole } from "../auth/types";
@@ -28,18 +28,12 @@ export type LeadPipelineSummary = {
   done: number;
 };
 
-export type SharedRentalMetrics = {
-  enquiryCount: number;
-  availablePropertyCount: number;
-};
-
 export type AdminDashboardData = {
   role: AdminRole;
   metrics: AdminDashboardMetrics;
   leadPipeline: LeadPipelineSummary;
   todayVisits: AdminLead[];
   recentLeads: AdminLead[];
-  rental: SharedRentalMetrics;
 };
 
 export type AdminDashboardResponse = {

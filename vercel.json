@@ -196,10 +196,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/rentals",
-      "destination": "/index.html"
-    },
-    {
       "source": "/privacy-policy",
       "destination": "/index.html"
     },

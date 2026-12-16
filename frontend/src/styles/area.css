@@ -270,23 +270,6 @@
 }
 
 /* ==========================================================================
-   4B. Area Exclusive Interview Container
-   ========================================================================== */
-.area-interview-wrapper {
-  width: 100%;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1.5rem clamp(3.5rem, 6vw, 5.5rem);
-  box-sizing: border-box;
-}
-
-@media (max-width: 768px) {
-  .area-interview-wrapper {
-    padding: 0 1rem 3rem;
-  }
-}
-
-/* ==========================================================================
    5. Area Enquiry Section
    ========================================================================== */
 .area-lead-section {

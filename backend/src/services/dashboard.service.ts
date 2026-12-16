@@ -7,10 +7,9 @@
  *
  * RESPONSIBILITY:
  * - FOUNDER: Returns organization-wide KPIs, full pipeline breakdown, all today's visits,
- *   all recent leads, active projects count, and shared rental statistics.
+ *   all recent leads, and active projects count.
  * - EMPLOYEE: Returns personal workload KPIs (My Leads, New Leads, My Visits, In Progress),
- *   owned lead pipeline breakdown, today's visits for owned leads, owned recent leads,
- *   and identical shared rental statistics.
+ *   owned lead pipeline breakdown, today's visits for owned leads, and owned recent leads.
  * - Enforces server-side scoping so Employee clients never receive unowned Lead/Visit data.
  */
 
@@ -92,18 +91,12 @@ export type LeadPipelineSummary = {
   done: number;
 };
 
-export type SharedRentalMetrics = {
-  enquiryCount: number;
-  availablePropertyCount: number;
-};
-
 export type DashboardDataResponse = {
   role: AdminRole;
   metrics: DashboardMetrics;
   leadPipeline: LeadPipelineSummary;
   todayVisits: DashboardLeadItem[];
   recentLeads: DashboardLeadItem[];
-  rental: SharedRentalMetrics;
 };
 
 function formatLeadItem(lead: any): DashboardLeadItem {
@@ -146,8 +139,6 @@ export async function getDashboardData(
     doneLeadsCount,
     rawTodayVisits,
     rawRecentLeads,
-    rentalEnquiriesCount,
-    rentalPropertiesCount,
     activeProjectsCount,
   ] = await Promise.all([
     // 1. Total / My Leads
@@ -173,11 +164,7 @@ export async function getDashboardData(
       take: 5,
       select: leadSelect,
     }),
-    // 7. Shared Rental Enquiries
-    prisma.rentalEnquiry.count(),
-    // 8. Shared Rental Available Properties
-    prisma.rentalProperty.count(),
-    // 9. Active Projects (only calculated for Founder)
+    // 7. Active Projects (only calculated for Founder)
     isFounder
       ? prisma.project.count({ where: { publishStatus: "PUBLISHED" } })
       : Promise.resolve(0),
@@ -220,9 +207,5 @@ export async function getDashboardData(
     },
     todayVisits: todayVisitsFormatted,
     recentLeads: recentLeadsFormatted,
-    rental: {
-      enquiryCount: rentalEnquiriesCount,
-      availablePropertyCount: rentalPropertiesCount,
-    },
   };
 }

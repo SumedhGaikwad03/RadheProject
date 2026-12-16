@@ -3,7 +3,6 @@ import test from "node:test";
 import type { NextFunction, Request, Response } from "express";
 import { validateMediaUpload, validateMediaUrlCreation } from "./media.validator.js";
 import { validatePushSubscription } from "./push-subscription.validator.js";
-import { isPrivateAddress } from "../services/import/scraper.js";
 
 function runMiddleware(
   middleware: (req: Request, res: Response, next: NextFunction) => void,
@@ -87,15 +86,4 @@ test("validatePushSubscription enforces HTTPS public endpoints", async () => {
     body: { endpoint: "https://fcm.googleapis.com/fcm/send/abc", keys },
   });
   assert.equal(okErr, null);
-});
-
-test("isPrivateAddress blocks IPv4-mapped IPv6, CGNAT, and link-local addresses", () => {
-  assert.equal(isPrivateAddress("::ffff:127.0.0.1"), true);
-  assert.equal(isPrivateAddress("::ffff:169.254.169.254"), true);
-  assert.equal(isPrivateAddress("::ffff:7f00:1"), true);
-  assert.equal(isPrivateAddress("::"), true);
-  assert.equal(isPrivateAddress("100.64.0.1"), true);
-  assert.equal(isPrivateAddress("fe90::1"), true);
-  assert.equal(isPrivateAddress("8.8.8.8"), false);
-  assert.equal(isPrivateAddress("2606:4700:4700::1111"), false);
 });

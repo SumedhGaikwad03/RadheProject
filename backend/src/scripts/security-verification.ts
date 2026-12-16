@@ -273,27 +273,7 @@ async function runTests() {
       );
     }
 
-    // 14. SSRF Private IP / Localhost rejection in Import Scraper -> 502/400
-    {
-      const res = await fetch(`${baseUrl}/api/admin/import/analyze`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${validToken}`,
-        },
-        body: JSON.stringify({
-          url: "http://127.0.0.1:8080/internal-admin", // Private loopback URL
-        }),
-      });
-      const data: any = await res.json();
-      record(
-        "14. SSRF private IP blocked in Import Scraper (502 IMPORT_ANALYZE_FAILED)",
-        res.status === 502 && data.error?.code === "IMPORT_ANALYZE_FAILED",
-        `status=${res.status}, code=${data.error?.code}`,
-      );
-    }
-
-    // 15. Security Headers verification
+    // 14. Security Headers verification
     {
       const res = await fetch(`${baseUrl}/api/site`);
       const nosniff = res.headers.get("x-content-type-options");

@@ -80,7 +80,7 @@ export function AdminLoginPage() {
     <main className="admin-login-page">
       <div className="admin-login-card">
         <header className="admin-login-header">
-          <p className="admin-login-eyebrow">Virtual Reality</p>
+          <p className="admin-login-eyebrow">Radhe</p>
           <h1>Administration Portal</h1>
           <p className="admin-login-subtitle">Sign in to manage projects, areas, and leads.</p>
         </header>

@@ -22,7 +22,7 @@ export function FirmOverview({ site }: FirmOverviewProps) {
   const profile = site.firmProfile;
 
   const founderName = profile?.founderName || "Dipankar Jagtap";
-  const founderTitle = profile?.founderTitle || "Founder of Virtual Reality";
+  const founderTitle = profile?.founderTitle || "Founder of Radhe";
   const founderExperience =
     profile?.founderExperience ||
     "20+ years of experience in the real estate industry";
@@ -32,7 +32,7 @@ export function FirmOverview({ site }: FirmOverviewProps) {
   const companyDescription =
     profile?.companyDescription ||
     site.description ||
-    "Virtual Reality is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers.";
+    "Radhe is a real-estate discovery and advisory platform connecting homebuyers with residential developments from established developers.";
 
   const founderImage = profile?.founderImage;
 
@@ -52,7 +52,7 @@ export function FirmOverview({ site }: FirmOverviewProps) {
         <span className="section-eyebrow">PROPERTY ADVISORY</span>
         <h2 className="section-title">Experienced Property Guidance</h2>
         <p className="section-subtitle">
-          Virtual Reality helps homebuyers discover residential developments and navigate their property search with greater clarity.
+          Radhe helps homebuyers discover residential developments and navigate their property search with greater clarity.
         </p>
       </div>
 
@@ -99,7 +99,7 @@ export function FirmOverview({ site }: FirmOverviewProps) {
           )}
 
           <div className="company-philosophy-block">
-            <h4 className="company-overview-heading">About Virtual Reality</h4>
+            <h4 className="company-overview-heading">About Radhe</h4>
             <p className="company-description-text">{companyDescription}</p>
           </div>
 

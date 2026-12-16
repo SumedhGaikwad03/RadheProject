@@ -18,7 +18,6 @@ import { AboutFooter } from "../components/home/AboutFooter";
 import { AtmosphericHero } from "../components/home/AtmosphericHero";
 import { ContactAdvisorySection } from "../components/home/ContactAdvisorySection";
 import { ExploreAreas } from "../components/home/ExploreAreas";
-import { ExclusiveInterviewSection } from "../components/home/ExclusiveInterviewSection";
 import { FeaturedProjects } from "../components/home/FeaturedProjects";
 import { FirmOverview } from "../components/home/FirmOverview";
 import { HomeGallery } from "../components/home/HomeGallery";
@@ -55,7 +54,7 @@ export function HomePage() {
   if (isLoading) {
     return (
       <div className="home-loading-state" aria-busy="true">
-        <p>Loading Virtual Reality...</p>
+        <p>Loading Radhe...</p>
       </div>
     );
   }
@@ -93,16 +92,13 @@ export function HomePage() {
       {/* 5. FIRM GALLERY / MOMENTS */}
       <HomeGallery media={site.homeMedia} />
 
-      {/* 6. EXCLUSIVE INDUSTRY INTERVIEW */}
-      <ExclusiveInterviewSection />
-
-      {/* 7. FIRM OVERVIEW & FOUNDER IDENTITY */}
+      {/* 6. FIRM OVERVIEW & FOUNDER IDENTITY */}
       <FirmOverview site={site} />
 
-      {/* 8. CONNECT & ADVISORY SECTION */}
+      {/* 7. CONNECT & ADVISORY SECTION */}
       <ContactAdvisorySection site={site} />
 
-      {/* 9. ABOUT / COMPANY / FOOTER */}
+      {/* 8. ABOUT / COMPANY / FOOTER */}
       <AboutFooter site={site} />
     </main>
   );
