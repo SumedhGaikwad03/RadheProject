@@ -488,6 +488,16 @@ const adminProjectSelect = {
     },
   },
 
+  enquiryForm: {
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      subtitle: true,
+      isActive: true,
+    },
+  },
+
   createdAt: true,
   updatedAt: true,
 } satisfies Prisma.ProjectSelect;

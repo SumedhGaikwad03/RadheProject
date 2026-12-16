@@ -12,6 +12,9 @@ const AreaPage = lazy(() =>
 const EnquiryPage = lazy(() =>
   import("../pages/EnquiryPage").then((m) => ({ default: m.EnquiryPage })),
 );
+const PublicFormPage = lazy(() =>
+  import("../pages/PublicFormPage").then((m) => ({ default: m.PublicFormPage })),
+);
 const PrivacyPolicyPage = lazy(() =>
   import("../pages/PrivacyPolicyPage").then((m) => ({ default: m.PrivacyPolicyPage })),
 );
@@ -82,6 +85,9 @@ const CreateAdminPage = lazy(() =>
 );
 const AdminLocationsPage = lazy(() =>
   import("../pages/admin/AdminLocationsPage").then((m) => ({ default: m.AdminLocationsPage })),
+);
+const FormsPage = lazy(() =>
+  import("../pages/admin/FormsPage").then((m) => ({ default: m.FormsPage })),
 );
 
 function AdminSuspenseFallback() {
@@ -284,6 +290,17 @@ export function AppRouter() {
         }
       />
 
+      <Route
+        path="/admin/forms"
+        element={
+          <FounderRoute>
+            <Suspense fallback={<AdminSuspenseFallback />}>
+              <FormsPage />
+            </Suspense>
+          </FounderRoute>
+        }
+      />
+
       {/* Admin media */}
       <Route
         path="/admin/media"
@@ -415,7 +432,15 @@ export function AppRouter() {
         />
       </Route>
 
-      {/* Standalone customer property brief route (no header/footer/Tara/advisory popups) */}
+      {/* Standalone lead generation & customer property brief routes */}
+      <Route
+        path="/f/:slug"
+        element={
+          <Suspense fallback={<PublicSuspenseFallback />}>
+            <PublicFormPage />
+          </Suspense>
+        }
+      />
       <Route
         path="/enquiry"
         element={

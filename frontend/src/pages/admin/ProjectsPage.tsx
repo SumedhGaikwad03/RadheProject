@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AdminApiError } from "../../api/admin-client";
+import { createEnquiryForm } from "../../api/admin-forms";
 import { getProjects, updateProject } from "../../api/admin-projects";
 import { AdminLayout } from "../../components/admin/AdminLayout";
 import { DeactivateProjectModal } from "../../components/admin/DeactivateProjectModal";
@@ -64,6 +65,8 @@ function ProjectListPage({ onAdd }: { onAdd: () => void }) {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [deactivatingProject, setDeactivatingProject] = useState<AdminProject | null>(null);
   const [isUpdatingId, setIsUpdatingId] = useState<string | null>(null);
+  const [copiedProjectId, setCopiedProjectId] = useState<string | null>(null);
+  const [generatingFormId, setGeneratingFormId] = useState<string | null>(null);
 
   function loadProjects() {
     return getProjects()
@@ -118,6 +121,56 @@ function ProjectListPage({ onAdd }: { onAdd: () => void }) {
       setActionError(errorMessage(requestError));
     } finally {
       setIsUpdatingId(null);
+    }
+  }
+
+  async function handleCopyFormLink(projectId: string, slug: string) {
+    const shareUrl = `${window.location.origin}/f/${slug}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedProjectId(projectId);
+      setTimeout(() => setCopiedProjectId((curr) => (curr === projectId ? null : curr)), 2000);
+    } catch {
+      setSuccessMessage(`Shareable form URL: ${shareUrl}`);
+    }
+  }
+
+  async function handleGenerateForm(project: AdminProject) {
+    setActionError(null);
+    setSuccessMessage(null);
+    setGeneratingFormId(project.id);
+    try {
+      const created = await createEnquiryForm({ projectId: project.id });
+      const form = created.data;
+      setProjects((prev) =>
+        prev.map((p) =>
+          p.id === project.id
+            ? {
+                ...p,
+                enquiryForm: {
+                  id: form.id,
+                  slug: form.slug,
+                  title: form.title,
+                  subtitle: form.subtitle,
+                  isActive: form.isActive,
+                },
+              }
+            : p,
+        ),
+      );
+      const shareUrl = `${window.location.origin}/f/${form.slug}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        setSuccessMessage(`Lead form generated and link copied: ${shareUrl}`);
+      } catch {
+        setSuccessMessage(`Lead form generated: ${shareUrl}`);
+      }
+    } catch (err) {
+      setActionError(
+        err instanceof AdminApiError ? err.message : "Unable to generate form link.",
+      );
+    } finally {
+      setGeneratingFormId(null);
     }
   }
 
@@ -211,6 +264,35 @@ function ProjectListPage({ onAdd }: { onAdd: () => void }) {
                       disabled={isMutating}
                     >
                       {isMutating ? "Updating..." : "Activate"}
+                    </button>
+                  )}
+
+                  {project.enquiryForm ? (
+                    <>
+                      <button
+                        type="button"
+                        className="admin-action admin-action--secondary"
+                        onClick={() => void handleCopyFormLink(project.id, project.enquiryForm!.slug)}
+                      >
+                        {copiedProjectId === project.id ? "Link Copied ✓" : "Copy Form Link"}
+                      </button>
+                      <a
+                        className="admin-action admin-action--secondary"
+                        href={`/f/${project.enquiryForm.slug}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Open Form
+                      </a>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      className="admin-action admin-action--secondary"
+                      onClick={() => void handleGenerateForm(project)}
+                      disabled={generatingFormId === project.id}
+                    >
+                      {generatingFormId === project.id ? "Generating..." : "Generate Form"}
                     </button>
                   )}
 

@@ -20,6 +20,7 @@ const leadSelect = {
   areaId: true,
   projectId: true,
   configurationId: true,
+  formId: true,
   createdById: true,
   ownerId: true,
   createdBy: { select: { id: true, name: true, email: true, role: true } },
@@ -27,6 +28,7 @@ const leadSelect = {
   area: { select: { id: true, name: true, slug: true } },
   project: { select: { id: true, name: true, slug: true } },
   configuration: { select: { id: true, name: true } },
+  form: { select: { id: true, slug: true, title: true } },
   message: true,
   visitDate: true,
   visitTime: true,
@@ -71,6 +73,7 @@ export class LeadRepository {
     areaId?: string;
     projectId?: string;
     configurationId?: string;
+    formId?: string;
     createdById?: string | null;
     ownerId?: string | null;
     message?: string;

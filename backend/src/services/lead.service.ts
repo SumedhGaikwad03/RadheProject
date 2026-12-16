@@ -30,6 +30,7 @@ export type CreateLeadInput = {
   areaId?: string;
   projectId?: string;
   configurationId?: string;
+  formId?: string;
   message?: string;
   visitDate?: string;
   visitTime?: string;
@@ -90,6 +91,7 @@ export type AdminLead = {
   area: { id: string; name: string; slug: string } | null;
   project: { id: string; name: string; slug: string } | null;
   configuration: { id: string; name: string } | null;
+  form: { id: string; slug: string; title: string } | null;
   createdById: string | null;
   ownerId: string | null;
   createdBy: { id: string; name: string | null; email: string; role: AdminRole } | null;
@@ -111,6 +113,7 @@ function toAdminLead(lead: {
   area: { id: string; name: string; slug: string } | null;
   project: { id: string; name: string; slug: string } | null;
   configuration: { id: string; name: string } | null;
+  form?: { id: string; slug: string; title: string } | null;
   createdById?: string | null;
   ownerId?: string | null;
   createdBy?: { id: string; name: string | null; email: string; role: AdminRole } | null;
@@ -131,6 +134,7 @@ function toAdminLead(lead: {
     area: lead.area,
     project: lead.project,
     configuration: lead.configuration,
+    form: lead.form ?? null,
     createdById: lead.createdById ?? null,
     ownerId: lead.ownerId ?? null,
     createdBy: lead.createdBy ?? null,
@@ -250,6 +254,7 @@ export async function createLead(input: CreateLeadInput) {
     areaId: context.areaId,
     projectId: context.projectId,
     configurationId: context.configurationId,
+    formId: input.formId,
     createdById: null,
     ownerId: founder?.id ?? null,
     message: input.message,

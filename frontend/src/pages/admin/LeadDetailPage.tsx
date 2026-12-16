@@ -184,6 +184,11 @@ export function LeadDetailPage() {
         <p><strong>Area:</strong> {lead.area?.name ?? "—"}</p>
         <p><strong>Project:</strong> {lead.project?.name ?? "General enquiry"}</p>
         <p><strong>Configuration:</strong> {lead.configuration?.name ?? "—"}</p>
+        {lead.form && (
+          <p>
+            <strong>Lead Form:</strong> {lead.form.title} (<code>/f/{lead.form.slug}</code>)
+          </p>
+        )}
         <p>
           <strong>Creator:</strong>{" "}
           <span className="admin-lead-creator-tag">

@@ -132,6 +132,7 @@ model Project {
   highlights     ProjectHighlight[]
   amenities      ProjectAmenity[]
   leads          Lead[]
+  enquiryForm    EnquiryForm?
 
   @@unique([areaId, slug])
   @@index([areaId])
@@ -228,6 +229,9 @@ model Lead {
   ownerId String?
   owner   Admin?   @relation("LeadOwner", fields: [ownerId], references: [id], onDelete: SetNull)
 
+  formId String?
+  form   EnquiryForm? @relation(fields: [formId], references: [id], onDelete: SetNull)
+
   message   String?
   visitDate String?
   visitTime String?
@@ -242,6 +246,7 @@ model Lead {
   @@index([configurationId])
   @@index([createdById])
   @@index([ownerId])
+  @@index([formId])
   @@index([status])
   @@index([visitDate])
 }
@@ -326,5 +331,23 @@ enum MediaContext {
   AREA
   PROJECT
   CONFIGURATION
+}
+
+model EnquiryForm {
+  id        String   @id @default(uuid())
+  projectId String   @unique
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  slug      String   @unique
+  title     String
+  subtitle  String?
+  isActive  Boolean  @default(true)
+
+  leads     Lead[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
 }
 

@@ -193,9 +193,14 @@ export function AdminLayout({
                 Dashboard
               </NavLink>
               {admin?.role === "FOUNDER" && (
-                <NavLink to="/admin/projects" onClick={closeDrawer}>
-                  Projects
-                </NavLink>
+                <>
+                  <NavLink to="/admin/projects" onClick={closeDrawer}>
+                    Projects
+                  </NavLink>
+                  <NavLink to="/admin/forms" onClick={closeDrawer}>
+                    Lead Forms
+                  </NavLink>
+                </>
               )}
             </div>
           </div>
@@ -261,9 +266,14 @@ export function AdminLayout({
               Dashboard
             </NavLink>
             {admin?.role === "FOUNDER" && (
-              <NavLink to="/admin/projects">
-                Projects
-              </NavLink>
+              <>
+                <NavLink to="/admin/projects">
+                  Projects
+                </NavLink>
+                <NavLink to="/admin/forms">
+                  Lead Forms
+                </NavLink>
+              </>
             )}
             <div className="admin-nav-group">
               <span className="admin-nav-group-title">Leads</span>

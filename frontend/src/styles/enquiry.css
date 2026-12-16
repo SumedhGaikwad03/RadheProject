@@ -114,6 +114,21 @@
   max-width: 420px;
 }
 
+.enquiry-context-pill {
+  display: inline-block;
+  margin: 0 auto 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: #f3eee3;
+  border: 1px solid #ded5c3;
+  color: #112821;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* Section Headings with Extending Divider */
 .enquiry-section {
   margin-bottom: 1.875rem;
@@ -447,6 +462,61 @@
   display: flex;
   justify-content: center;
   gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.enquiry-success-actions--stack {
+  flex-direction: column;
+  align-items: center;
+}
+
+.enquiry-btn-whatsapp {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.95rem 2rem;
+  background-color: #167a3f;
+  color: #ffffff;
+  border: 1px solid #167a3f;
+  border-radius: 3px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px -2px rgba(22, 122, 63, 0.28);
+}
+
+.enquiry-btn-whatsapp:hover {
+  background-color: #126433;
+  border-color: #126433;
+}
+
+.enquiry-btn-secondary {
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  color: #112821;
+  border: 1px solid #d5cebf;
+  border-radius: 3px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enquiry-btn-secondary:hover {
+  border-color: #112821;
+  background-color: #f7f4ed;
 }
 
 .enquiry-btn-primary {

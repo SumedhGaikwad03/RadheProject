@@ -8,6 +8,7 @@ export type AdminLead = {
   area: { id: string; name: string; slug: string } | null;
   project: { id: string; name: string; slug: string } | null;
   configuration: { id: string; name: string } | null;
+  form?: { id: string; slug: string; title: string } | null;
   createdById?: string | null;
   ownerId?: string | null;
   createdBy?: { id: string; name: string | null; email: string; role: string } | null;

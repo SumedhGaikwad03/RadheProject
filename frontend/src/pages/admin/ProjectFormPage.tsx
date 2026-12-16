@@ -15,6 +15,7 @@ import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AdminApiError } from "../../api/admin-client";
+import { createEnquiryForm } from "../../api/admin-forms";
 import { getAreas } from "../../api/admin-areas";
 import {
   createProject,
@@ -149,6 +150,10 @@ export function ProjectFormPage() {
   const [highlightError, setHighlightError] = useState<string | null>(null);
   const [highlightSuccess, setHighlightSuccess] = useState<string | null>(null);
   const [isHighlightsSubmitting, setIsHighlightsSubmitting] = useState(false);
+  const [enquiryForm, setEnquiryForm] = useState<AdminProject["enquiryForm"]>(null);
+  const [isGeneratingForm, setIsGeneratingForm] = useState(false);
+  const [formBanner, setFormBanner] = useState<string | null>(null);
+  const [formCopied, setFormCopied] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -180,6 +185,7 @@ export function ProjectFormPage() {
           const loadedHighlights = response.data.highlights ?? [];
           setHighlights(loadedHighlights);
           setOriginalHighlights(loadedHighlights);
+          setEnquiryForm(response.data.enquiryForm ?? null);
         }
       })
       .catch((requestError: unknown) => {
@@ -684,6 +690,84 @@ export function ProjectFormPage() {
               onClick={() => setIsAddingAmenity(true)}
             >
               + Add Amenity
+            </button>
+          )}
+        </section>
+      )}
+
+      {id && (
+        <section className="admin-card" style={{ marginTop: "1.5rem" }}>
+          <h2>Shareable Lead Form (1-to-1)</h2>
+          <p className="admin-amenities-subtitle">
+            Generate a standalone lead-generation form URL for this project. Submissions enter the Lead pipeline with a direct WhatsApp chat button.
+          </p>
+          {formBanner && (
+            <div className="admin-alert-banner admin-alert-banner--error" role="alert">
+              {formBanner}
+            </div>
+          )}
+          {enquiryForm ? (
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.75rem" }}>
+              <a
+                href={`${window.location.origin}/f/${enquiryForm.slug}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {`${window.location.origin}/f/${enquiryForm.slug}`}
+              </a>
+              <span
+                className={`admin-badge ${
+                  enquiryForm.isActive ? "admin-badge--active" : "admin-badge--inactive"
+                }`}
+              >
+                {enquiryForm.isActive ? "Active" : "Paused"}
+              </span>
+              <button
+                type="button"
+                className="admin-action admin-action--primary"
+                onClick={() => {
+                  const shareUrl = `${window.location.origin}/f/${enquiryForm.slug}`;
+                  void navigator.clipboard.writeText(shareUrl).then(() => {
+                    setFormCopied(true);
+                    setTimeout(() => setFormCopied(false), 2000);
+                  });
+                }}
+              >
+                {formCopied ? "Copied ✓" : "Copy Link"}
+              </button>
+              <Link className="admin-action admin-action--secondary" to="/admin/forms">
+                Manage in Lead Forms
+              </Link>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="admin-action admin-action--primary"
+              disabled={isGeneratingForm}
+              onClick={async () => {
+                setFormBanner(null);
+                setIsGeneratingForm(true);
+                try {
+                  const res = await createEnquiryForm({ projectId: id });
+                  setEnquiryForm({
+                    id: res.data.id,
+                    slug: res.data.slug,
+                    title: res.data.title,
+                    subtitle: res.data.subtitle,
+                    isActive: res.data.isActive,
+                  });
+                } catch (err) {
+                  setFormBanner(
+                    err instanceof AdminApiError
+                      ? err.message
+                      : "Unable to generate form link.",
+                  );
+                } finally {
+                  setIsGeneratingForm(false);
+                }
+              }}
+            >
+              {isGeneratingForm ? "Generating..." : "Generate Form Link"}
             </button>
           )}
         </section>

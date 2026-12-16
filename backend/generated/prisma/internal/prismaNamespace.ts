@@ -408,7 +408,8 @@ export const ModelName = {
   PushSubscription: 'PushSubscription',
   PasswordResetToken: 'PasswordResetToken',
   FirmContact: 'FirmContact',
-  FirmProfile: 'FirmProfile'
+  FirmProfile: 'FirmProfile',
+  EnquiryForm: 'EnquiryForm'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "area" | "configuration" | "project" | "projectHighlight" | "projectAmenity" | "media" | "lead" | "admin" | "pushSubscription" | "passwordResetToken" | "firmContact" | "firmProfile"
+    modelProps: "area" | "configuration" | "project" | "projectHighlight" | "projectAmenity" | "media" | "lead" | "admin" | "pushSubscription" | "passwordResetToken" | "firmContact" | "firmProfile" | "enquiryForm"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1316,6 +1317,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    EnquiryForm: {
+      payload: Prisma.$EnquiryFormPayload<ExtArgs>
+      fields: Prisma.EnquiryFormFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EnquiryFormFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EnquiryFormFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>
+        }
+        findFirst: {
+          args: Prisma.EnquiryFormFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EnquiryFormFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>
+        }
+        findMany: {
+          args: Prisma.EnquiryFormFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>[]
+        }
+        create: {
+          args: Prisma.EnquiryFormCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>
+        }
+        createMany: {
+          args: Prisma.EnquiryFormCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EnquiryFormCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>[]
+        }
+        delete: {
+          args: Prisma.EnquiryFormDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>
+        }
+        update: {
+          args: Prisma.EnquiryFormUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>
+        }
+        deleteMany: {
+          args: Prisma.EnquiryFormDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EnquiryFormUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EnquiryFormUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>[]
+        }
+        upsert: {
+          args: Prisma.EnquiryFormUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnquiryFormPayload>
+        }
+        aggregate: {
+          args: Prisma.EnquiryFormAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEnquiryForm>
+        }
+        groupBy: {
+          args: Prisma.EnquiryFormGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EnquiryFormGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EnquiryFormCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EnquiryFormCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1466,6 +1541,7 @@ export const LeadScalarFieldEnum = {
   configurationId: 'configurationId',
   createdById: 'createdById',
   ownerId: 'ownerId',
+  formId: 'formId',
   message: 'message',
   visitDate: 'visitDate',
   visitTime: 'visitTime',
@@ -1551,6 +1627,20 @@ export const FirmProfileScalarFieldEnum = {
 } as const
 
 export type FirmProfileScalarFieldEnum = (typeof FirmProfileScalarFieldEnum)[keyof typeof FirmProfileScalarFieldEnum]
+
+
+export const EnquiryFormScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  slug: 'slug',
+  title: 'title',
+  subtitle: 'subtitle',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EnquiryFormScalarFieldEnum = (typeof EnquiryFormScalarFieldEnum)[keyof typeof EnquiryFormScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1948,6 +2038,7 @@ export type GlobalOmitConfig = {
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   firmContact?: Prisma.FirmContactOmit
   firmProfile?: Prisma.FirmProfileOmit
+  enquiryForm?: Prisma.EnquiryFormOmit
 }
 
 /* Types for Logging */

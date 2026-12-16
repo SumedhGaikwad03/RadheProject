@@ -90,6 +90,13 @@ function toAdminProject(project: {
     text: string;
     sortOrder: number;
   }[];
+  enquiryForm?: {
+    id: string;
+    slug: string;
+    title: string;
+    subtitle: string | null;
+    isActive: boolean;
+  } | null;
   createdAt: Date;
   updatedAt: Date;
 }) {
@@ -109,6 +116,7 @@ function toAdminProject(project: {
     publishStatus: project.publishStatus,
     amenities: project.amenities ?? [],
     highlights: project.highlights ?? [],
+    enquiryForm: project.enquiryForm ?? null,
     createdAt: project.createdAt,
     updatedAt: project.updatedAt,
   };

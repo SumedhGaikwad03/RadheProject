@@ -77,3 +77,8 @@ export type FirmContact = Prisma.FirmContactModel
  * 
  */
 export type FirmProfile = Prisma.FirmProfileModel
+/**
+ * Model EnquiryForm
+ * 
+ */
+export type EnquiryForm = Prisma.EnquiryFormModel

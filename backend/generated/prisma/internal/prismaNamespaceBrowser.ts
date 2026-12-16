@@ -62,7 +62,8 @@ export const ModelName = {
   PushSubscription: 'PushSubscription',
   PasswordResetToken: 'PasswordResetToken',
   FirmContact: 'FirmContact',
-  FirmProfile: 'FirmProfile'
+  FirmProfile: 'FirmProfile',
+  EnquiryForm: 'EnquiryForm'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -192,6 +193,7 @@ export const LeadScalarFieldEnum = {
   configurationId: 'configurationId',
   createdById: 'createdById',
   ownerId: 'ownerId',
+  formId: 'formId',
   message: 'message',
   visitDate: 'visitDate',
   visitTime: 'visitTime',
@@ -277,6 +279,20 @@ export const FirmProfileScalarFieldEnum = {
 } as const
 
 export type FirmProfileScalarFieldEnum = (typeof FirmProfileScalarFieldEnum)[keyof typeof FirmProfileScalarFieldEnum]
+
+
+export const EnquiryFormScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  slug: 'slug',
+  title: 'title',
+  subtitle: 'subtitle',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EnquiryFormScalarFieldEnum = (typeof EnquiryFormScalarFieldEnum)[keyof typeof EnquiryFormScalarFieldEnum]
 
 
 export const SortOrder = {

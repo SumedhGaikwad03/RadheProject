@@ -46,6 +46,13 @@ export type AdminProject = {
   publishStatus: PublishStatus;
   amenities?: ProjectAmenity[];
   highlights?: ProjectHighlight[];
+  enquiryForm?: {
+    id: string;
+    slug: string;
+    title: string;
+    subtitle: string | null;
+    isActive: boolean;
+  } | null;
   createdAt: string;
   updatedAt: string;
 };

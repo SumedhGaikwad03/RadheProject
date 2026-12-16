@@ -246,6 +246,11 @@ export function LeadsPage() {
                     <span className="admin-lead-creator-tag">
                       {creatorLabel(lead)}
                     </span>
+                    {lead.form && (
+                      <span className="admin-lead-creator-tag">
+                        Form: {lead.form.title}
+                      </span>
+                    )}
                   </div>
                 </div>
 

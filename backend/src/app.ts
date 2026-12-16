@@ -24,6 +24,7 @@ import adminPushSubscriptionRoutes from "./routes/admin/push-subscription.routes
 import adminContactRoutes from "./routes/admin/contact.routes.js";
 import adminFirmProfileRoutes from "./routes/admin/firm-profile.routes.js";
 import adminDashboardRoutes from "./routes/admin/dashboard.routes.js";
+import adminEnquiryFormRoutes from "./routes/admin/enquiry-form.routes.js";
 import {
   locationRouter as adminLocationRouter,
   locationsRouter as adminLocationsRouter,
@@ -39,6 +40,7 @@ import { projectAmenityRouter } from "./routes/admin/amenity.routes.js";
 import { projectHighlightRouter } from "./routes/admin/highlight.routes.js";
 import siteRoutes from "./routes/public/site.routes.js";
 import leadRoutes from "./routes/public/lead.routes.js";
+import enquiryFormRoutes from "./routes/public/enquiry-form.routes.js";
 import seoRoutes from "./routes/public/seo.routes.js";
 import {
   CACHE_POLICY_PRIVATE,
@@ -166,6 +168,7 @@ app.use("/api/search", searchRoutes);
 //console.log("SEARCH ROUTES REGISTERED");
 app.use("/api/site", siteRoutes);
 app.use("/api/leads", leadRoutes);
+app.use("/api/forms", enquiryFormRoutes);
 
 // Enforce private, non-cacheable headers across all administrative routes
 app.use("/api/admin", (_req: express.Request, res: express.Response, next: express.NextFunction) => {
@@ -189,6 +192,7 @@ app.use("/api/admin/locations", adminLocationsRouter);
 app.use("/api/admin/push-subscriptions", adminPushSubscriptionRoutes);
 app.use("/api/admin/contact", adminContactRoutes);
 app.use("/api/admin/firm-profile", adminFirmProfileRoutes);
+app.use("/api/admin/forms", adminEnquiryFormRoutes);
 
 // Public SEO and search engine directives router (registered after all /api/* routes)
 app.use(seoRoutes);
@@ -204,8 +208,10 @@ app.use((error: any, req: express.Request, res: express.Response, _next: express
     res.setHeader("Cache-Control", CACHE_POLICY_PRIVATE);
   } else if (
     req.method === "GET" &&
-    (error?.code === "PROJECT_NOT_FOUND" || error?.code === "AREA_NOT_FOUND") &&
-    (req.originalUrl?.startsWith("/api/areas") || req.baseUrl?.startsWith("/api/areas"))
+    (((error?.code === "PROJECT_NOT_FOUND" || error?.code === "AREA_NOT_FOUND") &&
+      (req.originalUrl?.startsWith("/api/areas") || req.baseUrl?.startsWith("/api/areas"))) ||
+      (error?.code === "FORM_NOT_FOUND" &&
+        (req.originalUrl?.startsWith("/api/forms") || req.baseUrl?.startsWith("/api/forms"))))
   ) {
     // Explicitly handled public entity 404s on GET get the short 60s edge cache policy
     res.setHeader("Cache-Control", CACHE_POLICY_NOT_FOUND);
@@ -534,6 +540,34 @@ app.use((error: any, req: express.Request, res: express.Response, _next: express
   if (error?.code === "INVALID_LEAD_REQUEST") {
     res.status(400).json({
       error: { code: "INVALID_LEAD_REQUEST", message: error.message },
+    });
+    return;
+  }
+
+  if (error?.code === "FORM_NOT_FOUND") {
+    res.status(404).json({
+      error: { code: "FORM_NOT_FOUND", message: "Enquiry form not found" },
+    });
+    return;
+  }
+
+  if (error?.code === "FORM_INACTIVE") {
+    res.status(410).json({
+      error: { code: "FORM_INACTIVE", message: "Enquiries for this form are currently paused" },
+    });
+    return;
+  }
+
+  if (error?.code === "FORM_SLUG_EXISTS" || error?.code === "PROJECT_FORM_EXISTS") {
+    res.status(409).json({
+      error: { code: error.code, message: error.message },
+    });
+    return;
+  }
+
+  if (error?.code === "INVALID_FORM_REQUEST") {
+    res.status(400).json({
+      error: { code: "INVALID_FORM_REQUEST", message: error.message },
     });
     return;
   }
