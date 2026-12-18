@@ -173,15 +173,15 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://your-backend.onrender.com/api/:path*"
+      "destination": "https://radheproject.onrender.com/api/:path*"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "https://your-backend.onrender.com/sitemap.xml"
+      "destination": "https://radheproject.onrender.com/sitemap.xml"
     },
     {
       "source": "/robots.txt",
-      "destination": "https://your-backend.onrender.com/robots.txt"
+      "destination": "https://radheproject.onrender.com/robots.txt"
     },
     {
       "source": "/admin",
@@ -213,23 +213,23 @@
     },
     {
       "source": "/projects-in-pune",
-      "destination": "https://your-backend.onrender.com/seo/city-hub"
+      "destination": "https://radheproject.onrender.com/seo/city-hub"
     },
     {
       "source": "/location/:locationSlug",
-      "destination": "https://your-backend.onrender.com/seo/location/:locationSlug"
+      "destination": "https://radheproject.onrender.com/seo/location/:locationSlug"
     },
     {
       "source": "/:areaSlug/:locationSlug/:projectSlug",
-      "destination": "https://your-backend.onrender.com/seo/project/:areaSlug/:locationSlug/:projectSlug"
+      "destination": "https://radheproject.onrender.com/seo/project/:areaSlug/:locationSlug/:projectSlug"
     },
     {
       "source": "/:areaSlug",
-      "destination": "https://your-backend.onrender.com/seo/area/:areaSlug"
+      "destination": "https://radheproject.onrender.com/seo/area/:areaSlug"
     },
     {
       "source": "/",
-      "destination": "https://your-backend.onrender.com/seo/home"
+      "destination": "https://radheproject.onrender.com/seo/home"
     },
     {
       "source": "/((?!assets/).*)",
