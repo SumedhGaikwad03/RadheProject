@@ -64,6 +64,7 @@ export async function getPublicForm(
   try {
     response = await fetch(`${API_BASE_URL}/forms/${encodeURIComponent(slug)}`, {
       signal,
+      cache: "no-cache",
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {

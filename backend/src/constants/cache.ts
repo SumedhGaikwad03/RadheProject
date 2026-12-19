@@ -4,8 +4,9 @@
  * administrative interfaces, search queries, not-found states, and error responses.
  *
  * POLICIES:
- * - CACHE_POLICY_CATALOG: 60s client TTL, 12h edge CDN TTL, 7d stale-while-revalidate.
- *   Used for public catalog entities (site config, areas, projects, search catalog).
+ * - CACHE_POLICY_CATALOG: Immediate revalidation (0s browser/edge TTL) so admin edits
+ *   (areas, projects, media, contact, firm profile) appear immediately on public routes while
+ *   Render's in-memory public cache serves warm reads and clears on mutation.
  * - CACHE_POLICY_SEARCH: 0s client TTL, 5m edge CDN TTL, 1h stale-while-revalidate.
  *   Used for public natural language property search query results.
  * - CACHE_POLICY_NOT_FOUND: 0s client TTL, 60s edge CDN TTL, must-revalidate.
@@ -17,7 +18,7 @@
  */
 
 export const CACHE_POLICY_CATALOG =
-  "public, max-age=60, s-maxage=43200, stale-while-revalidate=604800";
+  "public, max-age=0, s-maxage=0, must-revalidate";
 
 export const CACHE_POLICY_SEARCH =
   "public, max-age=0, s-maxage=300, stale-while-revalidate=3600";

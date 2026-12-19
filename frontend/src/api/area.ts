@@ -32,7 +32,7 @@ export async function getArea(
   try {
     response = await fetch(
       `${API_BASE_URL}/areas/${encodeURIComponent(areaSlug)}`,
-      { signal },
+      { signal, cache: "no-cache" },
     );
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {

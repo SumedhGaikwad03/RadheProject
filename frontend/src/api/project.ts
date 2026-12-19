@@ -42,7 +42,7 @@ export async function getProject(
   try {
     response = await fetch(
       `${API_BASE_URL}/areas/${path}`,
-      { signal },
+      { signal, cache: "no-cache" },
     );
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {

@@ -1,5 +1,36 @@
 import { API_BASE_URL } from "./config";
 import { clearAccessToken, getAccessToken } from "../auth/auth-storage";
+import { invalidatePublicCatalogCaches } from "./public-cache";
+
+const PUBLIC_CATALOG_ADMIN_PREFIXES = [
+  "/admin/areas",
+  "/admin/projects",
+  "/admin/configurations",
+  "/admin/media",
+  "/admin/contact",
+  "/admin/firm-profile",
+  "/admin/forms",
+];
+
+function shouldInvalidatePublicCatalog(
+  method: string | undefined,
+  path: string,
+): boolean {
+  const normalizedMethod = (method ?? "GET").toUpperCase();
+  if (
+    normalizedMethod !== "POST" &&
+    normalizedMethod !== "PATCH" &&
+    normalizedMethod !== "PUT" &&
+    normalizedMethod !== "DELETE"
+  ) {
+    return false;
+  }
+
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return PUBLIC_CATALOG_ADMIN_PREFIXES.some((prefix) =>
+    normalizedPath.startsWith(prefix),
+  );
+}
 
 export class AdminApiError extends Error {
   constructor(
@@ -61,6 +92,10 @@ export async function adminRequest<T>(
       // Use fallback
     }
     throw new AdminApiError(errorMessage, response.status);
+  }
+
+  if (shouldInvalidatePublicCatalog(options.method, path)) {
+    invalidatePublicCatalogCaches();
   }
 
   return (await response.json()) as T;

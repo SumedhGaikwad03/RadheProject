@@ -26,7 +26,10 @@ export async function getSite(signal?: AbortSignal): Promise<Site> {
   let response: Response;
 
   try {
-    response = await fetch(`${API_BASE_URL}/site`, { signal });
+    response = await fetch(`${API_BASE_URL}/site`, {
+      signal,
+      cache: "no-cache",
+    });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
       throw error;

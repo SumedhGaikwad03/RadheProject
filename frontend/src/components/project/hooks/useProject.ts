@@ -12,16 +12,43 @@
 
 import { useEffect, useState } from "react";
 import { getProject, ProjectApiError } from "../../../api/project";
+import {
+  PUBLIC_CACHE_INVALIDATED_EVENT,
+  invalidatePublicCatalogCaches,
+  isPublicCacheStale,
+} from "../../../api/public-cache";
 import type { Project } from "../../../types/project";
 
-const projectCache = new Map<string, Project>();
+const projectCache = new Map<string, { data: Project; cachedAt: number }>();
 
-export function invalidateProjectCache(cacheKey?: string) {
+function clearLocalProjectCache(cacheKey?: string) {
   if (cacheKey) {
     projectCache.delete(cacheKey);
   } else {
     projectCache.clear();
   }
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener(PUBLIC_CACHE_INVALIDATED_EVENT, () => {
+    clearLocalProjectCache();
+  });
+}
+
+export function invalidateProjectCache(cacheKey?: string) {
+  clearLocalProjectCache(cacheKey);
+  invalidatePublicCatalogCaches();
+}
+
+function getFreshCachedProject(cacheKey: string | null): Project | null {
+  if (!cacheKey) return null;
+  const entry = projectCache.get(cacheKey);
+  if (!entry) return null;
+  if (isPublicCacheStale(entry.cachedAt)) {
+    projectCache.delete(cacheKey);
+    return null;
+  }
+  return entry.data;
 }
 
 /**
@@ -80,18 +107,18 @@ export function useProject(
       : null;
 
   // Hydrate cache synchronously from initial data bootstrap on first load if matching
-  if (cacheKey && !projectCache.has(cacheKey)) {
+  if (cacheKey && getFreshCachedProject(cacheKey) === null) {
     const initialData = getInitialProjectData(cacheKey);
     if (initialData) {
-      projectCache.set(cacheKey, initialData);
+      projectCache.set(cacheKey, { data: initialData, cachedAt: Date.now() });
     }
   }
 
   const [project, setProject] = useState<Project | null>(() =>
-    cacheKey ? projectCache.get(cacheKey) ?? null : null,
+    getFreshCachedProject(cacheKey),
   );
   const [isLoading, setIsLoading] = useState(() =>
-    cacheKey ? !projectCache.has(cacheKey) : false,
+    cacheKey ? getFreshCachedProject(cacheKey) === null : false,
   );
   const [loadError, setLoadError] = useState<"not-found" | "error" | null>(
     null,
@@ -104,8 +131,9 @@ export function useProject(
       return;
     }
 
-    if (projectCache.has(cacheKey)) {
-      setProject(projectCache.get(cacheKey)!);
+    const cached = getFreshCachedProject(cacheKey);
+    if (cached) {
+      setProject(cached);
       setIsLoading(false);
       setLoadError(null);
       return;
@@ -123,7 +151,7 @@ export function useProject(
       controller.signal,
     )
       .then((data) => {
-        projectCache.set(cacheKey, data);
+        projectCache.set(cacheKey, { data, cachedAt: Date.now() });
         setProject(data);
       })
       .catch((error: unknown) => {

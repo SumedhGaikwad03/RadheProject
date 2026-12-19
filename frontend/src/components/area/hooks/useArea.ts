@@ -12,11 +12,16 @@
 
 import { useEffect, useState } from "react";
 import { AreaApiError, getArea } from "../../../api/area";
+import {
+  PUBLIC_CACHE_INVALIDATED_EVENT,
+  invalidatePublicCatalogCaches,
+  isPublicCacheStale,
+} from "../../../api/public-cache";
 import type { PublicArea } from "../../../types/area";
 
-const areaCache = new Map<string, PublicArea>();
+const areaCache = new Map<string, { data: PublicArea; cachedAt: number }>();
 
-export function invalidateAreaCache(slug?: string) {
+function clearLocalAreaCache(slug?: string) {
   if (slug) {
     areaCache.delete(slug);
   } else {
@@ -24,12 +29,34 @@ export function invalidateAreaCache(slug?: string) {
   }
 }
 
+if (typeof window !== "undefined") {
+  window.addEventListener(PUBLIC_CACHE_INVALIDATED_EVENT, () => {
+    clearLocalAreaCache();
+  });
+}
+
+export function invalidateAreaCache(slug?: string) {
+  clearLocalAreaCache(slug);
+  invalidatePublicCatalogCaches();
+}
+
+function getFreshCachedArea(slug: string | undefined): PublicArea | null {
+  if (!slug) return null;
+  const entry = areaCache.get(slug);
+  if (!entry) return null;
+  if (isPublicCacheStale(entry.cachedAt)) {
+    areaCache.delete(slug);
+    return null;
+  }
+  return entry.data;
+}
+
 export function useArea(areaSlug: string | undefined) {
   const [area, setArea] = useState<PublicArea | null>(() =>
-    areaSlug ? areaCache.get(areaSlug) ?? null : null,
+    getFreshCachedArea(areaSlug),
   );
   const [isLoading, setIsLoading] = useState(() =>
-    areaSlug ? !areaCache.has(areaSlug) : false,
+    areaSlug ? getFreshCachedArea(areaSlug) === null : false,
   );
   const [loadError, setLoadError] = useState<"not-found" | "error" | null>(null);
 
@@ -40,8 +67,9 @@ export function useArea(areaSlug: string | undefined) {
       return;
     }
 
-    if (areaCache.has(areaSlug)) {
-      setArea(areaCache.get(areaSlug)!);
+    const cached = getFreshCachedArea(areaSlug);
+    if (cached) {
+      setArea(cached);
       setIsLoading(false);
       setLoadError(null);
       return;
@@ -54,7 +82,7 @@ export function useArea(areaSlug: string | undefined) {
 
     getArea(areaSlug, controller.signal)
       .then((data) => {
-        areaCache.set(areaSlug, data);
+        areaCache.set(areaSlug, { data, cachedAt: Date.now() });
         setArea(data);
       })
       .catch((error: unknown) => {

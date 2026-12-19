@@ -36,9 +36,9 @@ import {
 } from "../../services/seo/seo-renderer.service.js";
 
 export const CACHE_POLICY_LONG =
-  "public, max-age=60, s-maxage=86400, stale-while-revalidate=604800";
+  "public, max-age=0, s-maxage=0, must-revalidate";
 export const CACHE_POLICY_HOME =
-  "public, max-age=60, s-maxage=43200, stale-while-revalidate=604800";
+  "public, max-age=0, s-maxage=0, must-revalidate";
 export const CACHE_POLICY_NOT_FOUND =
   "public, max-age=0, s-maxage=60, must-revalidate";
 export const CACHE_POLICY_ERROR = "no-cache, no-store, must-revalidate";

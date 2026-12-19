@@ -14,6 +14,7 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { createLead, LeadApiError } from "../../api/lead";
 import { getOptimizedImageUrl } from "../../utils/image";
+import "../../styles/contextual-enquiry-modal.css";
 
 export type EnquiryIntent = "SCHEDULE_VISIT" | "REQUEST_CALLBACK";
 
