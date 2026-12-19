@@ -92,6 +92,11 @@ export function SearchAssistant({
     : [];
 
   const isZeroMatches = state.matches.length === 0 && Object.keys(query).length > 0;
+  const hasProjectsWithoutConfigMatches =
+    state.matches.length === 0 &&
+    !state.nextRule &&
+    Object.keys(query).length === 0 &&
+    catalog.length > 0;
   const hasStarted = messages.length > 1;
   const uniqueProjects = state.uniqueProjects;
   const matchesCount = state.matches.length;
@@ -120,6 +125,49 @@ export function SearchAssistant({
     } else {
       navigate("/search");
     }
+  }
+
+  if (hasProjectsWithoutConfigMatches) {
+    const previewProjects = catalog.slice(0, 3);
+    return (
+      <section className="search-assistant-card search-assistant-card--initial" aria-label="Tara · Property Discovery Advisor">
+        <AssistantHeader />
+        <div className="tara-compact-results-flow">
+          <div className="assistant-empty-bubble">
+            <p>
+              Configuration details are being updated. Explore our currently published{" "}
+              {catalog.length === 1 ? "development" : "developments"} below:
+            </p>
+          </div>
+          <div className="tara-compact-cards-list">
+            {previewProjects.map((project) => (
+              <TaraCompactProjectCard
+                key={project.id}
+                project={project}
+                onNavigate={handleProjectNavigate}
+              />
+            ))}
+          </div>
+          {catalog.length > 3 && (
+            <div className="tara-view-all-action">
+              <button
+                type="button"
+                onClick={() => {
+                  closeAssistant({ reset: false });
+                  navigate("/#areas");
+                }}
+                className="tara-view-all-btn"
+              >
+                <span>Explore All Areas ({catalog.length} Projects)</span>
+                <span className="tara-view-all-arrow" aria-hidden="true">
+                  →
+                </span>
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+    );
   }
 
   return (

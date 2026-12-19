@@ -30,6 +30,7 @@ export function getStickyNavigationOffset(): number {
   }
 
   const globalHeader = document.querySelector<HTMLElement>(".global-header");
+  const projectSubNav = document.querySelector<HTMLElement>(".project-sub-nav");
   let totalOffset = 0;
 
   if (globalHeader) {
@@ -40,8 +41,15 @@ export function getStickyNavigationOffset(): number {
     }
   }
 
-  // Account for a small comfort buffer (8px) below sticky elements
-  return totalOffset > 0 ? totalOffset + 8 : 0;
+  if (projectSubNav) {
+    const subRect = projectSubNav.getBoundingClientRect();
+    if (subRect.height > 0) {
+      totalOffset += subRect.height;
+    }
+  }
+
+  // Reserve comfort room above target headings so section eyebrows remain visible
+  return totalOffset > 0 ? totalOffset + 24 : 0;
 }
 
 export interface ScrollOptions {

@@ -15,7 +15,6 @@
 
 import "../styles/search.css";
 import { AboutFooter } from "../components/home/AboutFooter";
-import { FloatingSearchControl } from "../components/home/FloatingSearchControl";
 import { useSite } from "../components/home/hooks/useSite";
 import { SearchAssistant } from "../components/search/SearchAssistant";
 import { SearchResults } from "../components/search/SearchResults";
@@ -54,9 +53,6 @@ export function SearchPage() {
 
       {/* 3. Site Footer */}
       <AboutFooter site={site || defaultSiteFallback} />
-
-      {/* 4. Persistent Floating Assistant Control */}
-      <FloatingSearchControl />
     </div>
   );
 }

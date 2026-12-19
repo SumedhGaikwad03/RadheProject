@@ -112,7 +112,7 @@ export function AreaPage() {
         <AreaProjects area={area} />
 
         {/* 4. Area Enquiry (In-Page Conversion Section) */}
-        <AreaLeadSection area={area} />
+        <AreaLeadSection area={area} contact={site?.contact} />
       </main>
 
       {/* Reused Contextual Enquiry Sheet */}
@@ -125,6 +125,7 @@ export function AreaPage() {
         areaId={area.id}
         triggerRef={enquiryTriggerRef}
         initialIntent="REQUEST_CALLBACK"
+        contact={site?.contact}
       />
 
       {/* 5. Footer */}

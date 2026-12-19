@@ -73,7 +73,7 @@
 
 .enquiry-modal-header-block {
   margin-bottom: 1rem;
-  padding-right: 2rem;
+  padding-right: 3rem;
 }
 
 .enquiry-modal-eyebrow-row {
@@ -235,8 +235,11 @@
 .enquiry-form-group label,
 .enquiry-form-label-text {
   display: flex;
+  flex-direction: row;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.35rem;
+  width: auto;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--c-ink, var(--color-text, #202622));
@@ -422,8 +425,30 @@
   margin-bottom: 1.25rem;
 }
 
+.enquiry-modal-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: 1.35rem;
+  padding: 0.8rem 1.5rem;
+  background-color: #25d366;
+  color: #0b2416;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: opacity var(--t-base, 0.2s ease);
+}
+
+.enquiry-modal-whatsapp-btn:hover {
+  opacity: 0.92;
+}
+
 .enquiry-modal-continue-btn {
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
 }
 
 @keyframes enquiryBackdropFadeIn {

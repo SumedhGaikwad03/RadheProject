@@ -75,7 +75,8 @@ export function GlobalHeader() {
   };
 
   const headerTitle = areaName || "Radhe";
-  const isLightHeader = location.pathname === "/privacy-policy";
+  const isLightHeader =
+    location.pathname === "/privacy-policy" || location.pathname === "/search";
 
   const headerVariantClass = isLightHeader
     ? `global-header--light ${isScrolled ? "global-header--light-scrolled" : ""}`

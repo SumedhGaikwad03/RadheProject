@@ -17,6 +17,7 @@
 import { FormEvent, useState } from "react";
 import { createLead, LeadApiError } from "../../api/lead";
 import type { Site } from "../../types/site";
+import { validateLeadContactFields } from "../../utils/lead-validation";
 
 type ContactAdvisorySectionProps = {
   site: Site;
@@ -58,8 +59,13 @@ export function ContactAdvisorySection({ site }: ContactAdvisorySectionProps) {
     setError(null);
     setSubmitted(false);
 
-    if (!form.name.trim() || !form.phone.trim()) {
-      setError("Name and phone number are required.");
+    const validationError = validateLeadContactFields({
+      name: form.name,
+      phone: form.phone,
+      email: form.email,
+    });
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
@@ -82,7 +88,7 @@ export function ContactAdvisorySection({ site }: ContactAdvisorySectionProps) {
     } catch (submitError) {
       setError(
         submitError instanceof LeadApiError
-          ? "We could not submit your consultation request. Please try again."
+          ? submitError.message
           : "We could not submit your consultation request. Please try again.",
       );
     } finally {
@@ -156,7 +162,7 @@ export function ContactAdvisorySection({ site }: ContactAdvisorySectionProps) {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="advisory-consultation-form">
+          <form onSubmit={handleSubmit} className="advisory-consultation-form" noValidate>
             <div className="form-group-row">
               <label className="form-label">
                 <span className="form-label-text">

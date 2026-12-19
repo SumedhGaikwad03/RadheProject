@@ -14,11 +14,17 @@ import { FormEvent, useEffect, useState } from "react";
 import type { RefObject } from "react";
 import { createLead, LeadApiError } from "../../api/lead";
 import type { Configuration, Project } from "../../types/project";
+import type { SiteContact } from "../../types/site";
+import {
+  buildWhatsAppUrl,
+  validateLeadContactFields,
+} from "../../utils/lead-validation";
 
 type LeadSectionProps = {
   project: Project;
   selectedConfigurationId?: string | null;
   contactRef?: RefObject<HTMLFormElement | null>;
+  contact?: SiteContact | null;
 };
 
 type LeadFormState = {
@@ -41,13 +47,14 @@ export function LeadSection({
   project,
   selectedConfigurationId,
   contactRef,
+  contact,
 }: LeadSectionProps) {
   const [form, setForm] = useState<LeadFormState>({
     ...initialForm,
     configurationId: selectedConfigurationId ?? "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedName, setSubmittedName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   // Synchronize configuration selection from the ProjectPage orchestrator / URL
@@ -69,18 +76,24 @@ export function LeadSection({
     event.preventDefault();
 
     setError(null);
-    setSubmitted(false);
+    setSubmittedName(null);
 
-    if (!form.name.trim() || !form.phone.trim()) {
-      setError("Name and phone number are required.");
+    const validationMessage = validateLeadContactFields({
+      name: form.name,
+      phone: form.phone,
+      email: form.email,
+    });
+    if (validationMessage) {
+      setError(validationMessage);
       return;
     }
 
+    const visitorName = form.name.trim();
     setIsSubmitting(true);
 
     try {
       await createLead({
-        name: form.name.trim(),
+        name: visitorName,
         phone: form.phone.trim(),
         ...(form.email.trim() ? { email: form.email.trim() } : {}),
         projectId: project.id,
@@ -91,17 +104,25 @@ export function LeadSection({
       });
 
       setForm(initialForm);
-      setSubmitted(true);
+      setSubmittedName(visitorName);
     } catch (submitError) {
       setError(
         submitError instanceof LeadApiError
-          ? "We could not submit your enquiry. Please try again."
+          ? submitError.message
           : "We could not submit your enquiry. Please try again.",
       );
     } finally {
       setIsSubmitting(false);
     }
   }
+
+  const whatsappHref = buildWhatsAppUrl(
+    contact?.whatsappUrl,
+    contact?.phone,
+    submittedName
+      ? `Hi, I just enquired about ${project.name}. My name is ${submittedName}.`
+      : `Hi, I would like details about ${project.name}.`,
+  );
 
   return (
     <section className="project-lead-section" aria-labelledby="project-lead-heading">
@@ -114,9 +135,19 @@ export function LeadSection({
           Connect with our real-estate team for pricing, availability, and exclusive site visits.
         </p>
 
-        {submitted && (
+        {submittedName && (
           <div className="project-lead-success" role="status">
             <p>Your enquiry for {project.name} has been submitted. Our team will reach out shortly.</p>
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lead-whatsapp-cta"
+              >
+                <span aria-hidden="true">💬</span> Chat on WhatsApp →
+              </a>
+            )}
           </div>
         )}
 
@@ -126,13 +157,16 @@ export function LeadSection({
           </div>
         )}
 
-        <form ref={contactRef} onSubmit={handleSubmit} className="project-lead-form">
+        <form ref={contactRef} onSubmit={handleSubmit} className="project-lead-form" noValidate>
           <div className="form-group-row">
             <label className="form-label">
-              Name <span className="required-star">*</span>
+              <span className="form-label-text">
+                Name <span className="required-star">*</span>
+              </span>
               <input
                 type="text"
                 required
+                autoComplete="name"
                 value={form.name}
                 onChange={(event) => updateField("name", event.target.value)}
                 placeholder="Your full name"
@@ -141,13 +175,16 @@ export function LeadSection({
             </label>
 
             <label className="form-label">
-              Phone <span className="required-star">*</span>
+              <span className="form-label-text">
+                Phone <span className="required-star">*</span>
+              </span>
               <input
                 type="tel"
                 required
+                autoComplete="tel"
                 value={form.phone}
                 onChange={(event) => updateField("phone", event.target.value)}
-                placeholder="Phone number"
+                placeholder="+91 98765 43210"
                 className="form-input"
               />
             </label>
@@ -155,19 +192,24 @@ export function LeadSection({
 
           <div className="form-group-row">
             <label className="form-label">
-              Email <span className="optional-tag">(optional)</span>
+              <span className="form-label-text">
+                Email <span className="optional-tag">(optional)</span>
+              </span>
               <input
                 type="email"
+                autoComplete="email"
                 value={form.email}
                 onChange={(event) => updateField("email", event.target.value)}
-                placeholder="Email address"
+                placeholder="name@example.com"
                 className="form-input"
               />
             </label>
 
             {project.configurations.length > 0 && (
               <label className="form-label">
-                Preferred Configuration <span className="optional-tag">(optional)</span>
+                <span className="form-label-text">
+                  Preferred Configuration <span className="optional-tag">(optional)</span>
+                </span>
                 <select
                   value={form.configurationId}
                   onChange={(event) => updateField("configurationId", event.target.value)}
@@ -185,7 +227,9 @@ export function LeadSection({
           </div>
 
           <label className="form-label">
-            Message <span className="optional-tag">(optional)</span>
+            <span className="form-label-text">
+              Message <span className="optional-tag">(optional)</span>
+            </span>
             <textarea
               rows={3}
               value={form.message}
@@ -195,13 +239,26 @@ export function LeadSection({
             />
           </label>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="project-lead-submit-btn"
-          >
-            {isSubmitting ? "Submitting..." : `Enquire about ${project.name} →`}
-          </button>
+          <div className="lead-form-actions">
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="project-lead-submit-btn"
+            >
+              {isSubmitting ? "Submitting..." : `Enquire about ${project.name} →`}
+            </button>
+
+            {whatsappHref && !submittedName && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lead-direct-whatsapp-link"
+              >
+                <span aria-hidden="true">💬</span> WhatsApp us directly
+              </a>
+            )}
+          </div>
         </form>
       </div>
     </section>

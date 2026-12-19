@@ -317,6 +317,15 @@
   flex-direction: column;
   gap: 1.25rem;
   width: 100%;
+  max-width: 100%;
+}
+
+.area-lead-form .form-group-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .area-lead-form .form-group {
@@ -326,11 +335,34 @@
   width: 100%;
 }
 
+.area-lead-form .form-label,
 .area-lead-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
   font-size: 0.85rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.88);
   letter-spacing: 0.02em;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.area-lead-form .form-label-text {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.area-lead-form .required-star {
+  color: #f87171;
+}
+
+.area-lead-form .optional-tag {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .area-lead-form .form-input,
@@ -406,6 +438,57 @@
   cursor: not-allowed;
 }
 
+.lead-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.lead-form-actions .area-lead-submit-btn {
+  margin-top: 0;
+}
+
+.lead-direct-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lead-direct-whatsapp-link:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.lead-whatsapp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.45rem;
+  background-color: #25d366;
+  color: #0b2416;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.lead-whatsapp-cta:hover {
+  opacity: 0.92;
+}
+
 .area-lead-success {
   background-color: rgba(34, 197, 94, 0.15);
   border: 1px solid rgba(34, 197, 94, 0.3);
@@ -437,7 +520,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 4rem 1.5rem;
+  padding: calc(var(--header-height, 4.5rem) + 3rem) 1.5rem 4rem;
   text-align: center;
   box-sizing: border-box;
 }
@@ -522,10 +605,19 @@
     box-sizing: border-box;
   }
 
-  .form-group-row {
+  .area-lead-form .form-group-row {
     grid-template-columns: 1fr;
     gap: 1rem;
     width: 100%;
+  }
+
+  .lead-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lead-direct-whatsapp-link {
+    justify-content: center;
   }
 
   .area-lead-submit-btn {

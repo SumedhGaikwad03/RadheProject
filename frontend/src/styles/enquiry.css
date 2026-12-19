@@ -177,6 +177,11 @@
   font-weight: 600;
   color: #1f2937;
   letter-spacing: 0.01em;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem;
 }
 
 .enquiry-label .required {

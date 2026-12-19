@@ -19,6 +19,11 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { createLead, LeadApiError } from "../api/lead";
+import {
+  getTodayISTDateString,
+  isValidEmailAddress,
+  normalizeIndianMobile,
+} from "../utils/lead-validation";
 import "../styles/enquiry.css";
 
 type TimeSlotType = "Morning" | "Afternoon" | "Evening";
@@ -38,23 +43,6 @@ const TIME_SLOT_OPTIONS: TimeSlotConfig[] = [
 // High-end residential architecture backdrop asset reused from platform
 const BACKDROP_IMAGE =
   "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85";
-
-function getTodayISTDateString(): string {
-  try {
-    return new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(new Date());
-  } catch {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  }
-}
 
 export function EnquiryPage() {
   // Ensure page scrolls to top upon entry
@@ -91,11 +79,9 @@ export function EnquiryPage() {
       newErrors.name = "Please enter your full name.";
     }
 
-    const cleanPhone = phone.trim().replace(/[\s\-().]/g, "");
-    const phoneMatch = cleanPhone.match(/^(?:\+?91|0)?([6-9]\d{9})$/);
-    if (!cleanPhone) {
+    if (!phone.trim()) {
       newErrors.phone = "Please enter your mobile number.";
-    } else if (!phoneMatch) {
+    } else if (!normalizeIndianMobile(phone)) {
       newErrors.phone = "Please enter a valid 10-digit Indian mobile number.";
     }
 
@@ -105,11 +91,8 @@ export function EnquiryPage() {
       newErrors.preferredDate = "Date cannot be in the past.";
     }
 
-    if (email.trim()) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email.trim())) {
-        newErrors.email = "Please enter a valid email address.";
-      }
+    if (email.trim() && !isValidEmailAddress(email)) {
+      newErrors.email = "Please enter a valid email address.";
     }
 
     setErrors(newErrors);
@@ -157,7 +140,7 @@ export function EnquiryPage() {
       setSubmitted(true);
     } catch (err) {
       if (err instanceof LeadApiError) {
-        setSubmitError("Unable to submit enquiry right now. Please check your connection or contact us directly.");
+        setSubmitError(err.message);
       } else {
         setSubmitError("An unexpected error occurred. Please try again.");
       }

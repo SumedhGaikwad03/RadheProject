@@ -19,6 +19,12 @@ import {
   type PublicFormData,
 } from "../api/public-form";
 import { getOptimizedImageUrl } from "../utils/image";
+import {
+  buildWhatsAppUrl,
+  getTodayISTDateString,
+  isValidEmailAddress,
+  normalizeIndianMobile,
+} from "../utils/lead-validation";
 import "../styles/enquiry.css";
 
 type TimeSlotType = "Morning" | "Afternoon" | "Evening";
@@ -28,44 +34,6 @@ const TIME_SLOT_OPTIONS: Array<{ id: TimeSlotType; label: string; timeRange: str
   { id: "Afternoon", label: "Afternoon", timeRange: "1 PM – 5 PM" },
   { id: "Evening", label: "Evening", timeRange: "5 PM – 8 PM" },
 ];
-
-function getTodayISTDateString(): string {
-  try {
-    return new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(new Date());
-  } catch {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  }
-}
-
-function buildWhatsAppUrl(
-  whatsappUrl: string | null | undefined,
-  phone: string | null | undefined,
-  text: string,
-): string | null {
-  if (whatsappUrl) {
-    try {
-      const parsed = new URL(whatsappUrl);
-      parsed.searchParams.set("text", text);
-      return parsed.toString();
-    } catch {
-      // Fallback below
-    }
-  }
-  const digits = (phone || "").replace(/[^0-9]/g, "");
-  if (digits) {
-    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-  }
-  return null;
-}
 
 export function PublicFormPage() {
   const { slug = "" } = useParams<{ slug: string }>();
@@ -132,11 +100,9 @@ export function PublicFormPage() {
       newErrors.name = "Please enter your full name.";
     }
 
-    const cleanPhone = phone.trim().replace(/[\s\-().]/g, "");
-    const phoneMatch = cleanPhone.match(/^(?:\+?91|0)?([6-9]\d{9})$/);
-    if (!cleanPhone) {
+    if (!phone.trim()) {
       newErrors.phone = "Please enter your mobile number.";
-    } else if (!phoneMatch) {
+    } else if (!normalizeIndianMobile(phone)) {
       newErrors.phone = "Please enter a valid 10-digit Indian mobile number.";
     }
 
@@ -144,7 +110,7 @@ export function PublicFormPage() {
       newErrors.preferredDate = "Visit date cannot be in the past.";
     }
 
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (email.trim() && !isValidEmailAddress(email)) {
       newErrors.email = "Please enter a valid email address.";
     }
 

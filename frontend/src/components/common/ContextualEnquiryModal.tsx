@@ -13,7 +13,13 @@
 
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { createLead, LeadApiError } from "../../api/lead";
+import type { SiteContact } from "../../types/site";
 import { getOptimizedImageUrl } from "../../utils/image";
+import {
+  buildWhatsAppUrl,
+  getTodayISTDateString,
+  validateLeadContactFields,
+} from "../../utils/lead-validation";
 import "../../styles/contextual-enquiry-modal.css";
 
 export type EnquiryIntent = "SCHEDULE_VISIT" | "REQUEST_CALLBACK";
@@ -39,6 +45,7 @@ type ContextualEnquiryModalProps = {
   configurationInfo?: ConfigurationContextInfo | null;
   triggerRef?: React.RefObject<HTMLElement | null>;
   initialIntent?: EnquiryIntent;
+  contact?: SiteContact | null;
 };
 
 type TimeSlot = "Morning" | "Afternoon" | "Evening";
@@ -72,6 +79,7 @@ export function ContextualEnquiryModal({
   configurationInfo,
   triggerRef,
   initialIntent = "SCHEDULE_VISIT",
+  contact,
 }: ContextualEnquiryModalProps) {
   const [intent, setIntent] = useState<EnquiryIntent>(initialIntent);
   const [step, setStep] = useState<1 | 2>(1);
@@ -82,8 +90,10 @@ export function ContextualEnquiryModal({
   const [preferredTime, setPreferredTime] = useState<TimeSlot | "">("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [submittedName, setSubmittedName] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const isSuccess = submittedName !== null;
 
   const modalRef = useRef<HTMLDivElement | null>(null);
   const firstInputRef = useRef<HTMLInputElement | null>(null);
@@ -95,7 +105,7 @@ export function ContextualEnquiryModal({
     if (isOpen) {
       setIntent(initialIntent);
       setStep(1);
-      setIsSuccess(false);
+      setSubmittedName(null);
       setErrorMsg(null);
     }
   }, [isOpen, initialIntent]);
@@ -164,12 +174,24 @@ export function ContextualEnquiryModal({
 
   if (!isOpen) return null;
 
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = getTodayISTDateString();
+
+  const validateStep1OrCallback = (): string | null => {
+    const contactError = validateLeadContactFields({ name, phone, email });
+    if (contactError) {
+      return contactError;
+    }
+    if (intent === "SCHEDULE_VISIT" && preferredDate && preferredDate < todayStr) {
+      return "Preferred visit date cannot be in the past.";
+    }
+    return null;
+  };
 
   const handleContinueStep1 = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) {
-      setErrorMsg("Please enter your name and phone number.");
+    const validationError = validateStep1OrCallback();
+    if (validationError) {
+      setErrorMsg(validationError);
       return;
     }
     setErrorMsg(null);
@@ -178,11 +200,16 @@ export function ContextualEnquiryModal({
 
   const handleFinalSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) {
-      setErrorMsg("Please enter your name and phone number.");
+    const validationError = validateStep1OrCallback();
+    if (validationError) {
+      setErrorMsg(validationError);
+      if (intent === "SCHEDULE_VISIT" && step === 2) {
+        setStep(1);
+      }
       return;
     }
 
+    const visitorName = name.trim();
     setIsSubmitting(true);
     setErrorMsg(null);
 
@@ -207,7 +234,7 @@ export function ContextualEnquiryModal({
 
     try {
       await createLead({
-        name: name.trim(),
+        name: visitorName,
         phone: phone.trim(),
         email: email.trim() || undefined,
         message: structuredMessage || undefined,
@@ -216,7 +243,7 @@ export function ContextualEnquiryModal({
         configurationId: effectiveConfigId,
       });
 
-      setIsSuccess(true);
+      setSubmittedName(visitorName);
       setName("");
       setPhone("");
       setEmail("");
@@ -226,7 +253,7 @@ export function ContextualEnquiryModal({
       setStep(1);
     } catch (err) {
       if (err instanceof LeadApiError) {
-        setErrorMsg("Unable to send request. Please check your contact information.");
+        setErrorMsg(err.message);
       } else {
         setErrorMsg("An unexpected error occurred. Please try again.");
       }
@@ -236,11 +263,19 @@ export function ContextualEnquiryModal({
   };
 
   const handleClose = () => {
-    setIsSuccess(false);
+    setSubmittedName(null);
     setErrorMsg(null);
     setStep(1);
     onClose();
   };
+
+  const whatsappHref = buildWhatsAppUrl(
+    contact?.whatsappUrl,
+    contact?.phone,
+    submittedName
+      ? `Hi, I just submitted an enquiry for ${entityName}. My name is ${submittedName}.`
+      : `Hi, I would like details about ${entityName}.`,
+  );
 
   const isProject = contextType === "project";
   const isSchedule = intent === "SCHEDULE_VISIT";
@@ -280,6 +315,16 @@ export function ContextualEnquiryModal({
                 ? `We'll get back to you shortly regarding your visit to ${entityName}.`
                 : `We'll get back to you shortly regarding ${entityName}.`}
             </p>
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="enquiry-modal-whatsapp-btn"
+              >
+                <span aria-hidden="true">💬</span> Chat on WhatsApp →
+              </a>
+            )}
             <button
               ref={successBtnRef}
               type="button"
@@ -377,7 +422,7 @@ export function ContextualEnquiryModal({
 
             {/* SCHEDULE VISIT: STEP 1 */}
             {isSchedule && step === 1 && (
-              <form className="contextual-enquiry-form" onSubmit={handleContinueStep1}>
+              <form className="contextual-enquiry-form" onSubmit={handleContinueStep1} noValidate>
                 <div className="enquiry-form-group">
                   <label htmlFor="enquiry-name">
                     Full Name <span className="required-star">*</span>
@@ -516,7 +561,7 @@ export function ContextualEnquiryModal({
 
             {/* REQUEST CALLBACK / GENERAL FLOW */}
             {!isSchedule && (
-              <form className="contextual-enquiry-form" onSubmit={handleFinalSubmit}>
+              <form className="contextual-enquiry-form" onSubmit={handleFinalSubmit} noValidate>
                 <div className="enquiry-form-group">
                   <label htmlFor="enquiry-callback-name">
                     Full Name <span className="required-star">*</span>

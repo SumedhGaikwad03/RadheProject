@@ -72,7 +72,7 @@ export function PrivacyPolicyPage() {
   return (
     <div className="privacy-policy-page-container">
       {/* Header / Breadcrumb */}
-      <header className="privacy-policy-header">
+      <div className="privacy-policy-header">
         <div className="privacy-policy-breadcrumb">
           <Link to="/" className="privacy-breadcrumb-link">
             ← Back to Home
@@ -83,7 +83,7 @@ export function PrivacyPolicyPage() {
         <p className="privacy-policy-meta">
           <strong>Effective Date:</strong> December 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> December 2026
         </p>
-      </header>
+      </div>
 
       {/* Generic Privacy Document Content */}
       <article className="privacy-policy-article">

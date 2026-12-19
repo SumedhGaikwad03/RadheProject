@@ -333,6 +333,7 @@ export function ProjectPage() {
             project={project}
             selectedConfigurationId={selectedConfiguration?.id ?? null}
             contactRef={contactRef}
+            contact={site?.contact}
           />
         </div>
       </main>
@@ -368,6 +369,7 @@ export function ProjectPage() {
         configurationInfo={modalConfigurationInfo}
         triggerRef={enquiryTriggerRef}
         initialIntent={enquiryIntent}
+        contact={site?.contact}
       />
 
       {/* 13. Site Footer */}

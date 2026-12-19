@@ -75,7 +75,7 @@ export function AboutFooter({ site }: AboutFooterProps) {
               <Link to="/">Home</Link>
             </li>
             <li>
-              <Link to="/projects-in-pune">All Developments</Link>
+              <Link to="/#areas">Explore Areas</Link>
             </li>
             <li>
               <Link to="/search">Search Properties</Link>

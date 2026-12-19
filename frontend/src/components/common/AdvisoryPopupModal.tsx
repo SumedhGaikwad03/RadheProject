@@ -16,6 +16,7 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { createLead, LeadApiError } from "../../api/lead";
 import type { Site } from "../../types/site";
+import { validateLeadContactFields } from "../../utils/lead-validation";
 
 type AdvisoryPopupModalProps = {
   isOpen: boolean;
@@ -138,8 +139,9 @@ export function AdvisoryPopupModal({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) {
-      setErrorMsg("Please enter your name and phone number.");
+    const validationError = validateLeadContactFields({ name, phone, email });
+    if (validationError) {
+      setErrorMsg(validationError);
       return;
     }
 
@@ -165,7 +167,7 @@ export function AdvisoryPopupModal({
       setMessage("");
     } catch (err) {
       if (err instanceof LeadApiError) {
-        setErrorMsg("Unable to send inquiry. Please check your contact information.");
+        setErrorMsg(err.message);
       } else {
         setErrorMsg("An unexpected error occurred. Please try again.");
       }
@@ -281,7 +283,7 @@ export function AdvisoryPopupModal({
             STAGE 2: FORM VIEW
            ==================================================================== */}
         {viewMode === "form" && (
-          <form className="advisory-popup-form" onSubmit={handleSubmit}>
+          <form className="advisory-popup-form" onSubmit={handleSubmit} noValidate>
             <div className="advisory-popup-header-block">
               <span className="advisory-popup-eyebrow">ADVISORY CONSULTATION</span>
               <h2 id="advisory-popup-title" className="advisory-popup-title">
